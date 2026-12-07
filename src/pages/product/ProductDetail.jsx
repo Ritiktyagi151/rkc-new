@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, FileDown, Phone } from "lucide-react";
 import data from "./Productdata.json";
 import { useQuoteModal } from "../../components/QuoteModal";
 import { EASE_SMOOTH, SafeImage } from "../../components/MotionPrimitives";
@@ -11,6 +11,7 @@ const EXCLUDED_KEYS = new Set([
   "id",
   "name",
   "image",
+  "brochurePdf",
   "generalUse",
   "productType",
   "categoryId",
@@ -256,11 +257,11 @@ export default function ProductDetail() {
               )}
 
               {/* Primary CTA Row */}
-              <div className="mt-7 pb-7 border-b border-slate-200 flex flex-wrap items-center gap-3">
+              <div className="mt-7 pb-7 border-b border-slate-200 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={() => openQuote(cleanValue(product.name))}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-cobalt text-white text-sm font-semibold hover:bg-navy-900 transition-colors whitespace-nowrap shrink-0"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-cobalt text-white text-sm font-semibold hover:bg-navy-900 transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>Request Machine Quote</span>
                   <ArrowRight className="w-4 h-4" />
@@ -268,11 +269,22 @@ export default function ProductDetail() {
 
                 <a
                   href="tel:+919872563981"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-slate-300 text-navy-900 text-sm font-medium hover:border-navy-900 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 font-mono tabular-nums"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-slate-300 text-navy-900 text-sm font-medium hover:border-navy-900 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 font-mono tabular-nums"
                 >
                   <Phone className="w-4 h-4 text-brand-cobalt" />
                   <span>+91 98725 63981</span>
                 </a>
+
+                {product.brochurePdf && (
+                  <a
+                    href={product.brochurePdf}
+                    download
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-[#1D4ED8]/30 bg-[#EFF6FF] text-[#1D4ED8] text-sm font-semibold hover:bg-[#1D4ED8] hover:text-white transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <FileDown className="w-4 h-4" />
+                    <span>Download Brochure (PDF)</span>
+                  </a>
+                )}
               </div>
 
               {/* Technical Specifications Table */}
@@ -282,7 +294,7 @@ export default function ProductDetail() {
                     Technical Specifications
                   </h2>
 
-                  <div className="rounded-xl border border-slate-200 overflow-hidden">
+                  <div className="rounded-xl border border-slate-200 overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <tbody className="divide-y divide-slate-200">
                         {specifications.map(([key, value]) => (
@@ -292,11 +304,11 @@ export default function ProductDetail() {
                           >
                             <th
                               scope="row"
-                              className="w-2/5 sm:w-1/3 px-4 py-3 bg-slate-50 text-xs sm:text-sm font-medium text-slate-600 align-top"
+                              className="w-2/5 sm:w-1/3 px-3 sm:px-4 py-3 bg-slate-50 text-xs sm:text-sm font-medium text-slate-600 align-top break-words"
                             >
                               {formatSpecLabel(key)}
                             </th>
-                            <td className="px-4 py-3 text-xs sm:text-sm text-navy-900 font-medium tabular-nums">
+                            <td className="px-3 sm:px-4 py-3 text-xs sm:text-sm text-navy-900 font-medium tabular-nums break-words">
                               {renderSpecValue(value)}
                             </td>
                           </tr>

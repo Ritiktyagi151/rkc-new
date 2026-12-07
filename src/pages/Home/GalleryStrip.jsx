@@ -6,34 +6,50 @@ import { Reveal, StaggerGrid, StaggerItem, SafeImage, EASE_SMOOTH } from "../../
 
 const GALLERY_SHOWCASE = [
   {
-    title: "Stone CNC Router 4-Head",
+    title: "RK Corporation Greater Noida Plant",
+    category: "Manufacturing HQ",
+    img: "/rkc-newdata/images/factory-photo-front-1.jpg",
+  },
+  {
+    title: "Stone CNC Router 4-Head (RK-3015)",
     category: "Multi-Spindle Stone",
-    img: "/assets/image/Product/Stone-cnc-router-machine4-head.jpg",
+    img: "/rkc-newdata/images/rk-stone-4-head-1.jpg",
   },
   {
-    title: "Stone CNC Router Model 2036",
-    category: "Stone Engraving",
-    img: "/assets/image/Product/Stone-cnc-router-machine-model-2036.jpg",
+    title: "Stone CNC Router Model RK2036 Double Head",
+    category: "Double-Head Stone",
+    img: "/rkc-newdata/images/rk-stone-2036-double-head-1.jpg",
   },
   {
-    title: "Stone CNC Model 2536 Single Head",
-    category: "Heavy Duty Stone",
-    img: "/assets/image/Product/Stone-cnc-router model-no-2536-single-head.jpg",
+    title: "Super Model RK-3025 3-Head Stone CNC",
+    category: "3-Head Stone Series",
+    img: "/rkc-newdata/images/stone-3025-3-head-1.jpg",
   },
   {
-    title: "Wood CNC Router Multi-Head",
-    category: "Industrial Woodworking",
-    img: "/assets/image/Product/Wood-cnc-router-machine-multi-head.jpg",
+    title: "No-Table 1000mm High-Gantry Stone CNC",
+    category: "1000mm Z-Clearance",
+    img: "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
   },
   {
-    title: "Stone Profile Cutting Machine",
+    title: "RK-2536 Double-Head Stone Profile Cutter",
     category: "Architectural Profiling",
-    img: "/assets/image/Product/Stone-profile-cutting-machine.jpg",
+    img: "/rkc-newdata/images/rk-stone-profile-cutter-1.jpg",
   },
   {
-    title: "Wood CNC Router Model 1325",
-    category: "Furniture & Doors",
-    img: "/assets/image/Product/Wood-cnc-route-model-no-1325.jpg",
+    title: "Dual-Bed Stone Pillar & Slab CNC Machine",
+    category: "Rotary Pillar + Flat Bed",
+    img: "/rkc-newdata/images/stone-pillar-machine-1.jpg",
+  },
+  {
+    title: "Wood CNC Router Model RK-1325",
+    category: "Industrial Woodworking",
+    img: "/rkc-newdata/images/rk-1325-wood-cnc-1.jpg",
+  },
+  {
+    title: "Wood Auto Tool Changer CNC Multi",
+    category: "Woodworking ATC",
+    img: "/assets/image/Product/Wood-AUTO-TOOLS-CHANGER-cnc-router-machine-multi.png",
+    fit: "contain",
   },
   {
     title: "Metal Engraving CNC Model 6090",
@@ -41,9 +57,14 @@ const GALLERY_SHOWCASE = [
     img: "/assets/image/Product/Metal-engraving-cnc-machine-model-6090.jpg",
   },
   {
-    title: "Stone Pillar Carving Model 3036",
-    category: "4th Axis Rotary Stone",
-    img: "/assets/image/Product/Stone-piller-carving-machine-model-no-3036.jpg",
+    title: "Metal Engraving CNC Model 4040",
+    category: "Compact Metal Series",
+    img: "/assets/image/Product/Metal-engraving-cnc-model-4040.jpg",
+  },
+  {
+    title: "CNC Router Model 1325 With Rotary Axis",
+    category: "4th Axis Rotary",
+    img: "/assets/image/Product/Cnc-router-machine-model-no-1325-with-rotary-axis.jpg",
   },
 ];
 
@@ -71,10 +92,10 @@ export default function GalleryStrip() {
   return (
     <section
       id="machine-gallery-strip"
-      className="bg-white py-16 lg:py-20 border-b border-slate-200"
+      className="bg-white py-14 sm:py-16 lg:py-20 border-b border-slate-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <p className="text-xs font-bold text-[#1D4ED8] tracking-wide mb-2">
               Real Machine Photography
@@ -92,23 +113,31 @@ export default function GalleryStrip() {
           </Link>
         </Reveal>
 
-        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {GALLERY_SHOWCASE.map((item, idx) => (
             <StaggerItem key={item.title}>
               <button
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
-                className="group relative w-full text-left rounded-2xl overflow-hidden border border-slate-200 bg-navy-950 aspect-[4/3] shadow-sm hover:shadow-xl hover:shadow-blue-950/15 transition-all duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                className="group flex flex-col w-full h-full text-left rounded-2xl overflow-hidden border border-slate-200 bg-[#0B1528] shadow-sm hover:shadow-xl hover:shadow-blue-950/15 transition-all duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
               >
-                <SafeImage
-                  src={item.img}
-                  alt={`${item.title} manufactured by RK Corporation`}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
-                />
-                <span className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-[#0B1528]/80 border border-white/20 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <Maximize2 className="w-4 h-4" />
-                </span>
-                <div className="absolute inset-x-0 bottom-0 p-4 bg-[#0B1528]/90 border-t border-white/10">
+                <div
+                  className={`relative w-full aspect-[4/3] overflow-hidden ${
+                    item.fit === "contain" ? "bg-white p-2" : "bg-[#071020]"
+                  }`}
+                >
+                  <SafeImage
+                    src={item.img}
+                    alt={`${item.title} manufactured by RK Corporation`}
+                    className={`w-full h-full transition-transform duration-500 ease-smooth group-hover:scale-105 ${
+                      item.fit === "contain" ? "object-contain" : "object-cover"
+                    }`}
+                  />
+                  <span className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-[#0B1528]/80 border border-white/20 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <Maximize2 className="w-4 h-4" />
+                  </span>
+                </div>
+                <div className="p-3.5 sm:p-4 bg-[#0B1528] border-t border-white/10 w-full flex-1 flex flex-col justify-center">
                   <p className="text-[11px] font-semibold text-amber-300">
                     {item.category}
                   </p>

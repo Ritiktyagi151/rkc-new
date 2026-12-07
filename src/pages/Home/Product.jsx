@@ -1,69 +1,119 @@
 import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { Reveal, StaggerGrid, StaggerItem, SafeImage } from "../../components/MotionPrimitives";
+import {
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+  SafeImage,
+  toSafeMediaUrl,
+} from "../../components/MotionPrimitives";
 
 const FACTORY_VIDEOS = [
   {
-    id: "stone-cut-1",
-    label: "Live Floor Demo 01",
-    title: "High-Torque Stone Carving in Real Time",
+    id: "rotary-pillar-carving-1",
+    label: "Live Floor Demo 01 · Rotary CNC",
+    title: "4-Axis Rotary Stone Pillar Carving in Live Action",
     caption:
-      "Water-cooled multi-axis stone CNC router executing intricate granite and marble relief carving with zero gantry vibration.",
-    src: "/assets/video/stone-machine1.mp4",
+      "High-torque water-cooled spindle sculpting a fluted lotus temple pillar base in solid sandstone with continuous coolant flow.",
+    src: "/rkc-newdata/WhatsApp Video 2026-12-02 at 7.53.23 PM.mp4",
+    poster: "/rkc-newdata/images/poster-rotary-1.jpg",
   },
   {
-    id: "factory-dispatch-2",
-    label: "Live Floor Demo 02",
+    id: "rotary-pillar-finishing-2",
+    label: "Live Floor Demo 02 · Rotary Detailing",
+    title: "Precision 3D Sandstone Temple Pillar Detailing",
+    caption:
+      "Fine CNC finishing passes carving floral temple motifs and lotus capitals with zero gantry chatter at our Greater Noida testing bay.",
+    src: "/rkc-newdata/WhatsApp Video 2026-12-04 at 1.48.27 PM.mp4",
+    poster: "/rkc-newdata/images/poster-rotary-2.jpg",
+  },
+  {
+    id: "stone-flat-cut-3",
+    label: "Live Floor Demo 03 · Flat-Bed Stone CNC",
+    title: "High-Torque Flat-Bed Stone Carving in Real Time",
+    caption:
+      "Water-cooled multi-axis stone CNC router executing intricate granite and marble relief carving with heavy steel bed stability.",
+    src: "/assets/video/stone-machine1.mp4",
+    poster: "/rkc-newdata/images/poster-stone-flat.jpg",
+  },
+  {
+    id: "factory-dispatch-4",
+    label: "Live Floor Demo 04 · Plant Calibration",
     title: "Gantry Motion Test & Pre-Dispatch Calibration",
     caption:
       "Full axis travel verification and heavy steel frame load inspection at our Greater Noida Ecotech-1 plant before shipment.",
     src: "/assets/video/WhatsApp Video 2025-07-25 at 12.12.01_cf1be1d8.mp4",
+    poster: "/rkc-newdata/images/poster-factory-dispatch.jpg",
   },
 ];
 
 const SPECIALIZED_MACHINES = [
   {
-    title: "Furniture CNC Router",
-    category: "Woodworking",
-    img: "/assets/image/bg themes/Furniture-CNC-Router.png",
-    link: "/product/Furniture-CNC-Router",
+    title: "Stone CNC Router 4-Head (RK-3015)",
+    category: "Multi-Spindle Stone",
+    img: "/rkc-newdata/images/rk-stone-4-head-1.jpg",
+    link: "/product/Stone-cnc-router-machine-4head",
   },
   {
-    title: "Door Cutting CNC Router",
-    category: "Door Systems",
-    img: "/assets/image/bg themes/Door-Cutting-CNC-Router.png",
-    link: "/product/Door-Cutting-CNC-Router",
+    title: "Super Model RK-3025 3-Head Stone CNC",
+    category: "Heavy Duty Stone",
+    img: "/rkc-newdata/images/stone-3025-3-head-1.jpg",
+    link: "/product/Heavy-Duty-Stone-CNC-Router",
   },
   {
-    title: "Mini CNC Router",
-    category: "Compact Bench",
-    img: "/assets/image/bg themes/cnc-stone-router-1325.png",
-    link: "/product/Mini-CNC-Router",
+    title: "Stone CNC RK-1325 Single Head",
+    category: "Compact Stone CNC",
+    img: "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
+    link: "/product/Stone-cnc-router-model-2536-single-head",
+  },
+  {
+    title: "No-Table 1000mm High-Gantry CNC",
+    category: "1000mm Z-Clearance",
+    img: "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
+    link: "/product/No-Table-1000mm-Stone-CNC-Router",
+  },
+  {
+    title: "Stone Pillar Carving Machine",
+    category: "Spindle + Saw Blade",
+    img: "/rkc-newdata/images/stone-pillar-carving-machine-1.jpg",
+    link: "/product/Stone-Pillar-Carving-Machine-Model-3036",
+  },
+  {
+    title: "Dual-Bed Rotary Pillar & Slab CNC",
+    category: "4th Axis + Flat Bed",
+    img: "/rkc-newdata/images/stone-pillar-machine-1.jpg",
+    link: "/product/CNC-Router-With-Rotary",
+  },
+  {
+    title: "Wood Engraving RK-1325 Configs",
+    category: "Vacuum & Side Rotary",
+    img: "/rkc-newdata/images/catalog-wood-engraving-1325-1.jpg",
+    link: "/product/Wood-Engraving-CNC-Router-Machine",
+  },
+  {
+    title: "RK-2536 Stone Profile Cutter",
+    category: "Double-Head Profile",
+    img: "/rkc-newdata/images/rk-stone-profile-cutter-1.jpg",
+    link: "/product/Stone-Profile-Cutting-Machine",
+  },
+  {
+    title: "Wood Auto Tool Changer Multi",
+    category: "Auto Tool Changer",
+    img: "/assets/image/product category/Wood-AUTO-TOOLS-CHANGER-cnc-router-machine-multi.png",
+    link: "/product/Wood-Auto-Tools-Changer-CNC-Router-Machine-Multi",
   },
   {
     title: "Door ATC CNC Router",
-    category: "Auto Tool Changer",
+    category: "Door Systems",
     img: "/assets/image/bg themes/Door-ATC-CNC-Routers.png",
     link: "/product/Door-ATC-CNC-Routers",
   },
   {
-    title: "3D Stone CNC Router",
-    category: "Stone Relief",
-    img: "/assets/image/product category/Stone-3D-CNC-Machine.png",
-    link: "/product/3D-Stone-CNC-Router",
-  },
-  {
-    title: "CNC Router With Rotary",
-    category: "4th Axis Rotary",
-    img: "/assets/image/bg themes/CNC-Router-With-Rotary.png",
-    link: "/product/CNC-Router-With-Rotary",
-  },
-  {
-    title: "4 Axis CNC Router",
-    category: "Multi-Axis",
-    img: "/assets/image/bg themes/4-Axis-CNC-Router.png",
-    link: "/product/4-Axis-CNC-Router",
+    title: "Metal Engraving CNC Model 6090",
+    category: "Metal Fabrication",
+    img: "/assets/image/product category/Metal-engraving-cnc-machine-model-6090.png",
+    link: "/product/Metal-Engraving-CNC-Model-6090",
   },
   {
     title: "Vacuum Bed Dust Collector CNC",
@@ -84,7 +134,7 @@ function VideoShowcaseCard({ video }) {
       videoRef.current.pause();
       setPlaying(false);
     } else {
-      videoRef.current.play();
+      videoRef.current.play().catch(() => {});
       setPlaying(true);
     }
   };
@@ -96,18 +146,21 @@ function VideoShowcaseCard({ video }) {
   };
 
   return (
-    <div className="relative rounded-2xl overflow-hidden bg-navy-950 border border-blue-400/25 shadow-xl shadow-blue-950/20 group">
-      <div className="relative aspect-[16/10] bg-navy-950 overflow-hidden">
+    <div className="rounded-2xl overflow-hidden bg-[#0B1528] border border-blue-400/25 shadow-xl shadow-blue-950/15 flex flex-col h-full">
+      {/* Unobstructed 16:9 Video Viewport */}
+      <div className="relative aspect-video bg-[#071020] overflow-hidden">
         <video
           ref={videoRef}
           loop
           autoPlay
           muted
           playsInline
-          src={video.src}
+          preload="metadata"
+          poster={video.poster}
+          src={toSafeMediaUrl(video.src)}
           className="w-full h-full object-cover"
         />
-        <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
+        <div className="absolute top-3 right-3 flex items-center gap-2 z-10">
           <button
             type="button"
             onClick={togglePlay}
@@ -125,18 +178,19 @@ function VideoShowcaseCard({ video }) {
             {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
         </div>
+      </div>
 
-        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 bg-[#0B1528]/90 border-t border-white/10">
-          <p className="font-mono text-xs text-amber-400 font-medium mb-1">
-            {video.label}
-          </p>
-          <h3 className="font-display text-lg sm:text-xl font-bold text-white">
-            {video.title}
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-200 mt-1.5 leading-relaxed line-clamp-2">
-            {video.caption}
-          </p>
-        </div>
+      {/* Caption cleanly positioned below video for all screen sizes */}
+      <div className="p-4 sm:p-5 bg-[#0B1528] border-t border-white/10 flex-1 flex flex-col justify-center">
+        <p className="font-mono text-[11px] sm:text-xs text-amber-400 font-medium mb-1">
+          {video.label}
+        </p>
+        <h3 className="font-display text-base sm:text-lg font-bold text-white leading-snug">
+          {video.title}
+        </h3>
+        <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed line-clamp-2">
+          {video.caption}
+        </p>
       </div>
     </div>
   );
@@ -146,11 +200,11 @@ export default function Product() {
   return (
     <section
       id="factory-videos"
-      className="bg-[#F8FAFC] py-16 lg:py-20 border-b border-slate-200"
+      className="bg-[#F8FAFC] py-14 sm:py-16 lg:py-20 border-b border-slate-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Dual Live Factory Videos Section */}
-        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        {/* All 4 Live Factory Videos Section */}
+        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <p className="text-xs font-bold text-[#DC2626] tracking-wide mb-2">
               Live Production Floor · Greater Noida Plant
@@ -160,7 +214,7 @@ export default function Product() {
             </h2>
           </div>
           <Link
-            to="/gallery"
+            to="/gallery?tab=video"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:text-[#DC2626] transition-colors whitespace-nowrap shrink-0"
           >
             <span>Open full video &amp; photo gallery</span>
@@ -168,15 +222,15 @@ export default function Product() {
           </Link>
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 mb-14">
           {FACTORY_VIDEOS.map((video, idx) => (
-            <Reveal key={video.id} delay={idx * 0.08}>
+            <Reveal key={video.id} delay={idx * 0.06} className="h-full">
               <VideoShowcaseCard video={video} />
             </Reveal>
           ))}
         </div>
 
-        {/* 8-Machine Specialized Lineup Grid */}
+        {/* 12-Machine Specialized Lineup Grid (Zero empty cells on 1/2/3/4 col screens) */}
         <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <p className="text-xs font-bold text-[#1D4ED8] tracking-wide mb-1.5">
@@ -195,7 +249,7 @@ export default function Product() {
           </Link>
         </Reveal>
 
-        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {SPECIALIZED_MACHINES.map((machine) => (
             <StaggerItem key={machine.link}>
               <Link
@@ -211,7 +265,7 @@ export default function Product() {
                   </h4>
                 </div>
 
-                <div className="my-3.5 h-36 flex items-center justify-center bg-[#EFF6FF] rounded-xl p-3 overflow-hidden">
+                <div className="my-3.5 h-40 flex items-center justify-center bg-[#EFF6FF] rounded-xl p-3 overflow-hidden">
                   <SafeImage
                     src={machine.img}
                     alt={machine.title}

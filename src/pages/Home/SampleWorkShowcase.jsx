@@ -25,7 +25,18 @@ export const SAMPLE_WORKS = [
     machine: "Heavy-Duty Stone CNC Router",
     machineLink: "/product/Heavy-Duty-Stone-CNC-Router",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.30_AM__1__3ebb6441.jpeg",
-    span: "lg:col-span-6 lg:row-span-2 min-h-[340px] lg:min-h-[540px]",
+    span: "lg:col-span-4 lg:row-span-2 min-h-[280px] sm:min-h-[340px] lg:min-h-[540px]",
+    objectPos: "object-center",
+  },
+  {
+    id: "carved-marble-temple-pillar",
+    title: "Intricate White Marble Temple Pillar & Jaali",
+    category: "3D Rotary Pillar Carving",
+    material: "Pure White Marble",
+    machine: "Stone Pillar Carving Machine",
+    machineLink: "/product/Stone-Pillar-Carving-Machine-Model-3036",
+    img: "/rkc-newdata/WhatsApp Image 2026-12-03 at 9.58.03 AM.jpeg",
+    span: "lg:col-span-3 lg:row-span-2 min-h-[280px] sm:min-h-[340px] lg:min-h-[540px]",
     objectPos: "object-center",
   },
   {
@@ -36,7 +47,7 @@ export const SAMPLE_WORKS = [
     machine: "3D Stone CNC Router",
     machineLink: "/product/3D-Stone-CNC-Router",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.31_AM__1__080a44d6.jpeg",
-    span: "lg:col-span-6 min-h-[250px] lg:min-h-[260px]",
+    span: "lg:col-span-5 min-h-[260px] sm:min-h-[280px] lg:min-h-[260px]",
     objectPos: "object-center",
   },
   {
@@ -47,7 +58,7 @@ export const SAMPLE_WORKS = [
     machine: "Stone CNC Router Model 2036",
     machineLink: "/product/Stone-cnc-router-machine-model-2036",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.32_AM_621dd926.jpeg",
-    span: "lg:col-span-6 min-h-[250px] lg:min-h-[260px]",
+    span: "lg:col-span-5 min-h-[260px] sm:min-h-[280px] lg:min-h-[260px]",
     objectPos: "object-center",
   },
   {
@@ -58,7 +69,7 @@ export const SAMPLE_WORKS = [
     machine: "Stone CNC Router Machine",
     machineLink: "/product/Stone-CNC-Router-Machine",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.31_AM_f56af8cc.jpeg",
-    span: "lg:col-span-3 min-h-[320px] sm:min-h-[360px]",
+    span: "lg:col-span-3 min-h-[280px] sm:min-h-[320px]",
     objectPos: "object-center",
   },
   {
@@ -69,7 +80,7 @@ export const SAMPLE_WORKS = [
     machine: "Wood Engraving CNC Router",
     machineLink: "/product/Wood-Engraving-CNC-Router-Machine",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.31_AM__2__07d12a92.jpeg",
-    span: "lg:col-span-3 min-h-[320px] sm:min-h-[360px]",
+    span: "lg:col-span-3 min-h-[280px] sm:min-h-[320px]",
     objectPos: "object-center",
   },
   {
@@ -80,7 +91,7 @@ export const SAMPLE_WORKS = [
     machine: "Door ATC CNC Routers",
     machineLink: "/product/Door-ATC-CNC-Routers",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.29_AM_3cf901ac.jpeg",
-    span: "lg:col-span-3 min-h-[320px] sm:min-h-[360px]",
+    span: "lg:col-span-3 min-h-[280px] sm:min-h-[320px]",
     objectPos: "object-center",
   },
   {
@@ -91,7 +102,7 @@ export const SAMPLE_WORKS = [
     machine: "Stone CNC Router 4-Head",
     machineLink: "/product/Stone-cnc-router-machine-4head",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.30_AM_d9f697b5.jpeg",
-    span: "lg:col-span-3 min-h-[320px] sm:min-h-[360px]",
+    span: "lg:col-span-3 min-h-[280px] sm:min-h-[320px]",
     objectPos: "object-center",
   },
 ];
@@ -137,18 +148,18 @@ export default function SampleWorkShowcase() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => openQuote("Custom CNC Carving Machine Inquiry")}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#FBBF24] text-[#0B1528] text-sm font-bold hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#FBBF24] text-[#0B1528] text-sm font-bold hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0"
             >
               <span>Request Machine For This Work</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <Link
               to="/gallery?tab=samples"
-              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-lg border border-slate-700 bg-[#112240] text-white text-sm font-semibold hover:border-[#FBBF24] hover:text-[#FBBF24] transition-colors whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-lg border border-slate-700 bg-[#112240] text-white text-sm font-semibold hover:border-[#FBBF24] hover:text-[#FBBF24] transition-colors whitespace-nowrap shrink-0"
             >
               <span>All Samples</span>
               <ArrowRight className="w-4 h-4" />
@@ -210,7 +221,7 @@ export default function SampleWorkShowcase() {
       <AnimatePresence>
         {lightboxIndex !== null && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label="CNC sample work full preview"
@@ -229,16 +240,16 @@ export default function SampleWorkShowcase() {
               transition={{ duration: 0.24, ease: EASE_SMOOTH }}
               className="relative z-10 w-full max-w-4xl bg-[#0B1528] rounded-2xl border border-slate-700 overflow-hidden shadow-2xl"
             >
-              <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-slate-800 text-white">
+              <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-800 text-white">
                 <div className="min-w-0">
-                  <p className="text-xs text-[#FBBF24] font-mono">
+                  <p className="text-xs text-[#FBBF24] font-mono truncate">
                     {SAMPLE_WORKS[lightboxIndex].category} ·{" "}
                     {SAMPLE_WORKS[lightboxIndex].material} ·{" "}
                     <span className="tabular-nums">
                       {lightboxIndex + 1} / {SAMPLE_WORKS.length}
                     </span>
                   </p>
-                  <h3 className="font-display text-base sm:text-lg font-bold truncate mt-0.5">
+                  <h3 className="font-display text-sm sm:text-lg font-bold truncate mt-0.5">
                     {SAMPLE_WORKS[lightboxIndex].title}
                   </h3>
                 </div>
@@ -246,17 +257,17 @@ export default function SampleWorkShowcase() {
                   type="button"
                   onClick={() => setLightboxIndex(null)}
                   aria-label="Close preview"
-                  className="w-10 h-10 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors shrink-0"
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors shrink-0"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="relative bg-[#071020] flex items-center justify-center max-h-[68vh] min-h-[300px] p-4">
+              <div className="relative bg-[#071020] flex items-center justify-center max-h-[65vh] min-h-[240px] sm:min-h-[300px] p-2.5 sm:p-4">
                 <SafeImage
                   src={SAMPLE_WORKS[lightboxIndex].img}
                   alt={SAMPLE_WORKS[lightboxIndex].title}
-                  className="max-h-[64vh] w-auto object-contain rounded-lg"
+                  className="max-h-[60vh] w-auto object-contain rounded-lg"
                 />
                 <button
                   type="button"
@@ -267,7 +278,7 @@ export default function SampleWorkShowcase() {
                     )
                   }
                   aria-label="Previous sample work"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0B1528] border border-white/25 text-white hover:bg-[#FBBF24] hover:text-[#0B1528] transition-colors flex items-center justify-center"
+                  className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0B1528] border border-white/25 text-white hover:bg-[#FBBF24] hover:text-[#0B1528] transition-colors flex items-center justify-center"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -277,13 +288,13 @@ export default function SampleWorkShowcase() {
                     setLightboxIndex((prev) => (prev + 1) % SAMPLE_WORKS.length)
                   }
                   aria-label="Next sample work"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0B1528] border border-white/25 text-white hover:bg-[#FBBF24] hover:text-[#0B1528] transition-colors flex items-center justify-center"
+                  className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0B1528] border border-white/25 text-white hover:bg-[#FBBF24] hover:text-[#0B1528] transition-colors flex items-center justify-center"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="px-5 py-4 border-t border-slate-800 bg-[#0F1D36] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-t border-slate-800 bg-[#0F1D36] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-xs sm:text-sm text-slate-300">
                   Recommended Machine:{" "}
                   <Link
@@ -301,7 +312,7 @@ export default function SampleWorkShowcase() {
                     setLightboxIndex(null);
                     openQuote(targetMachine);
                   }}
-                  className="px-4 py-2 rounded-lg bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold hover:bg-[#DC2626] transition-colors whitespace-nowrap shrink-0"
+                  className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-lg bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold hover:bg-[#DC2626] transition-colors whitespace-nowrap shrink-0 text-center"
                 >
                   Get Quote for This Machine
                 </button>

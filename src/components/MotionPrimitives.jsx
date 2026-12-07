@@ -1,9 +1,21 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Cpu } from "lucide-react";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const EASE_SMOOTH = [0.16, 1, 0.3, 1];
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function toSafeMediaUrl(src) {
+  if (typeof src !== "string") return "";
+  const trimmed = src.trim();
+  if (!trimmed) return "";
+  try {
+    return encodeURI(decodeURI(trimmed));
+  } catch {
+    return encodeURI(trimmed);
+  }
+}
 
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
@@ -28,9 +40,9 @@ export function ScrollSlideSection({
   className = "",
 }) {
   const offsets = {
-    left: { x: -56, y: 0 },
-    right: { x: 56, y: 0 },
-    up: { x: 0, y: 48 },
+    left: { x: -36, y: 0 },
+    right: { x: 36, y: 0 },
+    up: { x: 0, y: 32 },
   };
   const initialOffset = offsets[direction] || offsets.up;
 
@@ -39,8 +51,8 @@ export function ScrollSlideSection({
       <motion.div
         initial={{ opacity: 0, x: initialOffset.x, y: initialOffset.y }}
         whileInView={{ opacity: 1, x: 0, y: 0 }}
-        viewport={{ once: false, amount: "some", margin: "0px 0px -60px 0px" }}
-        transition={{ duration: 0.65, ease: EASE_SMOOTH }}
+        viewport={{ once: false, amount: "some" }}
+        transition={{ duration: 0.55, ease: EASE_SMOOTH }}
         className={`will-change-transform ${className}`}
       >
         {children}
@@ -53,15 +65,15 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
-  y = 20,
+  y = 18,
   once = true,
 }) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: EASE_SMOOTH }}
+      viewport={{ once, amount: "some" }}
+      transition={{ duration: 0.5, delay, ease: EASE_SMOOTH }}
       className={className}
     >
       {children}
@@ -69,12 +81,12 @@ export function Reveal({
   );
 }
 
-export function StaggerGrid({ children, className = "", stagger = 0.06 }) {
+export function StaggerGrid({ children, className = "", stagger = 0.05 }) {
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: "some" }}
       variants={{
         hidden: {},
         visible: {
@@ -92,11 +104,11 @@ export function StaggerItem({ children, className = "" }) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 18 },
+        hidden: { opacity: 0, y: 16 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.45, ease: EASE_SMOOTH },
+          transition: { duration: 0.42, ease: EASE_SMOOTH },
         },
       }}
       className={className}
@@ -113,10 +125,14 @@ export function SafeImage({
   fallbackTitle,
   loading = "lazy",
 }) {
+  const safeSrc = toSafeMediaUrl(src);
   const [failed, setFailed] = useState(false);
-  const cleanSrc = typeof src === "string" ? src.trim() : "";
 
-  if (!cleanSrc || failed) {
+  useEffect(() => {
+    setFailed(false);
+  }, [safeSrc]);
+
+  if (!safeSrc || failed) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-slate-100 text-slate-500 p-6 text-center ${className}`}
@@ -133,7 +149,7 @@ export function SafeImage({
 
   return (
     <img
-      src={cleanSrc}
+      src={safeSrc}
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"

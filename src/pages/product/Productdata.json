@@ -6,7 +6,7 @@
       {
         "id": "Stone-cnc-router-machine-model-2036",
         "name": "Stone cnc router machine model 2036",
-        "image": "/assets/image/product category/Stone-cnc-router-machine-model-2036.png",
+        "image": "/rkc-newdata/images/rk-stone-2036-double-head-1.jpg",
         "automatic": "Yes",
         "productType": "Stone Engraving",
         "computerized": "Yes",
@@ -14,12 +14,13 @@
         "color": "Gray",
         "powerSource": "Electric",
         "rigidity": "High",
-        "motor": "AC Motor"
+        "motor": "AC Motor",
+        "brochurePdf": "/rkc-newdata/RK Stone cnc router 2036 double head.pdf"
       },
       {
         "id": "Stone-CNC-Router-1",
         "name": "Stone CNC Router",
-        "image": "/assets/image/product category/Stone-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "automatic": "Yes",
         "computerized": "Yes",
         "productType": "Stone CNC Router ",
@@ -27,12 +28,30 @@
         "color": "Other",
         "powerSource": "Electric",
         "motor": "AC Motor",
-        "material": "Stainless Steel"
+        "material": "Stainless Steel",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
+      },
+      {
+        "id": "No-Table-1000mm-Stone-CNC-Router",
+        "name": "No-Table Type 1000mm High-Gantry Stone CNC Router",
+        "image": "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
+        "brochurePdf": "/rkc-newdata/1000mm.pdf",
+        "productType": "Open-Floor High-Gantry Stone CNC Router",
+        "modelsAvailable": "RK-2036, RK-2530, RK-2536, RK-2545",
+        "workingArea": "2000×3600mm up to 2500×4500mm",
+        "gantryZHeight": "1000mm Extra-High Clearance",
+        "spindlePower": "7.5 kW Water-Cooled Heavy Stone Spindle",
+        "driveMotor": "High-Torque AC Servo Motor System",
+        "controlSystem": "NK105 / DSP Industrial CNC Controller",
+        "voltage": "380V / 440V Three Phase, 50Hz",
+        "bedStructure": "Heavy Welded Open-Floor No-Table Portal Frame",
+        "generalUse": "Engineered without a flatbed table so massive raw marble, sandstone, and granite blocks up to 1000mm tall can be loaded directly onto the workshop floor for deep architectural and temple carving.",
+        "about": "Built by RK Corporation in Greater Noida for heavy monument fabricators and temple stonework workshops requiring extreme Z-axis clearance, rigid portal steel construction, and continuous wet-cut stability."
       },
       {
         "id": "Stone-CNC-Router-Machine",
         "name": "Stone CNC Router Machine",
-        "image": "/assets/image/product category/Stone-CNC-Router-Machine-1.jpg",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "type": "Horizontal",
         "productType": "Stone CNC Router ",
         "voltage": "220-440 Volt",
@@ -40,12 +59,13 @@
         "warranty": "1 Year",
         "material": "Stainless Steel",
         "powerSource": "Electric",
-        "rigidity": "High"
+        "rigidity": "High",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
       },
       {
         "id": "Stone-CNC-Router",
         "name": "Stone CNC Router",
-        "image": "/assets/image/product category/Stone-CNC-Router-2.jpg",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "automatic": "Yes",
         "productType": "Stone CNC Router ",
         "computerized": "Yes",
@@ -53,12 +73,13 @@
         "material": "Stainless Steel",
         "powerSource": "Electric",
         "rigidity": "High",
-        "motor": "AC Motor"
+        "motor": "AC Motor",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
       },
       {
         "id": "8x4-Feet-Stone-CNC-Router",
         "name": "8x4 Feet Stone CNC Router",
-        "image": "/assets/image/product category/8x4-Feet-Stone-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "automatic": "Yes",
         "productType": "Stone CNC Router",
         "computerized": "Yes",
@@ -110,12 +131,13 @@
           "Uttar Pradesh",
           "Himachal Pradesh"
         ],
-        "about": "We are one of the leading manufacturers and suppliers of 8x4 Feet Stone CNC Router in India. This machine is designed for precise stone engraving and industrial-grade cutting applications, ensuring durability, strength, and superior performance."
+        "about": "We are one of the leading manufacturers and suppliers of 8x4 Feet Stone CNC Router in India. This machine is designed for precise stone engraving and industrial-grade cutting applications, ensuring durability, strength, and superior performance.",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
       },
       {
         "id": "Heavy-Duty-Stone-CNC-Router",
         "name": "Heavy Duty Stone CNC Router",
-        "image": "/assets/image/product category/Heavy-Duty-Stone-CNC-Router.png",
+        "image": "/rkc-newdata/images/stone-3025-3-head-1.jpg",
         "productType": "Stone CNC Router",
         "generalUse": "Heavy Duty Stone CNC Router offers precise stone engraving with high stability, low energy use, durable build, and continuous 24-hour operation capability.",
         "material": "Stainless Steel",
@@ -170,12 +192,13 @@
             "Jammu and Kashmir",
             "Uttarakhand"
           ]
-        }
+        },
+        "brochurePdf": "/rkc-newdata/stone 3025 with 3 head.pdf"
       },
       {
         "id": "Stone-Profile-Cutting-Machine",
         "name": "Stone Profile Cutting Machine",
-        "image": "/assets/image/product category/Stone-profile-cutting-machine.png",
+        "image": "/rkc-newdata/images/rk-stone-profile-cutter-1.jpg",
         "type": "Automatic",
         "productType": "Stone Cutting Machine",
         "voltage": "380 Volt",
@@ -183,12 +206,13 @@
         "warranty": "1 Year",
         "material": "Metal",
         "powerSource": "Electric",
-        "motor": "AC Motor"
+        "motor": "AC Motor",
+        "brochurePdf": "/rkc-newdata/RK stone profile cutter machine.pdf"
       },
       {
         "id": "Stone-cnc-router-model-2536-single-head",
         "name": "Stone cnc router model 2536 single head",
-        "image": "/assets/image/product category/Stone-cnc-router_model-no-2536-single-head.png",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "color": "Gray",
         "motor": "AC Motor",
         "productType": "Stone CNC Router",
@@ -196,19 +220,21 @@
         "material": "Stainless Steel",
         "feature": "Low Energy Consumption",
         "automatic": "Yes",
-        "generalUse": "The Stone CNC Router Model 2536 Single Head is designed for efficient stone engraving and cutting. It delivers high precision and durability, making it ideal for working with marble, granite, and other hard stones while ensuring low energy consumption and consistent performance."
+        "generalUse": "The Stone CNC Router Model 2536 Single Head is designed for efficient stone engraving and cutting. It delivers high precision and durability, making it ideal for working with marble, granite, and other hard stones while ensuring low energy consumption and consistent performance.",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
       },
       {
         "id": "Multi-Purpose-Stone-CNC-Router",
         "name": "Multi Purpose Stone CNC Router",
-        "image": "/assets/image/product category/Multi-Purpose-Stone-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/stone-3025-3-head-1.jpg",
         "type": "Horizontal",
         "productType": "Stone CNC Router",
         "voltage": "220-440 Volt",
         "warranty": "1 Year",
         "automatic": "Yes",
         "computerized": "Yes",
-        "generalUse": "The Multi Purpose Stone CNC Router offers versatile cutting, engraving, and carving on marble, granite, and stone, ensuring precision, durability, and efficiency."
+        "generalUse": "The Multi Purpose Stone CNC Router offers versatile cutting, engraving, and carving on marble, granite, and stone, ensuring precision, durability, and efficiency.",
+        "brochurePdf": "/rkc-newdata/stone 3025 with 3 head.pdf"
       },
       {
         "id": "Metal-Engraving-CNC-Model-4040",
@@ -226,19 +252,20 @@
       {
         "id": "Marble-Engraving-CNC-Router-Machine",
         "name": "Marble Engraving CNC Router Machine",
-        "image": "/assets/image/product category/Marble-Engraving-CNC-Router-Machine.jpg",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "type": "Horizontal, CNC Router",
         "productType": "CNC Router Machine",
         "voltage": "220-440 Volt",
         "warranty": "1 Year",
         "computerized": "Yes",
         "generalUse": "The Marble Engraving CNC Router Machine ensures precise engraving and cutting on marble surfaces, offering durability, accuracy, and efficiency for creative and industrial applications.",
-        "automatic": "Yes"
+        "automatic": "Yes",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
       },
       {
         "id": "Stone-Pillar-Carving-Machine-Model-3036",
         "name": "Stone Pillar Carving Machine Model 3036",
-        "image": "/assets/image/product category/Stone-piller-carving-machine-model3036.png",
+        "image": "/rkc-newdata/images/stone-pillar-carving-machine-1.jpg",
         "material": "Stainless Steel",
         "motor": "AC Motor",
         "productType": "Stone Carving Machine",
@@ -246,24 +273,26 @@
         "powerSource": "Electric",
         "automatic": "Yes",
         "computerized": "Yes",
-        "generalUse": "The Stone Pillar Carving Machine Model 3036 is specially designed for carving and engraving intricate designs on stone pillars, marble, and granite. It delivers high precision, efficiency, and durability for architectural and decorative applications."
+        "generalUse": "The Stone Pillar Carving Machine Model 3036 is specially designed for carving and engraving intricate designs on stone pillars, marble, and granite. It delivers high precision, efficiency, and durability for architectural and decorative applications.",
+        "brochurePdf": "/rkc-newdata/stone piller carving machine.pdf"
       },
       {
         "id": "Stone-CNC-Router-With-Rotary",
         "name": "Stone CNC Router With Rotary",
-        "image": "/assets/image/product category/Stone-CNC-Router-With-Rotary.jpg",
+        "image": "/rkc-newdata/images/stone-pillar-carving-machine-1.jpg",
         "type": "Horizontal",
         "productType": "CNC Router With Rotary",
         "material": "Stainless Steel",
         "powerSource": "Electric",
         "motor": "AC Motor",
         "computerized": "Yes",
-        "generalUse": "The Stone CNC Router with Rotary allows precise cutting, carving, and engraving on cylindrical and irregular stone surfaces, offering versatility, accuracy, and high efficiency."
+        "generalUse": "The Stone CNC Router with Rotary allows precise cutting, carving, and engraving on cylindrical and irregular stone surfaces, offering versatility, accuracy, and high efficiency.",
+        "brochurePdf": "/rkc-newdata/stone piller carving machine.pdf"
       },
       {
         "id": "Multi-Spindle-CNC-Router",
         "name": "Multi Spindle CNC Router",
-        "image": "/assets/image/product category/Multi-Spindle-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/rk-stone-4-head-1.jpg",
         "feature": "High Speed",
         "productType": "Multi Spindle CNC Router",
         "material": "Stainless Steel",
@@ -271,12 +300,13 @@
         "rigidity": "High",
         "computerized": "Yes",
         "generalUse": "he Multi Spindle CNC Router enables simultaneous cutting, carving, and engraving with multiple spindles, ensuring higher productivity, precision, and efficiency for stone and wood.",
-        "automatic": "Yes"
+        "automatic": "Yes",
+        "brochurePdf": "/rkc-newdata/RK STONE 4 HEAD.pdf"
       },
       {
         "id": "Stone-CNC-Router-2",
         "name": "Stone CNC Router",
-        "image": "/assets/image/product category/Stone-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "type": "Horizontal",
         "productType": "Stone CNC Router",
         "voltage": "220-440 Volt",
@@ -284,43 +314,47 @@
         "warranty": "1 Year",
         "material": "Stainless Steel",
         "powerSource": "Electric",
-        "rigidity": "High"
+        "rigidity": "High",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
       },
       {
         "id": "Double-Head-Stone-CNC-Router",
         "name": "Double Head Stone CNC Router",
-        "image": "/assets/image/product category/Double-Head-Stone-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/rk-stone-2036-double-head-1.jpg",
         "type": "Horizontal",
         "productType": "Stone CNC Router",
         "voltage": "220-440 Volt",
         "warranty": "1 Year",
         "automatic": "Yes",
         "computerized": "Yes",
-        "generalUse": "The Double Head Stone CNC Router features dual cutting heads for simultaneous engraving and carving, providing higher productivity, precision, and efficiency on stone surfaces."
+        "generalUse": "The Double Head Stone CNC Router features dual cutting heads for simultaneous engraving and carving, providing higher productivity, precision, and efficiency on stone surfaces.",
+        "brochurePdf": "/rkc-newdata/RK Stone cnc router 2036 double head.pdf"
       },
       {
         "id": "Stone-cnc-router-machine-4head",
         "name": "Stone cnc router machine 4 head",
-        "image": "/assets/image/product category/Stone-cnc-router-machine4-head.png",
+        "image": "/rkc-newdata/images/rk-stone-4-head-1.jpg",
         "type": "Horizontal, CNC Router",
         "productType": "CNC Router",
         "voltage": "220-440 Volt",
         "warranty": "1 Year",
         "automatic": "Yes",
         "computerized": "Yes",
-        "generalUse": "The Stone CNC Router Machine 4 Head is designed for high-volume and multi-head operations on marble, granite, and other stones. It allows simultaneous cutting, carving, and engraving with precision, improving productivity, efficiency, and consistency in stone processing industries."
+        "generalUse": "The Stone CNC Router Machine 4 Head is designed for high-volume and multi-head operations on marble, granite, and other stones. It allows simultaneous cutting, carving, and engraving with precision, improving productivity, efficiency, and consistency in stone processing industries.",
+        "brochurePdf": "/rkc-newdata/RK STONE 4 HEAD.pdf"
       },
       {
         "id": "Stone-CNC-Router-Double-Head",
         "name": "Stone CNC Router Double Head",
-        "image": "/assets/image/product category/Stone-CNC-Router-Double-Head.jpg",
+        "image": "/rkc-newdata/images/rk-stone-2036-double-head-1.jpg",
         "type": "Horizontal, CNC Router",
         "productType": "Stone CNC Router",
         "voltage": "220-440 Volt",
         "warranty": "1 Year",
         "automatic": "Yes",
         "computerized": "Yes",
-        "generalUse": "The Double Spindle Stone CNC Router features two spindles for simultaneous cutting and engraving, enhancing productivity, precision, and efficiency on marble, granite, and stone surfaces."
+        "generalUse": "The Double Spindle Stone CNC Router features two spindles for simultaneous cutting and engraving, enhancing productivity, precision, and efficiency on marble, granite, and stone surfaces.",
+        "brochurePdf": "/rkc-newdata/RK Stone cnc router 2036 double head.pdf"
       },
       {
         "id": "Metal-Engraving-CNC-Model-6090",
@@ -343,7 +377,7 @@
       {
         "id": "Stone-CNC-Router-Machine-1",
         "name": "Stone CNC Router Machine",
-        "image": "/assets/image/product category/Stone-CNC-Router-Machine.jpg",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "productType": "Stone CNC",
         "material": "Stainless Steel",
         "generalUse": "The Stone Engraving CNC Router delivers precise and detailed engraving on marble, granite, and stone surfaces, ensuring durability, accuracy, and high-quality results.",
@@ -351,12 +385,13 @@
         "powerSource": "Electric",
         "automatic": "Yes",
         "computerized": "Yes",
-        "warranty": "1 Year"
+        "warranty": "1 Year",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
       },
       {
         "id": "Double-Spindle-Stone-CNC-Router",
         "name": "Double Spindle Stone CNC Router",
-        "image": "/assets/image/product category/Double-Spindle-Stone-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/rk-stone-2036-double-head-1.jpg",
         "productType": " Spindle Stone",
         "type": "Horizontal",
         "generalUse": "The Double Spindle Stone CNC Router features two spindles for simultaneous cutting and engraving, providing enhanced productivity, precision, and efficiency on stone surfaces.",
@@ -364,12 +399,13 @@
         "rigidity": "High",
         "powerSource": "Electric",
         "automatic": "Yes",
-        "warranty": "1 Year"
+        "warranty": "1 Year",
+        "brochurePdf": "/rkc-newdata/RK Stone cnc router 2036 double head.pdf"
       },
       {
         "id": "Stone-Cutting-CNC-Router-Machine",
         "name": "Stone Cutting CNC Router Machine",
-        "image": "/assets/image/product category/Stone-Cutting-CNC-Router-Machine.jpg",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "productType": "Cutting CNC Router",
         "type": "CNC Router",
         "generalUse": "The Stone Cutting CNC Router Machine offers precise cutting and shaping of marble, granite, and stone, ensuring durability, efficiency, and high-quality results for industrial and decorative applications.",
@@ -377,12 +413,13 @@
         "rigidity": "High",
         "powerSource": "Electric",
         "automatic": "Yes",
-        "warranty": "1 Year"
+        "warranty": "1 Year",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
       },
       {
         "id": "Stone-Engraving-CNC-Router",
         "name": "Stone Engraving CNC Router",
-        "image": "/assets/image/product category/Stone-Engraving-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "productType": "CNC Router",
         "type": "CNC Router",
         "rigidity": "High",
@@ -390,12 +427,13 @@
         "voltage": "220-440 Volt",
         "computerized": "Yes",
         "generalUse": "The Stone Engraving CNC Router enables precise and detailed engraving on marble, granite, and other stone surfaces, ensuring durability, accuracy, and superior-quality results.",
-        "warranty": "1 Year"
+        "warranty": "1 Year",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
       },
       {
         "id": "Marble-and-Carving-Machine",
         "name": "Marble and Carving Machine",
-        "image": "/assets/image/product category/Marble-Engraving-CNC-Router-Machine.jpg",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "productType": "Carving Machine",
         "type": "Horizontal",
         "rigidity": "High",
@@ -403,12 +441,13 @@
         "powerSource": "Electric",
         "automatic": "Yes",
         "computerized": "Yes",
-        "generalUse": "The Marble and Carving Machine is designed for precise cutting, engraving, and carving on marble and stone surfaces, delivering high-quality, durable, and efficient results."
+        "generalUse": "The Marble and Carving Machine is designed for precise cutting, engraving, and carving on marble and stone surfaces, delivering high-quality, durable, and efficient results.",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
       },
       {
         "id": "Stone-Carving-CNC-Machine",
         "name": "Stone Carving CNC Machine",
-        "image": "/assets/image/product category/Stone-Carving-CNC-Machine.jpg",
+        "image": "/rkc-newdata/images/stone-3025-3-head-1.jpg",
         "productType": "Carving CNC Machine ",
         "material": "Stainless Steel",
         "color": "White",
@@ -416,24 +455,26 @@
         "powerSource": "Electric",
         "generalUse": "The Stone Carving CNC Machine provides precise carving, engraving, and shaping on marble, granite, and other stone surfaces, ensuring durability, accuracy, and efficient performance.",
         "automatic": "Yes",
-        "warranty": "1 Year"
+        "warranty": "1 Year",
+        "brochurePdf": "/rkc-newdata/stone 3025 with 3 head.pdf"
       },
       {
         "id": "Stone-Engraving-CNC-Router-1",
         "name": "Stone Engraving CNC Router",
-        "image": "/assets/image/product category/Stone-Engraving-CNC-Router-1.jpg",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "productType": "Engraving CNC Router",
         "material": "Stainless Steel",
         "voltage": "220-440 Volt",
         "powerSource": "Electric",
         "automatic": "Yes",
         "generalUse": "The Stone Engraving CNC Router is designed for accurate engraving and carving on marble, granite, and stone surfaces, ensuring durability, efficiency, and high-quality results.",
-        "warranty": "1 Year"
+        "warranty": "1 Year",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
       },
       {
         "id": "Marble-Engraving-Stone-CNC-Router",
         "name": "Marble Engraving Stone CNC Router",
-        "image": "/assets/image/product category/Marble-Engraving-Stone-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
         "productType": "Engraving CNC Router",
         "type": "Horizontal, CNC Router",
         "material": "Stainless Steel",
@@ -442,7 +483,8 @@
         "automatic": "Yes",
         "computerized": "Yes",
         "generalUse": "The Marble Engraving Stone CNC Router delivers precise engraving and carving on marble and stone surfaces, ensuring durability, accuracy, and high-quality performance for various applications.",
-        "warranty": "1 Year"
+        "warranty": "1 Year",
+        "brochurePdf": "/rkc-newdata/stone cnc router 1325 single head.pdf"
       }
     ]
   },
@@ -453,7 +495,7 @@
       {
         "id": "Wood-Engraving-CNC-Router-Machine",
         "name": "Wood Engraving CNC Router Machine",
-        "image": "/assets/image/product category/Wood-Engraving-CNC-Router-Machine.jpg",
+        "image": "/rkc-newdata/images/catalog-wood-engraving-1325-1.jpg",
         "productType": "Engraving CNC Router",
         "type": "Horizontal, CNC Router",
         "generalUse": "The Wood Engraving CNC Router provides precise carving, cutting, and engraving on wood surfaces, ensuring accuracy, durability, and high-quality results for creative and industrial applications.",
@@ -461,12 +503,13 @@
         "powerSource": "Electric",
         "computerized": "Yes",
         "rigidity": "High",
-        "warranty": "1 Year"
+        "warranty": "1 Year",
+        "brochurePdf": "/rkc-newdata/catalog wood engraving 1325.pdf"
       },
       {
         "id": "CNC-Rotary-Machine",
         "name": "CNC Rotary Machine",
-        "image": "/assets/image/product category/CNC-Rotary-Machine.jpg",
+        "image": "/rkc-newdata/images/stone-pillar-machine-1.jpg",
         "productType": "Wood CNC Router",
         "generalUse": "The CNC Rotary Machine is designed for precise rotary cutting, carving, and engraving on wood and similar materials. With multi-spindle and rotary functionality, it offers high productivity, exceptional accuracy, and smooth operation for furniture and decorative components.",
         "material": "Stainless Steel",
@@ -520,7 +563,8 @@
           "Uttar Pradesh",
           "Himachal Pradesh"
         ],
-        "description": "The CNC Rotary Machine is a high-speed, multi-spindle CNC router equipped with rotary functionality for advanced wood carving and shaping. Built with stainless steel for durability, it delivers superior accuracy of 0.05 mm and supports large job sizes up to 1800x1800 mm. Its dual-motor, 2-rack drive system ensures stable, vibration-free performance even under continuous operation. Ideal for furniture and artistic wood applications, the machine offers automation, efficiency, and reliability."
+        "description": "The CNC Rotary Machine is a high-speed, multi-spindle CNC router equipped with rotary functionality for advanced wood carving and shaping. Built with stainless steel for durability, it delivers superior accuracy of 0.05 mm and supports large job sizes up to 1800x1800 mm. Its dual-motor, 2-rack drive system ensures stable, vibration-free performance even under continuous operation. Ideal for furniture and artistic wood applications, the machine offers automation, efficiency, and reliability.",
+        "brochurePdf": "/rkc-newdata/stone piller machine.pdf"
       }
     ]
   },
@@ -531,7 +575,7 @@
       {
         "id": "Wood-CNC-Router",
         "name": "Wood CNC Router",
-        "image": "/assets/image/product category/Wood-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/rk-1325-wood-cnc-1.jpg",
         "type": "Horizontal, CNC Router",
         "productType": "Wood CNC Router",
         "motor": "AC Motor",
@@ -540,12 +584,13 @@
         "computerized": "Yes",
         "warranty": "1 Year",
         "feature": "High Speed",
-        "generalUse": "The Wood CNC Router delivers precise cutting, carving, and engraving on wood surfaces, ensuring accuracy, durability, and high-quality results for furniture, decorative, and industrial applications."
+        "generalUse": "The Wood CNC Router delivers precise cutting, carving, and engraving on wood surfaces, ensuring accuracy, durability, and high-quality results for furniture, decorative, and industrial applications.",
+        "brochurePdf": "/rkc-newdata/RK 1325 WOOD CNC.pdf"
       },
       {
         "id": "Wood-CNC-Router-Model-No-1325",
         "name": "Wood CNC Router Model No 1325",
-        "image": "/assets/image/product category/Wood-cnc-route-model-no-1325.png",
+        "image": "/rkc-newdata/images/rk-1325-wood-cnc-1.jpg",
         "type": "Horizontal CNC Router",
         "material": "Stainless Steel",
         "productType": "Wood CNC Router",
@@ -554,12 +599,13 @@
         "voltage": "220-440 Volt",
         "computerized": "Yes",
         "powerSource": "Electric",
-        "generalUse": "The Wood CNC Router Model No 1325 is designed for precise cutting, carving, and engraving on wooden panels and components. It ensures high accuracy, efficiency, and superior-quality finishes for furniture, decorative items, and other woodworking projects."
+        "generalUse": "The Wood CNC Router Model No 1325 is designed for precise cutting, carving, and engraving on wooden panels and components. It ensures high accuracy, efficiency, and superior-quality finishes for furniture, decorative items, and other woodworking projects.",
+        "brochurePdf": "/rkc-newdata/RK 1325 WOOD CNC.pdf"
       },
       {
         "id": "CNC-Router-1",
         "name": "CNC Router",
-        "image": "/assets/image/product category/CNC-Router.jpg",
+        "image": "/rkc-newdata/images/rk-1325-wood-cnc-1.jpg",
         "productType": "CNC Router",
         "type": "Horizontal CNC Router",
         "material": "Stainless Steel",
@@ -626,7 +672,8 @@
           "Uttar Pradesh",
           "Delhi"
         ],
-        "description": "The CNC Router RK 1325 by R K Corporation is a high-performance machine built for precision cutting and engraving on wood, acrylic, and plastic. Equipped with a 9.0KW Italian HSD spindle, Taiwan Syntec control system, and Delta servo system, it ensures unmatched speed and accuracy. Featuring THK rails, a German vacuum pump, and a sturdy stainless steel frame, it supports a working area of 1300x2500x200 mm. With a top speed of 45,000 mm/min and advanced automation, this CNC router delivers exceptional performance for industrial woodworking and creative applications."
+        "description": "The CNC Router RK 1325 by R K Corporation is a high-performance machine built for precision cutting and engraving on wood, acrylic, and plastic. Equipped with a 9.0KW Italian HSD spindle, Taiwan Syntec control system, and Delta servo system, it ensures unmatched speed and accuracy. Featuring THK rails, a German vacuum pump, and a sturdy stainless steel frame, it supports a working area of 1300x2500x200 mm. With a top speed of 45,000 mm/min and advanced automation, this CNC router delivers exceptional performance for industrial woodworking and creative applications.",
+        "brochurePdf": "/rkc-newdata/RK 1325 WOOD CNC.pdf"
       },
       {
         "id": "Wood-Auto-Tools-Changer-CNC-Router-Machine-Multi",
@@ -658,7 +705,11 @@
         "powerKW": "7.5 KW",
         "modelNumber": "RK 2030",
         "workingArea": "2000x3000x700 mm",
-        "applicableMaterials": ["Wood", "Plastic", "Acrylic"],
+        "applicableMaterials": [
+          "Wood",
+          "Plastic",
+          "Acrylic"
+        ],
         "application": "Wood Mould and Pattern Making",
         "brand": "R K Corporation",
         "price": "Rs 18.5 Lakh / Piece",
@@ -699,7 +750,7 @@
       {
         "id": "Wood-Cutting-CNC-Routers",
         "name": "Wood Cutting CNC Routers",
-        "image": "/assets/image/product category/Wood-Cutting-CNC-Routers.jpg",
+        "image": "/rkc-newdata/images/rk-1325-wood-cnc-1.jpg",
         "productType": "Wood CNC Router",
         "type": "Horizontal CNC Router",
         "material": "Stainless Steel",
@@ -741,8 +792,11 @@
           "Eastern Europe",
           "North America"
         ],
-        "domesticMarkets": ["All India"],
-        "description": "The Wood Cutting CNC Router RK1325 B is a high-performance, automatic wood router featuring a 3.0KW air-cooled spindle (upgradeable to Italian HSD 6.0KW). Built with a vacuum table, Taiwan Delta inverter, and Japanese Hiwin linear rails, it ensures exceptional precision and stability. The router supports large work areas of 1300x2500x200mm, operating at speeds up to 25000 mm/min. Ideal for detailed carving, furniture production, and panel cutting, this machine delivers durability, reliability, and top-tier efficiency for industrial woodworking operations."
+        "domesticMarkets": [
+          "All India"
+        ],
+        "description": "The Wood Cutting CNC Router RK1325 B is a high-performance, automatic wood router featuring a 3.0KW air-cooled spindle (upgradeable to Italian HSD 6.0KW). Built with a vacuum table, Taiwan Delta inverter, and Japanese Hiwin linear rails, it ensures exceptional precision and stability. The router supports large work areas of 1300x2500x200mm, operating at speeds up to 25000 mm/min. Ideal for detailed carving, furniture production, and panel cutting, this machine delivers durability, reliability, and top-tier efficiency for industrial woodworking operations.",
+        "brochurePdf": "/rkc-newdata/RK 1325 WOOD CNC.pdf"
       }
     ]
   },
@@ -753,19 +807,20 @@
       {
         "id": "Furniture-CNC-Router",
         "name": "Furniture CNC Router",
-        "image": "/assets/image/product category/Furniture-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/rk-1325-wood-cnc-1.jpg",
         "motor": "AC Motor",
         "generalUse": "The Furniture CNC Router provides precise cutting, carving, and engraving on wood, delivering durability, efficiency, and high-quality results for furniture manufacturing and decorative applications.",
         "computerized": "Yes",
         "rigidity": "High",
         "automatic": "Yes",
         "voltage": "220-440 Volt",
-        "productType": "Furniture CNC Router"
+        "productType": "Furniture CNC Router",
+        "brochurePdf": "/rkc-newdata/RK 1325 WOOD CNC.pdf"
       },
       {
         "id": "CNC-Router",
         "name": "CNC Router",
-        "image": "/assets/image/product category/CNC-Router-1.jpg",
+        "image": "/rkc-newdata/images/rk-1325-wood-cnc-1.jpg",
         "productType": "CNC Router",
         "material": "Stainless Steel",
         "motor": "AC Motor",
@@ -774,7 +829,8 @@
         "voltage": "220-420 Volt",
         "powerSource": "Electric",
         "type": "Horizontal, CNC Router",
-        "warranty": "1 Year"
+        "warranty": "1 Year",
+        "brochurePdf": "/rkc-newdata/RK 1325 WOOD CNC.pdf"
       }
     ]
   },
@@ -797,19 +853,20 @@
       {
         "id": "High-Speed-Woodworking-CNC-Router",
         "name": "High Speed Woodworking CNC Router",
-        "image": "/assets/image/product category/High-Speed-Woodworking-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/catalog-wood-engraving-1325-1.jpg",
         "material": "Stainless Steel",
         "type": "CNC Router",
         "warranty": "1 Year",
         "productType": "Woodworking CNC Routers",
         "computerized": "Yes",
         "powerSource": "Electric",
-        "generalUse": "The High Speed Woodworking CNC Router delivers fast and precise cutting, carving, and engraving on wood, ensuring efficiency, durability, and superior-quality results for furniture and decorative applications."
+        "generalUse": "The High Speed Woodworking CNC Router delivers fast and precise cutting, carving, and engraving on wood, ensuring efficiency, durability, and superior-quality results for furniture and decorative applications.",
+        "brochurePdf": "/rkc-newdata/catalog wood engraving 1325.pdf"
       },
       {
         "id": "3D-Woodworking-CNC-Router",
         "name": "3D Woodworking CNC Router",
-        "image": "/assets/image/product category/3D-Woodworking-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/catalog-wood-engraving-1325-1.jpg",
         "automatic": "Yes",
         "rigidity": "High",
         "material": "Stainless Steel",
@@ -817,12 +874,13 @@
         "warranty": "1 Year",
         "motor": "AC Motor",
         "productType": "Woodworking CNC Routers",
-        "generalUse": "The 3D Woodworking CNC Router enables detailed 3D carving, cutting, and engraving on wood, ensuring precision, durability, and high-quality results for furniture and artistic designs."
+        "generalUse": "The 3D Woodworking CNC Router enables detailed 3D carving, cutting, and engraving on wood, ensuring precision, durability, and high-quality results for furniture and artistic designs.",
+        "brochurePdf": "/rkc-newdata/catalog wood engraving 1325.pdf"
       },
       {
         "id": "Vacuum-Bed-CNC-Router",
         "name": "Vacuum Bed CNC Router",
-        "image": "/assets/image/product category/Vacuum-Bed-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/catalog-wood-engraving-1325-1.jpg",
         "voltage": "220-440 Volt",
         "warranty": "1 Year",
         "productType": "Woodworking CNC Routers",
@@ -830,7 +888,8 @@
         "generalUse": "The Vacuum Bed CNC Router features a strong suction table for stable material holding, ensuring precise cutting, carving, and engraving with durability, efficiency, and high-quality results.",
         "computerized": "Yes",
         "material": "Stainless Steel",
-        "rigidity": "High"
+        "rigidity": "High",
+        "brochurePdf": "/rkc-newdata/catalog wood engraving 1325.pdf"
       }
     ]
   },
@@ -953,7 +1012,12 @@
           "workingVoltage": "AC380V/60HZ, 1-phase",
           "commandCode": "G Code",
           "computerInterface": "USB 2.0",
-          "software": ["Artengraver", "Ucancam v9", "Type3", "Artcam"],
+          "software": [
+            "Artengraver",
+            "Ucancam v9",
+            "Type3",
+            "Artcam"
+          ],
           "controls": "DSP / Mach3 Controller System",
           "weight": "350 kg"
         }
@@ -1042,7 +1106,7 @@
       {
         "id": "3D-Stone-CNC-Router",
         "name": "3D Stone CNC Router",
-        "image": "/assets/image/Stone-3D-CNC-Machine.jpg",
+        "image": "/rkc-newdata/images/stone-pillar-machine-1.jpg",
         "productType": "Wood Router",
         "generalUse": "The 3D Stone CNC Router enables detailed 3D carving, cutting, and engraving on stone surfaces, ensuring precision, durability, and high-quality results for furniture and artistic applications.",
         "material": "Stainless Steel",
@@ -1094,7 +1158,8 @@
           "spindlePower": "3 KW",
           "spindleSpeed": "18000 RPM",
           "xyWorkingArea": "1300 x 2500 mm"
-        }
+        },
+        "brochurePdf": "/rkc-newdata/stone piller machine.pdf"
       }
     ]
   },
@@ -1168,7 +1233,7 @@
       {
         "id": "Pillar-Carving-Machine",
         "name": "Pillar Carving Machine",
-        "image": "/assets/image/product category/Pillar-Carving-Machine.jpg",
+        "image": "/rkc-newdata/images/stone-pillar-carving-machine-1.jpg",
         "productType": "Carving Machine",
         "generalUse": "The Pillar Carving Machine is designed for precise carving and engraving on stone or wood pillars, delivering detailed designs, durability, and high-quality craftsmanship.",
         "material": "Stainless Steel",
@@ -1222,7 +1287,8 @@
           "machineCapacity": "100 sheet",
           "application": "Wood, Acrylic, ACP Plastic",
           "automaticGrade": "On"
-        }
+        },
+        "brochurePdf": "/rkc-newdata/stone piller carving machine.pdf"
       }
     ]
   },
@@ -1233,7 +1299,7 @@
       {
         "id": "CNC-Router-With-Rotary",
         "name": "CNC Router With Rotary",
-        "image": "/assets/image/product category/CNC-Router-With-Rotary.jpg",
+        "image": "/rkc-newdata/images/stone-pillar-machine-1.jpg",
         "productType": "CNC Router",
         "generalUse": "The CNC Router with Rotary enables precise cutting, carving, and engraving on cylindrical or irregular materials, ensuring versatility, accuracy, and high-quality results.",
         "material": "Stainless Steel",
@@ -1286,7 +1352,8 @@
           "generalUse": "As Router",
           "motor": "AC Motor",
           "voltage": "220-440 Volt (v)"
-        }
+        },
+        "brochurePdf": "/rkc-newdata/stone piller machine.pdf"
       }
     ]
   },
@@ -1547,7 +1614,7 @@
       {
         "id": "Multi-Head-CNC-Router",
         "name": "Multi-Head CNC Router",
-        "image": "/assets/image/product category/Multi-Head-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/rk-stone-4-head-1.jpg",
         "productType": "CNC Router",
         "generalUse": "The Multi-Head CNC Router features multiple cutting heads for simultaneous engraving and carving, enhancing productivity, precision, and efficiency on wood, stone, or metal surfaces.",
         "material": "Stainless Steel",
@@ -1612,7 +1679,8 @@
           "colletsAndCutters": "20 cutters (3.175, 4, 6), 3 collets",
           "operationSystem": "DSP controller/Mach3 controller",
           "designSoftware": "UcancamV9/TYPE3/ARTCAM/artengraver"
-        }
+        },
+        "brochurePdf": "/rkc-newdata/RK STONE 4 HEAD.pdf"
       }
     ]
   },
@@ -1623,7 +1691,7 @@
       {
         "id": "4-Axis-CNC-Router",
         "name": "4 Axis CNC Router",
-        "image": "/assets/image/product category/4-Axis-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/stone-pillar-machine-1.jpg",
         "productType": "CNC Router",
         "generalUse": "The 4-Axis CNC Router enables precise cutting, carving, and engraving with rotational axis control, allowing complex designs on wood, metal, stone, and acrylic with high accuracy and efficiency.",
         "material": "Stainless Steel",
@@ -1683,7 +1751,8 @@
           "commandLanguage": "G code F/S",
           "workingVoltage": "380V/60HZ 3 Phase",
           "operatingSystem": "Syntec system or OSAI"
-        }
+        },
+        "brochurePdf": "/rkc-newdata/stone piller machine.pdf"
       }
     ]
   },
@@ -1838,7 +1907,7 @@
       {
         "id": "Wood-Carving-CNC-Router",
         "name": "Wood Carving CNC Router",
-        "image": "/assets/image/product category/Wood-Carving-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/rk-1325-wood-cnc-1.jpg",
         "productType": "Wood Carving Router",
         "generalUse": "The Wood Carving CNC Router delivers precise carving, cutting, and engraving on wood, ensuring high-quality, detailed designs with durability and efficient performance for furniture and decorative projects.",
         "material": "Stainless Steel",
@@ -1896,7 +1965,8 @@
           "collet": "ER25",
           "software": "Ucanam Software",
           "netWeight": "1500 KG"
-        }
+        },
+        "brochurePdf": "/rkc-newdata/RK 1325 WOOD CNC.pdf"
       }
     ]
   },
@@ -1907,7 +1977,7 @@
       {
         "id": "Granite-CNC-Router",
         "name": "Granite CNC Router",
-        "image": "/assets/image/product category/Granite-CNC-Router.jpg",
+        "image": "/rkc-newdata/images/stone-3025-3-head-1.jpg",
         "productType": "CNC Router",
         "generalUse": "The Granite CNC Router provides precise cutting, carving, and engraving on granite and other hard stone surfaces, ensuring durability, accuracy, and high-quality results for industrial and decorative applications.",
         "material": "Stainless Steel",
@@ -1972,7 +2042,8 @@
           "software": "Art engraver / ucancam V9 / type3 / art cam",
           "controls": "DSP / Mach3 Controller System",
           "weight": "2300 KG"
-        }
+        },
+        "brochurePdf": "/rkc-newdata/stone 3025 with 3 head.pdf"
       }
     ]
   },
@@ -2159,7 +2230,7 @@
       {
         "id": "CNC-Router-With-2-Spindle",
         "name": "CNC Router With 2 Spindle",
-        "image": "/assets/image/product category/CNC-Router-With-2-Spindle.jpg",
+        "image": "/rkc-newdata/images/rk-stone-2036-double-head-1.jpg",
         "productType": "CNC Router",
         "generalUse": "The CNC Router with 2 Spindles enables simultaneous cutting and engraving, enhancing productivity, precision, and efficiency on wood, stone, or metal surfaces for industrial and decorative applications.",
         "material": "Stainless Steel",
@@ -2169,7 +2240,10 @@
         "rigidity": "High",
         "minimumOrderQuantity": "1 Unit",
         "deliveryTime": "10 Days",
-        "paymentTerms": ["Cheque", "Cash Advance (CA)"],
+        "paymentTerms": [
+          "Cheque",
+          "Cash Advance (CA)"
+        ],
         "exportMarkets": [
           "Western Europe",
           "Australia",
@@ -2208,7 +2282,8 @@
           "spindleSpeed": "24000 RPM",
           "xYAxisWorkingArea": "1300 x 2500 mm",
           "zAxisWorkingArea": "250 mm"
-        }
+        },
+        "brochurePdf": "/rkc-newdata/RK Stone cnc router 2036 double head.pdf"
       }
     ]
   },

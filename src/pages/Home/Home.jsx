@@ -23,7 +23,7 @@ export default function Home() {
     title: "RK Corporation – CNC Stone, Wood & Metal Router Manufacturer",
     description:
       "Manufacture and supply high-precision CNC stone engraving machines, woodworking routers, and metal CNC systems from Greater Noida, India. Request a quote.",
-    image: "/assets/image/Product/Stone-cnc-router-machine4-head.jpg",
+    image: "/rkc-newdata/images/rk-stone-4-head-1.jpg",
   });
 
   return (

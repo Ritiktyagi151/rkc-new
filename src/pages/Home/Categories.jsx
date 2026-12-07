@@ -7,37 +7,81 @@ import { Reveal, SafeImage, EASE_SMOOTH } from "../../components/MotionPrimitive
 const CATEGORY_PRODUCTS = {
   "Stone CNC Router": [
     {
-      name: "Stone CNC Router 4-Head",
-      spec: "Multi-Head · Heavy Bed",
-      img: "/assets/image/product category/Stone-cnc-router-machine4-head.png",
+      name: "Stone CNC Router 4-Head (RK-3015)",
+      spec: "4 Spindles · Heavy SS Bed",
+      img: "/rkc-newdata/images/rk-stone-4-head-1.jpg",
       link: "/product/Stone-cnc-router-machine-4head",
     },
     {
-      name: "Stone CNC Router Model 2036",
-      spec: "AC Motor · Computerized",
-      img: "/assets/image/product category/Stone-cnc-router-machine-model-2036.png",
+      name: "Stone CNC Router RK-2036 Double Head",
+      spec: "2 Spindles · Computerized",
+      img: "/rkc-newdata/images/rk-stone-2036-double-head-1.jpg",
       link: "/product/Stone-cnc-router-machine-model-2036",
     },
     {
-      name: "Stone CNC Model 2536 Single Head",
-      spec: "Single Spindle · High Rigidity",
-      img: "/assets/image/product category/Stone-cnc-router_model-no-2536-single-head.png",
+      name: "Super Model RK-3025 3-Head Stone CNC",
+      spec: "3 Spindles · High Output",
+      img: "/rkc-newdata/images/stone-3025-3-head-1.jpg",
+      link: "/product/Heavy-Duty-Stone-CNC-Router",
+    },
+    {
+      name: "Stone CNC Router RK-1325 Single Head",
+      spec: "Single Spindle · Precision Bed",
+      img: "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
       link: "/product/Stone-cnc-router-model-2536-single-head",
     },
     {
-      name: "Stone Profile Cutting Machine",
-      spec: "Edge Profiling · Automated",
-      img: "/assets/image/product category/Stone-profile-cutting-machine.png",
+      name: "No-Table 1000mm High-Gantry Stone CNC",
+      spec: "1000mm Z-Height · Heavy Blocks",
+      img: "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
+      link: "/product/No-Table-1000mm-Stone-CNC-Router",
+    },
+  ],
+  "Pillar & Profile CNC": [
+    {
+      name: "Stone Pillar Carving Machine (Dual Head)",
+      spec: "Spindle + Saw Blade · 4th Axis",
+      img: "/rkc-newdata/images/stone-pillar-carving-machine-1.jpg",
+      link: "/product/Stone-Pillar-Carving-Machine-Model-3036",
+    },
+    {
+      name: "Dual-Bed Stone Pillar & Slab CNC Machine",
+      spec: "Rotary Axis + Flat T-Slot Bed",
+      img: "/rkc-newdata/images/stone-pillar-machine-1.jpg",
+      link: "/product/CNC-Router-With-Rotary",
+    },
+    {
+      name: "RK-2536 Stone Profile Cutting Machine",
+      spec: "Double Head · Edge Profiling",
+      img: "/rkc-newdata/images/rk-stone-profile-cutter-1.jpg",
       link: "/product/Stone-Profile-Cutting-Machine",
     },
     {
-      name: "Stone Pillar Carving Model 3036",
-      spec: "Cylindrical Stone · 4th Axis",
-      img: "/assets/image/product category/Stone-piller-carving-machine-model3036.png",
-      link: "/product/Stone-Pillar-Carving-Machine-Model-3036",
+      name: "No-Table 1000mm Stone Block CNC",
+      spec: "Open-Floor Portal · 7.5kW",
+      img: "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
+      link: "/product/No-Table-1000mm-Stone-CNC-Router",
+    },
+    {
+      name: "3D Stone CNC Router",
+      spec: "Sculptural Relief · Wet Cut",
+      img: "/assets/image/Stone-3D-CNC-Machine.jpg",
+      link: "/product/3D-Stone-CNC-Router",
     },
   ],
   "Wood Engraving CNC": [
+    {
+      name: "Wood CNC Router Model RK-1325",
+      spec: "1300×2500mm · Heavy Gantry",
+      img: "/rkc-newdata/images/rk-1325-wood-cnc-1.jpg",
+      link: "/product/Wood-CNC-Router-Model-No-1325",
+    },
+    {
+      name: "Wood Engraving RK-1325 (Vacuum / Rotary)",
+      spec: "Roller · Vacuum · Side Rotary",
+      img: "/rkc-newdata/images/catalog-wood-engraving-1325-1.jpg",
+      link: "/product/Wood-Engraving-CNC-Router-Machine",
+    },
     {
       name: "Wood Auto Tool Changer Multi",
       spec: "ATC Carousel · Batch Output",
@@ -45,22 +89,10 @@ const CATEGORY_PRODUCTS = {
       link: "/product/Wood-Auto-Tools-Changer-CNC-Router-Machine-Multi",
     },
     {
-      name: "Wood CNC Router Model 1325",
-      spec: "1300×2500mm · Vacuum Ready",
-      img: "/assets/image/product category/Wood-cnc-route-model-no-1325.png",
-      link: "/product/Wood-CNC-Router-Model-No-1325",
-    },
-    {
       name: "Wood CNC Multi-Head Router",
       spec: "Multi-Spindle · Furniture",
       img: "/assets/image/product category/Wood-cnc-router-machine-multi-head.png",
       link: "/product/Multi-Head-CNC-Router",
-    },
-    {
-      name: "Wood Engraving CNC Router",
-      spec: "High-Speed Spindle · MDF & Teak",
-      img: "/assets/image/bg themes/Wood-Engraving-CNC-Router-Machine.png",
-      link: "/product/Wood-Engraving-CNC-Router-Machine",
     },
     {
       name: "CNC Rotary Machine",
@@ -127,9 +159,9 @@ const CATEGORY_PRODUCTS = {
       link: "/product/Metal-Laser-Machine",
     },
     {
-      name: "Granite CNC Router",
+      name: "Granite CNC Router (3-Head)",
       spec: "Heavy Gantry · Hard Surface",
-      img: "/assets/image/product category/Granite-CNC-Router.png",
+      img: "/rkc-newdata/images/stone-3025-3-head-1.jpg",
       link: "/product/Granite-CNC-Router",
     },
   ],
@@ -141,9 +173,9 @@ export default function Categories() {
   const [activeCategory, setActiveCategory] = useState(CATEGORY_KEYS[0]);
 
   return (
-    <section className="bg-[#EFF6FF] py-16 lg:py-20 border-b border-blue-200">
+    <section className="bg-[#EFF6FF] py-14 sm:py-16 lg:py-20 border-b border-blue-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10">
           <div>
             <p className="text-xs font-bold text-[#DC2626] tracking-wide mb-2">
               Machine Series by Material
@@ -153,11 +185,11 @@ export default function Categories() {
             </h2>
           </div>
 
-          {/* Interactive Segmented Control */}
+          {/* Responsive Horizontally-Scrollable Segmented Control on Mobile/Tablet */}
           <div
             role="tablist"
             aria-label="CNC Machine Categories"
-            className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-white border border-blue-200/80 rounded-xl shadow-sm self-start lg:self-auto"
+            className="flex items-center gap-1 p-1.5 bg-white border border-blue-200/80 rounded-xl shadow-sm overflow-x-auto scrollbar-hide max-w-full"
           >
             {CATEGORY_KEYS.map((category) => {
               const selected = activeCategory === category;
@@ -168,7 +200,7 @@ export default function Categories() {
                   type="button"
                   aria-selected={selected}
                   onClick={() => setActiveCategory(category)}
-                  className={`relative px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                  className={`relative px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors duration-200 whitespace-nowrap shrink-0 ${
                     selected
                       ? "text-white"
                       : "text-slate-600 hover:text-[#1D4ED8]"
@@ -204,7 +236,7 @@ export default function Categories() {
                 to={product.link}
                 className="group bg-white rounded-2xl border border-blue-100 overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1.5 hover:border-[#1D4ED8]/50 hover:shadow-lg hover:shadow-blue-900/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
               >
-                <div className="bg-[#F8FAFC] border-b border-slate-200 h-48 p-4 flex items-center justify-center overflow-hidden">
+                <div className="bg-[#F8FAFC] border-b border-slate-200 h-48 p-3.5 flex items-center justify-center overflow-hidden">
                   <SafeImage
                     src={product.img}
                     alt={product.name}

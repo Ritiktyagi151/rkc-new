@@ -5,57 +5,62 @@ import { Reveal, SafeImage } from "../../components/MotionPrimitives";
 
 const FEATURED_SYSTEMS = [
   {
-    title: "Stone CNC Router Model 2036",
+    title: "Stone CNC Router RK-2036 Double Head",
     category: "Heavy-Duty Stone Carving",
     description:
-      "High-rigidity multi-axis stone router engineered for deep temple relief, granite engraving, and architectural marble slabs.",
-    image: "/assets/image/Product/Stone-cnc-router-machine-model-2036.jpg",
+      "Dual-spindle high-rigidity stone router engineered for deep temple relief, granite engraving, and architectural marble slabs.",
+    image: "/rkc-newdata/images/rk-stone-2036-double-head-1.jpg",
     link: "/product/Stone-cnc-router-machine-model-2036",
-    span: "lg:col-span-6 lg:row-span-2 min-h-[340px] lg:min-h-[480px]",
+    span: "sm:col-span-2 lg:col-span-6 lg:row-span-2",
+    mediaHeight: "aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-[340px]",
   },
   {
-    title: "3D Stone CNC Machine",
-    category: "Sculptural 3D Relief",
+    title: "Dual-Bed Stone Pillar & Saw CNC",
+    category: "Rotary Pillar + Flat Bed",
     description:
-      "Multi-axis 3D relief engraving for monuments, decorative stone panels, and sandstone architecture.",
-    image: "/assets/image/Stone-3D-CNC-Machine.jpg",
-    link: "/product/3D-Stone-CNC-Router",
-    span: "lg:col-span-3 min-h-[230px]",
-  },
-  {
-    title: "CNC Router With Rotary Axis",
-    category: "Cylindrical Pillar Turning",
-    description:
-      "4th-axis rotary attachment for carved marble pillars, balustrades, and bespoke furniture legs.",
-    image: "/assets/image/Product/Cnc-router-machine-model-no-1325-with-rotary-axis.jpg",
+      "Combined heavy-duty rotary pillar lathe and flat stainless T-slot bed with spindle & diamond saw blade.",
+    image: "/rkc-newdata/images/stone-pillar-machine-1.jpg",
     link: "/product/CNC-Router-With-Rotary",
-    span: "lg:col-span-3 min-h-[230px]",
+    span: "lg:col-span-3",
+    mediaHeight: "aspect-[16/10] lg:h-44",
   },
   {
-    title: "Wood Auto Tool Changer Multi",
+    title: "No-Table 1000mm High-Gantry CNC",
+    category: "Oversized Stone Blocks",
+    description:
+      "Open-floor portal gantry with 1000mm Z-clearance built for massive sandstone and marble blocks.",
+    image: "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
+    link: "/product/No-Table-1000mm-Stone-CNC-Router",
+    span: "lg:col-span-3",
+    mediaHeight: "aspect-[16/10] lg:h-44",
+  },
+  {
+    title: "RK-2536 Stone Profile Cutter",
+    category: "Double-Head Profiling",
+    description:
+      "Precision double-spindle stone profiling router with dedicated control cabinet for architectural moldings.",
+    image: "/rkc-newdata/images/rk-stone-profile-cutter-1.jpg",
+    link: "/product/Stone-Profile-Cutting-Machine",
+    span: "lg:col-span-3",
+    mediaHeight: "aspect-[16/10] lg:h-44",
+  },
+  {
+    title: "Wood CNC Router RK-1325",
     category: "Automated Woodworking",
     description:
-      "Multi-head automatic tool changing gantry engineered for uninterrupted cabinet and door manufacturing.",
-    image: "/assets/image/Product/Wood-cnc-router-machine-multi-head.jpg",
-    link: "/product/Wood-Auto-Tools-Changer-CNC-Router-Machine-Multi",
-    span: "lg:col-span-3 min-h-[230px]",
-  },
-  {
-    title: "Fiber Metal Laser Machine",
-    category: "Sheet Metal Fabrication",
-    description:
-      "High-speed industrial laser system delivering burr-free precision cuts across steel and aluminum.",
-    image: "/assets/image/bg themes/fiber-laser-metal-cutting-machine.jpg",
-    link: "/product/Metal-Laser-Machine",
-    span: "lg:col-span-3 min-h-[230px]",
+      "High-speed 1300×2500mm woodworking CNC router built for uninterrupted door, panel, and furniture production.",
+    image: "/rkc-newdata/images/rk-1325-wood-cnc-1.jpg",
+    link: "/product/Wood-CNC-Router-Model-No-1325",
+    span: "lg:col-span-3",
+    mediaHeight: "aspect-[16/10] lg:h-44",
   },
 ];
 
 export default function Banner() {
   return (
-    <section className="bg-white py-16 lg:py-20 border-b border-slate-200">
+    <section className="bg-white py-14 sm:py-16 lg:py-20 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <p className="text-xs font-bold text-[#1D4ED8] tracking-wide mb-2">
               Flagship Industrial Systems
@@ -73,36 +78,38 @@ export default function Banner() {
           </Link>
         </Reveal>
 
-        {/* 5-Card Asymmetric Visual Bento Grid */}
+        {/* 5-Card Responsive Asymmetric Bento Grid (Zero orphan cells on tablet/desktop & zero caption overlap on mobile) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5">
           {FEATURED_SYSTEMS.map((item, idx) => (
             <Reveal
               key={item.link}
-              delay={idx * 0.06}
+              delay={idx * 0.05}
               className={item.span}
             >
               <Link
                 to={item.link}
-                className="group relative block h-full w-full rounded-2xl overflow-hidden border border-slate-200 bg-navy-900 shadow-sm hover:shadow-xl hover:shadow-blue-950/15 transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                className="group flex flex-col h-full w-full rounded-2xl overflow-hidden border border-slate-200 bg-[#0B1528] shadow-sm hover:shadow-xl hover:shadow-blue-950/15 transition-all duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
               >
-                <SafeImage
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 bg-[#0B1528]/90 border-t border-white/10 flex items-end justify-between gap-3">
+                <div className={`w-full overflow-hidden bg-[#071020] ${item.mediaHeight}`}>
+                  <SafeImage
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-4 sm:p-5 bg-[#0B1528] border-t border-white/10 flex items-end justify-between gap-3 flex-1 lg:flex-none">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-amber-300 mb-1">
+                    <p className="text-[11px] sm:text-xs font-semibold text-amber-300 mb-1">
                       {item.category}
                     </p>
                     <h3
                       className={`font-display font-bold text-white leading-snug ${
-                        idx === 0 ? "text-2xl sm:text-3xl" : "text-lg"
+                        idx === 0 ? "text-xl sm:text-2xl lg:text-3xl" : "text-base sm:text-lg"
                       }`}
                     >
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-200 mt-1.5 line-clamp-2">
+                    <p className="text-xs sm:text-sm text-slate-300 mt-1.5 line-clamp-2">
                       {item.description}
                     </p>
                   </div>

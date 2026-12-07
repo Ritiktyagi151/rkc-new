@@ -10,53 +10,63 @@ import {
 } from "lucide-react";
 import heroFacilityImg from "../../assets/images/hero_cnc_stone_facility_1796617902451.jpg";
 import { useQuoteModal } from "../../components/QuoteModal";
-import { EASE_SMOOTH, SafeImage } from "../../components/MotionPrimitives";
+import {
+  EASE_SMOOTH,
+  SafeImage,
+  toSafeMediaUrl,
+} from "../../components/MotionPrimitives";
 
 const SHOWCASE_SLIDES = [
   {
     id: "model-4head",
     type: "image",
+    shortLabel: "4-Head",
     title: "Stone CNC Router 4-Head",
-    subtitle: "Multi-spindle heavy gantry for simultaneous marble & granite carving",
+    subtitle: "RK-3015 multi-spindle heavy gantry for simultaneous marble & granite carving",
     spec: "4 Spindles · Water-Cooled · Heavy Steel Bed",
-    src: "/assets/image/Product/Stone-cnc-router-machine4-head.jpg",
+    src: "/rkc-newdata/images/rk-stone-4-head-1.jpg",
     link: "/product/Stone-cnc-router-machine-4head",
   },
   {
     id: "video-live",
     type: "video",
-    title: "Live CNC Stone Carving",
-    subtitle: "Real-time multi-axis wet-cut precision machining at Plant 1",
-    spec: "Live Factory Floor Demo · Zero-Vibration Rail",
-    src: "/assets/video/stone-machine1.mp4",
-    link: "/gallery",
+    shortLabel: "Live Video",
+    title: "Live 4-Axis Rotary Stone Pillar Carving",
+    subtitle: "Real-time wet-cut sandstone temple pillar sculpting at our Greater Noida floor",
+    spec: "Live Rotary Demo · High-Pressure Coolant Jet",
+    src: "/rkc-newdata/WhatsApp Video 2026-12-04 at 1.48.27 PM.mp4",
+    poster: "/rkc-newdata/images/poster-rotary-2.jpg",
+    link: "/gallery?tab=video",
   },
   {
     id: "model-2036",
     type: "image",
-    title: "Stone CNC Router Model 2036",
-    subtitle: "High-rigidity precision engraving for temple stonework and monuments",
-    spec: "AC Motor · Computerized · 220–440V",
-    src: "/assets/image/Product/Stone-cnc-router-machine-model-2036.jpg",
+    shortLabel: "RK-2036",
+    title: "Stone CNC Router Model RK2036 Double Head",
+    subtitle: "Dual-spindle high-rigidity engraving for temple stonework and monuments",
+    spec: "Double Head · Heavy Gantry · 220–440V",
+    src: "/rkc-newdata/images/rk-stone-2036-double-head-1.jpg",
     link: "/product/Stone-cnc-router-machine-model-2036",
   },
   {
-    id: "wood-atc",
+    id: "wood-1325",
     type: "image",
-    title: "Wood Auto Tool Changer CNC",
-    subtitle: "Automated multi-bit tool carousel for continuous door & furniture output",
-    spec: "ATC Carousel · Vacuum Bed · High Speed",
-    src: "/assets/image/Product/Wood-AUTO-TOOLS-CHANGER-cnc-router-machine-multi.png",
-    link: "/product/Wood-Auto-Tools-Changer-CNC-Router-Machine-Multi",
+    shortLabel: "Wood 1325",
+    title: "Wood CNC Router Model RK-1325",
+    subtitle: "High-speed precision woodworking gantry for doors, panels, and furniture",
+    spec: "1300×2500mm · Vacuum Ready · Heavy Frame",
+    src: "/rkc-newdata/images/rk-1325-wood-cnc-1.jpg",
+    link: "/product/Wood-CNC-Router-Model-No-1325",
   },
   {
-    id: "metal-6090",
+    id: "stone-3025-3head",
     type: "image",
-    title: "Metal Engraving CNC Model 6090",
-    subtitle: "Cast-iron rigidity for precision brass, aluminum, and steel dies",
-    spec: "600×900mm · High-Torque Spindle",
-    src: "/assets/image/Product/Metal-engraving-cnc-machine-model-6090.jpg",
-    link: "/product/Metal-Engraving-CNC-Model-6090",
+    shortLabel: "3-Head",
+    title: "Super Model RK-3025 3-Head Stone CNC",
+    subtitle: "Triple water-cooled spindle production powerhouse for high-volume marble relief",
+    spec: "3 Spindles · Stainless T-Slot Bed",
+    src: "/rkc-newdata/images/stone-3025-3-head-1.jpg",
+    link: "/product/Heavy-Duty-Stone-CNC-Router",
   },
 ];
 
@@ -96,7 +106,7 @@ export default function Heroheader() {
 
   return (
     <section className="relative bg-navy-950 text-white overflow-hidden">
-      {/* Rich Architectural Backdrop + Brand Color Atmosphere */}
+      {/* Rich Architectural Backdrop */}
       <div className="absolute inset-0 pointer-events-none">
         <img
           src={heroFacilityImg}
@@ -107,15 +117,15 @@ export default function Heroheader() {
       </div>
 
       {/* Main Split Content */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 lg:pt-18 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-12 lg:pt-16 lg:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* Left Narrative Column */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE_SMOOTH }}
-              className="text-xs sm:text-sm font-semibold text-amber-400 tracking-wide mb-4"
+              className="text-xs sm:text-sm font-semibold text-amber-400 tracking-wide mb-3 sm:mb-4"
             >
               Greater Noida, India · CNC Machinery Manufacturer Since 2002
             </motion.p>
@@ -124,8 +134,8 @@ export default function Heroheader() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.06, ease: EASE_SMOOTH }}
-              className="font-display font-bold tracking-tight text-white leading-[1.07]"
-              style={{ fontSize: "clamp(2.25rem, 4.3vw, 3.8rem)" }}
+              className="font-display font-bold tracking-tight text-white leading-[1.08]"
+              style={{ fontSize: "clamp(2rem, 4.3vw, 3.8rem)" }}
             >
               Precision CNC Routers Built for{" "}
               <span className="text-[#FBBF24]">
@@ -137,7 +147,7 @@ export default function Heroheader() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.12, ease: EASE_SMOOTH }}
-              className="mt-5 text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl"
+              className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-xl"
             >
               RK Corporation engineers heavy-duty multi-spindle stone engraving machines, automatic tool-changing woodworking routers, and industrial metal CNC systems built for nonstop factory output.
             </motion.p>
@@ -146,7 +156,7 @@ export default function Heroheader() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.18, ease: EASE_SMOOTH }}
-              className="mt-8 flex flex-wrap items-center gap-4"
+              className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4"
             >
               <Link
                 to="/productmain"
@@ -165,12 +175,12 @@ export default function Heroheader() {
               </button>
             </motion.div>
 
-            {/* Quick Machine Thumbnails Jump Strip */}
+            {/* Quick Links */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24, ease: EASE_SMOOTH }}
-              className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-4 text-xs text-slate-300"
+              className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/10 flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-slate-300"
             >
               <a
                 href="#factory-videos"
@@ -196,25 +206,27 @@ export default function Heroheader() {
             transition={{ duration: 0.6, delay: 0.14, ease: EASE_SMOOTH }}
             className="lg:col-span-6 flex flex-col"
           >
-            <div className="relative rounded-2xl overflow-hidden border border-blue-400/25 bg-navy-900 shadow-2xl shadow-blue-950/60 flex-1 min-h-[340px] sm:min-h-[400px] lg:min-h-[450px] flex flex-col justify-between">
-              {/* Media Viewport */}
-              <div className="relative flex-1 min-h-[260px] sm:min-h-[310px] overflow-hidden bg-navy-950">
+            <div className="relative rounded-2xl overflow-hidden border border-blue-400/25 bg-navy-900 shadow-2xl shadow-blue-950/60 flex-1 flex flex-col">
+              {/* Media Viewport (Unobstructed across all screen sizes) */}
+              <div className="relative aspect-[16/11] sm:aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[300px] overflow-hidden bg-[#071020]">
                 <AnimatePresence initial={false}>
                   <motion.div
                     key={current.id}
-                    initial={{ opacity: 0, scale: 1.03 }}
+                    initial={{ opacity: 0, scale: 1.02 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+                    transition={{ duration: 0.4, ease: EASE_SMOOTH }}
                     className="absolute inset-0"
                   >
                     {current.type === "video" ? (
                       <video
-                        src={current.src}
+                        src={toSafeMediaUrl(current.src)}
+                        poster={current.poster}
                         autoPlay
                         loop
                         muted
                         playsInline
+                        preload="auto"
                         className="w-full h-full object-cover"
                       />
                     ) : (
@@ -229,12 +241,12 @@ export default function Heroheader() {
                 </AnimatePresence>
 
                 {/* Slide Controls */}
-                <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5">
+                <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => setAutoPlay((p) => !p)}
                     aria-label={autoPlay ? "Pause showcase" : "Play showcase"}
-                    className="w-9 h-9 rounded-lg bg-navy-950/75 backdrop-blur-sm border border-white/20 text-white hover:bg-[#1D4ED8] transition-colors flex items-center justify-center"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#0B1528]/80 border border-white/20 text-white hover:bg-[#1D4ED8] transition-colors flex items-center justify-center"
                   >
                     {autoPlay ? (
                       <Pause className="w-3.5 h-3.5" />
@@ -246,7 +258,7 @@ export default function Heroheader() {
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous machine"
-                    className="w-9 h-9 rounded-lg bg-navy-950/75 backdrop-blur-sm border border-white/20 text-white hover:bg-[#1D4ED8] transition-colors flex items-center justify-center"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#0B1528]/80 border border-white/20 text-white hover:bg-[#1D4ED8] transition-colors flex items-center justify-center"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -254,36 +266,36 @@ export default function Heroheader() {
                     type="button"
                     onClick={handleNext}
                     aria-label="Next machine"
-                    className="w-9 h-9 rounded-lg bg-navy-950/75 backdrop-blur-sm border border-white/20 text-white hover:bg-[#1D4ED8] transition-colors flex items-center justify-center"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#0B1528]/80 border border-white/20 text-white hover:bg-[#1D4ED8] transition-colors flex items-center justify-center"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
+              </div>
 
-                {/* Bottom Caption Bar inside media */}
-                <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-10 bg-[#0B1528]/90 border-t border-white/10 flex items-end justify-between gap-4">
-                  <div className="min-w-0">
-                    <p className="font-mono text-xs text-amber-300 tabular-nums mb-1 truncate">
-                      {current.spec}
-                    </p>
-                    <h2 className="font-display text-lg sm:text-xl font-bold text-white truncate">
-                      {current.title}
-                    </h2>
-                    <p className="text-xs sm:text-sm text-slate-200 mt-0.5 line-clamp-1">
-                      {current.subtitle}
-                    </p>
-                  </div>
-                  <Link
-                    to={current.link}
-                    className="px-4 py-2 rounded-lg bg-amber-400 text-navy-950 text-xs font-bold hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0"
-                  >
-                    Inspect Specs
-                  </Link>
+              {/* Clean Solid Caption Bar Below Media (Zero Photo Overlap) */}
+              <div className="p-4 sm:p-5 bg-[#0B1528] border-t border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
+                  <p className="font-mono text-[11px] sm:text-xs text-amber-300 tabular-nums mb-1 truncate">
+                    {current.spec}
+                  </p>
+                  <h2 className="font-display text-base sm:text-lg lg:text-xl font-bold text-white truncate">
+                    {current.title}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-0.5 line-clamp-1">
+                    {current.subtitle}
+                  </p>
                 </div>
+                <Link
+                  to={current.link}
+                  className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-amber-400 text-navy-950 text-xs font-bold hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0 self-start sm:self-end"
+                >
+                  Inspect Specs
+                </Link>
               </div>
 
               {/* 5-Slide Interactive Selector Bar */}
-              <div className="grid grid-cols-5 border-t border-slate-800 bg-navy-900/95">
+              <div className="grid grid-cols-5 border-t border-slate-800 bg-navy-900">
                 {SHOWCASE_SLIDES.map((slide, idx) => (
                   <button
                     key={slide.id}
@@ -292,9 +304,9 @@ export default function Heroheader() {
                       setAutoPlay(false);
                       setActiveIndex(idx);
                     }}
-                    className={`px-2.5 py-3 text-left transition-colors border-r last:border-r-0 border-slate-800 relative focus-visible:outline-none ${
+                    className={`px-1.5 sm:px-2.5 py-2.5 sm:py-3 text-left transition-colors border-r last:border-r-0 border-slate-800 relative focus-visible:outline-none ${
                       idx === activeIndex
-                        ? "bg-[#1D4ED8]/25 text-white"
+                        ? "bg-[#1D4ED8]/30 text-white"
                         : "text-slate-400 hover:text-slate-200 hover:bg-white/5"
                     }`}
                   >
@@ -304,10 +316,8 @@ export default function Heroheader() {
                     <span className="font-mono text-[10px] block text-amber-400 tabular-nums">
                       0{idx + 1}
                     </span>
-                    <span className="text-[11px] font-semibold block truncate mt-0.5">
-                      {slide.type === "video"
-                        ? "Live Video"
-                        : slide.title.replace("Stone CNC Router ", "")}
+                    <span className="text-[10px] sm:text-[11px] font-semibold block truncate mt-0.5">
+                      {slide.shortLabel}
                     </span>
                   </button>
                 ))}

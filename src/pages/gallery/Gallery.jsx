@@ -2,97 +2,151 @@ import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
-import { EASE_SMOOTH, SafeImage } from "../../components/MotionPrimitives";
+import {
+  EASE_SMOOTH,
+  SafeImage,
+  toSafeMediaUrl,
+} from "../../components/MotionPrimitives";
 import { SAMPLE_WORKS } from "../Home/SampleWorkShowcase";
 import { useSEO } from "../../hooks/useSEO";
 
 const GALLERY_IMAGES = [
   {
     id: 1,
-    title: "Stone CNC Router Machine 4-Head",
-    category: "Stone Series",
-    img: "/assets/image/Product/Stone-cnc-router-machine4-head.jpg",
+    title: "RK Corporation Greater Noida Manufacturing Plant",
+    category: "Factory Headquarters",
+    img: "/rkc-newdata/images/factory-photo-front-1.jpg",
   },
   {
     id: 2,
-    title: "Stone CNC Router Model 2036",
-    category: "Stone Series",
-    img: "/assets/image/Product/Stone-cnc-router-machine-model-2036.jpg",
+    title: "Stone CNC Router 4-Head (Model RK-3015)",
+    category: "Multi-Spindle Stone",
+    img: "/rkc-newdata/images/rk-stone-4-head-1.jpg",
   },
   {
     id: 3,
-    title: "Stone CNC Router Model 2536 Single Head",
-    category: "Stone Series",
-    img: "/assets/image/Product/Stone-cnc-router model-no-2536-single-head.jpg",
+    title: "Stone CNC Router Model RK2036 Double Head",
+    category: "Double-Head Stone",
+    img: "/rkc-newdata/images/rk-stone-2036-double-head-1.jpg",
   },
   {
     id: 4,
-    title: "Wood CNC Router Multi-Head",
-    category: "Woodworking",
-    img: "/assets/image/Product/Wood-cnc-router-machine-multi-head.jpg",
+    title: "Super Model RK-3025 3-Head Stone CNC Router",
+    category: "3-Head Stone Series",
+    img: "/rkc-newdata/images/stone-3025-3-head-1.jpg",
   },
   {
     id: 5,
-    title: "Stone Profile Cutting Machine",
-    category: "Stone Profiling",
-    img: "/assets/image/Product/Stone-profile-cutting-machine.jpg",
+    title: "Stone CNC Router RK-1325 Single Head",
+    category: "Single-Head Stone",
+    img: "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
+    fit: "contain",
   },
   {
     id: 6,
-    title: "Wood Auto Tool Changer CNC Multi",
-    category: "Woodworking ATC",
-    img: "/assets/image/Product/Wood-AUTO-TOOLS-CHANGER-cnc-router-machine-multi.png",
+    title: "No-Table 1000mm High-Gantry Stone CNC Router",
+    category: "1000mm Z-Clearance",
+    img: "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
   },
   {
     id: 7,
-    title: "Wood CNC Router Model 1325",
-    category: "Woodworking",
-    img: "/assets/image/Product/Wood-cnc-route-model-no-1325.jpg",
+    title: "RK-2536 Double-Head Stone Profile Cutter Machine",
+    category: "Stone Profiling",
+    img: "/rkc-newdata/images/rk-stone-profile-cutter-1.jpg",
   },
   {
     id: 8,
-    title: "Metal Engraving CNC Model 4040",
-    category: "Metal Series",
-    img: "/assets/image/Product/Metal-engraving-cnc-model-4040.jpg",
+    title: "Stone Pillar Carving Machine (Spindle + Saw Blade)",
+    category: "Pillar Carving",
+    img: "/rkc-newdata/images/stone-pillar-carving-machine-1.jpg",
+    fit: "contain",
   },
   {
     id: 9,
+    title: "Dual-Bed Rotary Pillar & Flat-Bed Stone CNC Machine",
+    category: "Rotary + Flat Combo",
+    img: "/rkc-newdata/images/stone-pillar-machine-1.jpg",
+  },
+  {
+    id: 10,
+    title: "Wood CNC Router Model RK-1325",
+    category: "Woodworking",
+    img: "/rkc-newdata/images/rk-1325-wood-cnc-1.jpg",
+  },
+  {
+    id: 11,
+    title: "Wood Engraving RK-1325 (Roller, Vacuum & Side Rotary)",
+    category: "Woodworking Catalog",
+    img: "/rkc-newdata/images/catalog-wood-engraving-1325-1.jpg",
+  },
+  {
+    id: 12,
     title: "Metal Engraving CNC Model 6090",
     category: "Metal Series",
     img: "/assets/image/Product/Metal-engraving-cnc-machine-model-6090.jpg",
   },
   {
-    id: 10,
-    title: "Pattern CNC Router Model 1325",
-    category: "Pattern Series",
+    id: 13,
+    title: "Wood Auto Tool Changer CNC Router (Multi)",
+    category: "Wood ATC Series",
+    img: "/assets/image/Product/Wood-AUTO-TOOLS-CHANGER-cnc-router-machine-multi.png",
+    fit: "contain",
+  },
+  {
+    id: 14,
+    title: "Wood CNC Router Multi-Head Production System",
+    category: "Wood Multi-Head",
+    img: "/assets/image/Product/Wood-cnc-router-machine-multi-head.jpg",
+    fit: "contain",
+  },
+  {
+    id: 15,
+    title: "Metal Engraving CNC Model 4040",
+    category: "Precision Metal CNC",
+    img: "/assets/image/Product/Metal-engraving-cnc-model-4040.jpg",
+    fit: "contain",
+  },
+  {
+    id: 16,
+    title: "Pattern & Door CNC Router Model 1325",
+    category: "Door & Pattern CNC",
     img: "/assets/image/Product/Pattern-cnc-router-machine-model-1325.png",
-  },
-  {
-    id: 11,
-    title: "CNC Router Model 1325 With Rotary Axis",
-    category: "4th Axis Rotary",
-    img: "/assets/image/Product/Cnc-router-machine-model-no-1325-with-rotary-axis.jpg",
-  },
-  {
-    id: 12,
-    title: "Stone Pillar Carving Machine Model 3036",
-    category: "Pillar Carving",
-    img: "/assets/image/Product/Stone-piller-carving-machine-model-no-3036.jpg",
+    fit: "contain",
   },
 ];
 
 const GALLERY_VIDEOS = [
   {
     id: 1,
-    title: "Stone CNC Router Live Wet-Cutting Demo",
-    caption: "Multi-axis water-cooled spindle carving intricate stone relief on our Greater Noida floor.",
-    src: "/assets/video/stone-machine1.mp4",
+    title: "4-Axis Rotary Stone Pillar Carving – Live Wet Cut",
+    caption:
+      "Water-cooled CNC spindle carving a fluted lotus temple pillar base in solid sandstone with continuous coolant flow.",
+    src: "/rkc-newdata/WhatsApp Video 2026-12-02 at 7.53.23 PM.mp4",
+    poster: "/rkc-newdata/images/poster-rotary-1.jpg",
   },
   {
     id: 2,
+    title: "Precision Sandstone Temple Pillar Finishing Pass",
+    caption:
+      "Detailed 3D floral motif and lotus capital machining on our heavy-duty rotary pillar CNC router.",
+    src: "/rkc-newdata/WhatsApp Video 2026-12-04 at 1.48.27 PM.mp4",
+    poster: "/rkc-newdata/images/poster-rotary-2.jpg",
+  },
+  {
+    id: 3,
+    title: "Stone CNC Router Flat-Bed Wet-Cutting Demo",
+    caption:
+      "Multi-axis water-cooled spindle carving intricate stone relief on our Greater Noida production floor.",
+    src: "/assets/video/stone-machine1.mp4",
+    poster: "/rkc-newdata/images/poster-stone-flat.jpg",
+  },
+  {
+    id: 4,
     title: "Factory Dispatch & Gantry Operation",
-    caption: "Precision axis calibration and heavy gantry motion verification prior to client shipping.",
+    caption:
+      "Precision axis calibration and heavy gantry motion verification prior to client shipping.",
     src: "/assets/video/WhatsApp Video 2025-07-25 at 12.12.01_cf1be1d8.mp4",
+    poster: "/rkc-newdata/images/poster-factory-dispatch.jpg",
   },
 ];
 
@@ -166,7 +220,7 @@ export default function Gallery() {
           <div
             role="tablist"
             aria-label="Gallery Media Type"
-            className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-navy-900 border border-slate-800 rounded-xl self-start md:self-auto"
+            className="inline-flex items-center gap-1 p-1.5 bg-navy-900 border border-slate-800 rounded-xl self-start md:self-auto max-w-full overflow-x-auto scrollbar-hide"
           >
             {[
               { id: "images", label: `Machines (${GALLERY_IMAGES.length})` },
@@ -219,11 +273,17 @@ export default function Gallery() {
                   onClick={() => setLightboxIndex(idx)}
                   className="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-brand-cobalt/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cobalt"
                 >
-                  <div className="relative h-56 bg-slate-100 overflow-hidden">
+                  <div
+                    className={`relative h-56 overflow-hidden ${
+                      item.fit === "contain" ? "bg-white p-2" : "bg-slate-100"
+                    }`}
+                  >
                     <SafeImage
                       src={item.img}
                       alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
+                      className={`w-full h-full transition-transform duration-500 ease-smooth group-hover:scale-105 ${
+                        item.fit === "contain" ? "object-contain" : "object-cover"
+                      }`}
                     />
                     <span className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-navy-950/65 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                       <Maximize2 className="w-4 h-4" />
@@ -296,18 +356,20 @@ export default function Gallery() {
                 >
                   <div className="aspect-video bg-navy-950">
                     <video
-                      src={video.src}
+                      src={toSafeMediaUrl(video.src)}
+                      poster={video.poster}
                       title={video.title}
                       controls
                       playsInline
-                      className="w-full h-full object-contain"
+                      preload="metadata"
+                      className="w-full h-full object-contain bg-[#071020]"
                     />
                   </div>
-                  <div className="p-6">
-                    <h2 className="font-display text-lg font-semibold text-navy-900">
+                  <div className="p-5 sm:p-6">
+                    <h2 className="font-display text-base sm:text-lg font-semibold text-navy-900">
                       {video.title}
                     </h2>
-                    <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
                       {video.caption}
                     </p>
                   </div>
@@ -322,7 +384,7 @@ export default function Gallery() {
       <AnimatePresence>
         {lightboxIndex !== null && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label="Image lightbox preview"
@@ -341,15 +403,15 @@ export default function Gallery() {
               transition={{ duration: 0.24, ease: EASE_SMOOTH }}
               className="relative z-10 w-full max-w-4xl bg-navy-900 rounded-2xl border border-slate-700 overflow-hidden shadow-2xl"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 text-white">
-                <div>
+              <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-800 text-white">
+                <div className="min-w-0">
                   <p className="text-xs text-sky-400">
                     {activeImageList[lightboxIndex]?.category} ·{" "}
                     <span className="font-mono tabular-nums">
                       {lightboxIndex + 1} / {activeImageList.length}
                     </span>
                   </p>
-                  <h3 className="font-display text-base sm:text-lg font-semibold">
+                  <h3 className="font-display text-sm sm:text-lg font-semibold truncate">
                     {activeImageList[lightboxIndex]?.title}
                   </h3>
                 </div>
@@ -357,17 +419,17 @@ export default function Gallery() {
                   type="button"
                   onClick={() => setLightboxIndex(null)}
                   aria-label="Close lightbox"
-                  className="w-10 h-10 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors shrink-0"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="relative bg-navy-950 flex items-center justify-center max-h-[72vh] min-h-[300px]">
+              <div className="relative bg-navy-950 flex items-center justify-center max-h-[72vh] min-h-[240px] sm:min-h-[300px] p-2 sm:p-4">
                 <SafeImage
                   src={activeImageList[lightboxIndex]?.img}
                   alt={activeImageList[lightboxIndex]?.title || "Gallery image"}
-                  className="max-h-[70vh] w-auto object-contain"
+                  className="max-h-[68vh] w-auto object-contain"
                 />
                 <button
                   type="button"
@@ -379,7 +441,7 @@ export default function Gallery() {
                     )
                   }
                   aria-label="Previous image"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-navy-900/80 border border-white/15 text-white hover:bg-white hover:text-navy-950 transition-colors flex items-center justify-center"
+                  className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-navy-900/85 border border-white/15 text-white hover:bg-white hover:text-navy-950 transition-colors flex items-center justify-center"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -391,7 +453,7 @@ export default function Gallery() {
                     )
                   }
                   aria-label="Next image"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-navy-900/80 border border-white/15 text-white hover:bg-white hover:text-navy-950 transition-colors flex items-center justify-center"
+                  className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-navy-900/85 border border-white/15 text-white hover:bg-white hover:text-navy-950 transition-colors flex items-center justify-center"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>

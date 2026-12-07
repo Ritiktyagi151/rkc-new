@@ -66,7 +66,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-navy-950 text-slate-300 relative overflow-hidden">
+    <footer className="bg-navy-950 text-slate-300 relative overflow-hidden pb-12 sm:pb-0">
       {/* Top Solid 3-Segment Brand Accent Bar */}
       <div aria-hidden="true" className="h-1 w-full flex">
         <span className="flex-1 bg-[#1D4ED8]" />
