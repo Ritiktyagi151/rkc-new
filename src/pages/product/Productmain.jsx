@@ -127,7 +127,7 @@ export default function ProductList() {
       </section>
 
       {/* Filter Bar */}
-      <div className="bg-white border-b border-slate-200 md:sticky md:top-[115px] z-30">
+      <div className="bg-white border-b border-slate-200 md:sticky md:top-[127px] z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide py-0.5">
             {categories.map((cat) => {

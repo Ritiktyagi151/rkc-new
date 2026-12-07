@@ -69,12 +69,12 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <Link to="/" aria-label="RK Corporation Home" className="inline-flex items-center">
-              <div className="bg-white rounded-xl px-3 py-1.5 inline-flex items-center justify-center shadow-sm">
-                <span className="h-12 w-16 overflow-hidden flex items-center justify-center shrink-0">
+              <div className="bg-white rounded-xl px-2.5 py-1 inline-flex items-center justify-center shadow-md border-b-[3px] border-[#1D4ED8]">
+                <span className="h-14 w-[108px] overflow-hidden flex items-center justify-center shrink-0">
                   <img
                     src="/assets/aistudio/rk_logo_401ebb02.png"
                     alt="RK Corporation"
-                    className="w-full h-full object-contain scale-[1.35]"
+                    className="w-full h-full object-contain scale-[1.72]"
                   />
                 </span>
               </div>
