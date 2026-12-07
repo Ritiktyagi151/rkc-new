@@ -1,142 +1,221 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { EASE_SMOOTH, SafeImage } from "../../components/MotionPrimitives";
+import { useSEO } from "../../hooks/useSEO";
 
-const BlogPage = () => {
+export default function BlogPage() {
   const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const [emailError, setEmailError] = useState("");
+
+  useSEO({
+    title: "CNC Engineering Blog & Guides | RK Corporation",
+    description:
+      "Read technical CNC guides on stone carving, wood ATC routing, door CNC manufacturing, and industrial metal machining by RK Corporation.",
+  });
 
   useEffect(() => {
     fetch("/data/Blogdata.json")
       .then((res) => res.json())
-      .then((data) => setBlogs(data));
-
-    // Animate blog cards
-    const timer = setTimeout(() => {
-      const elements = document.querySelectorAll(".blog-card");
-      elements.forEach((el, i) => {
-        setTimeout(() => {
-          el.classList.add("pop-in");
-        }, i * 150);
-      });
-    }, 300);
-
-    return () => clearTimeout(timer);
+      .then((data) => {
+        setBlogs(Array.isArray(data) ? data : []);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
   }, []);
 
+  const categories = useMemo(
+    () => ["All", ...Array.from(new Set(blogs.map((b) => b.category)))],
+    [blogs]
+  );
+
+  const filteredBlogs = useMemo(() => {
+    if (activeCategory === "All") return blogs;
+    return blogs.filter((b) => b.category === activeCategory);
+  }, [blogs, activeCategory]);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setEmailError("Please enter a valid email address.");
+      return;
+    }
+    setEmailError("");
+    setSubscribed(true);
+    setEmail("");
+  };
+
   return (
-    <div className="min-h-screen">
-      {/* ✅ Banner Section */}
-      <section className="max-w-7xl mx-auto">
-        {/* Mobile Banner */}
-        <img
-          src="/assets/image/banner/our-blogs-mobile-view.jpg"
-          className="block md:hidden w-full h-[250px] object-fill"
-          alt="Blog Mobile Banner"
-        />
-        {/* Desktop Banner */}
-        <img
-          src="/assets/image/banner/rk-our-blogs.jpg"
-          className="hidden md:block w-full h-64 sm:h-96 md:h-full object-cover"
-          alt="Blog Banner"
-        />
-      </section>
-
-      {/* Blog Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 relative">
-        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-4 text-gray-800">
-          Latest Articles
-        </h2>
-        <p className="text-gray-600 text-center max-w-2xl mx-auto mb-12 text-sm sm:text-base">
-          Discover the latest innovations in CNC technology and applications
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {blogs.map((blog) => (
-            <div
-              key={blog.id}
-              className="blog-card bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden group transform opacity-0 translate-y-20"
-            >
-              <div className="h-48 sm:h-56 relative overflow-hidden">
-                <img
-                  src={blog.image}
-                  alt={blog.title}
-                  className="w-full h-full object-fill group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <div className="absolute top-4 right-4">
-                  <span className="px-3 py-1 bg-indigo-600 text-white text-xs sm:text-sm font-medium rounded-full">
-                    {blog.category}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-6">
-                <div className="flex flex-wrap items-center text-xs sm:text-sm text-gray-500 mb-3">
-                  <span>{blog.date}</span>
-                  <span className="mx-2">•</span>
-                  <span>{blog.readTime}</span>
-                </div>
-                <h2 className="text-lg sm:text-xl font-bold text-gray-800 group-hover:text-indigo-600 transition-colors duration-300 mb-3">
-                  {blog.title}
-                </h2>
-                <p className="text-gray-600 text-sm sm:text-base mb-4 line-clamp-2">
-                  {blog.description}
-                </p>
-                <Link
-                  to={`/blog/${blog.id}`}
-                  className="mt-2 inline-flex px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm sm:text-base hover:bg-indigo-700 transition-all duration-300 transform hover:scale-105 shadow-md"
-                >
-                  Read More
-                </Link>
-              </div>
-            </div>
-          ))}
+    <div className="min-h-screen bg-slate-50">
+      {/* Header Band */}
+      <section className="relative bg-[#0B1B3E] text-white border-b-2 border-[#1D4ED8] overflow-hidden">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+            className="max-w-2xl"
+          >
+            <p className="text-xs font-bold text-amber-400 tracking-wide mb-2">
+              Technical Journal · RK Corporation
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+              CNC Engineering Articles &amp; Guides
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+              Practical insights on stone engraving tooling, woodworking ATC efficiency, CAD/CAM workflows, and metal CNC maintenance.
+            </p>
+          </motion.div>
         </div>
       </section>
 
-      {/* Newsletter Section */}
-      <section className="py-16 bg-gradient-to-r from-indigo-500 to-purple-600 text-white relative">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-4">Stay Updated with CNC Technology</h2>
-          <p className="text-sm sm:text-lg mb-8 max-w-2xl mx-auto">
-            Subscribe to our newsletter for the latest product updates and industry insights.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
-            <input 
-              type="email" 
-              placeholder="Your email address" 
-              className="px-4 py-3 rounded-lg text-gray-800 w-full sm:w-80 focus:outline-none focus:ring-2 focus:ring-indigo-300"
-            />
-            <button className="px-6 py-3 bg-yellow-400 text-indigo-900 rounded-lg font-semibold hover:bg-yellow-300 transition-all duration-300 transform hover:scale-105 shadow-lg">
-              Subscribe
-            </button>
+      {/* Filter Bar */}
+      {categories.length > 1 && (
+        <div className="bg-white border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-1.5 overflow-x-auto scrollbar-hide">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  activeCategory === cat
+                    ? "bg-navy-900 text-white"
+                    : "text-slate-600 hover:text-navy-900 hover:bg-slate-100"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
         </div>
-        {/* SVG Waves */}
-        <svg className="absolute top-0 left-0 w-full h-16 text-white transform -translate-y-1" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="M0,0 L100,0 L100,15 L0,100 Z" fill="currentColor"></path>
-        </svg>
-        <svg className="absolute bottom-0 left-0 w-full h-16 text-white transform rotate-180 translate-y-1" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="M0,0 L100,0 L100,15 L0,100 Z" fill="currentColor"></path>
-        </svg>
+      )}
+
+      {/* Articles Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        {loading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[1, 2, 3].map((n) => (
+              <div
+                key={n}
+                className="bg-white rounded-2xl border border-slate-200 h-96 animate-pulse"
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {filteredBlogs.map((blog, idx) => (
+              <motion.article
+                key={blog.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.4,
+                  delay: idx * 0.05,
+                  ease: EASE_SMOOTH,
+                }}
+                className="group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 hover:border-brand-cobalt/40 hover:shadow-md"
+              >
+                <Link
+                  to={`/blog/${blog.id}`}
+                  className="block h-52 bg-slate-100 overflow-hidden"
+                >
+                  <SafeImage
+                    src={blog.image}
+                    alt={blog.title}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
+                  />
+                </Link>
+
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-3">
+                      <span className="font-medium text-brand-cobalt">
+                        {blog.category}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{blog.date}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{blog.readTime}</span>
+                    </div>
+
+                    <Link to={`/blog/${blog.id}`}>
+                      <h2 className="font-display text-lg sm:text-xl font-bold text-navy-900 group-hover:text-brand-cobalt transition-colors leading-snug">
+                        {blog.title}
+                      </h2>
+                    </Link>
+
+                    <p className="mt-3 text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                      {blog.description}
+                    </p>
+                  </div>
+
+                  <Link
+                    to={`/blog/${blog.id}`}
+                    className="mt-6 pt-4 border-t border-slate-100 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 group-hover:text-brand-cobalt transition-colors"
+                  >
+                    <span>Read full guide</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        )}
       </section>
 
-      <style jsx>{`
-        .blog-card.pop-in {
-          opacity: 1;
-          transform: translateY(0);
-          transition: opacity 0.5s ease-out,
-            transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .line-clamp-2 {
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-        }
-      `}</style>
+      {/* Clean Industrial Newsletter Band */}
+      <section className="bg-white border-t border-slate-200 py-14 lg:py-16">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-xs font-medium text-brand-cobalt tracking-wide mb-2">
+            Technical Updates
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-900">
+            Receive new CNC machine releases &amp; guides
+          </h2>
+          <p className="mt-2.5 text-sm sm:text-base text-slate-600">
+            Occasional product bulletins and tooling tips from our Greater Noida engineering team.
+          </p>
+
+          {subscribed ? (
+            <div className="mt-6 inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>Subscribed. Thank you for joining our engineering mailing list.</span>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubscribe}
+              noValidate
+              className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-md mx-auto"
+            >
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setEmailError("");
+                }}
+                placeholder="name@company.com"
+                className="flex-1 px-4 py-3 rounded-lg border border-slate-300 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:border-brand-cobalt focus:ring-2 focus:ring-brand-cobalt/15"
+              />
+              <button
+                type="submit"
+                className="px-6 py-3 rounded-lg bg-navy-900 text-white text-sm font-semibold hover:bg-brand-cobalt transition-colors whitespace-nowrap shrink-0"
+              >
+                Subscribe
+              </button>
+            </form>
+          )}
+          {emailError && (
+            <p className="text-xs text-red-600 mt-2">{emailError}</p>
+          )}
+        </div>
+      </section>
     </div>
   );
-};
-
-export default BlogPage;
+}

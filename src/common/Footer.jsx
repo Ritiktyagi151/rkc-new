@@ -1,257 +1,195 @@
-import { Factory, FactoryIcon, Leaf, Mail, MailIcon, Phone, Sprout } from "lucide-react";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { useQuoteModal } from "../components/QuoteModal";
 
-const Footer = () => {
-  const [isVisible, setIsVisible] = useState(false);
+export default function Footer() {
+  const { openQuote } = useQuoteModal();
 
-  // Show button when page is scrolled down
-  const toggleVisibility = () => {
-    if (window.pageYOffset > 300) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
-
-  // Scroll to top smoothly
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
-  useEffect(() => {
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
-  }, []);
-
-  const products = [
-    { name: "Stone CNC Router", link: "/product/Stone-CNC-Router" },
-    { name: "Stone Engraving CNC Router", link: "/product/Stone-Engraving-CNC-Router" },
+  const featuredProducts = [
+    { name: "Stone CNC Router Model 2036", link: "/product/Stone-cnc-router-machine-model-2036" },
+    { name: "8x4 Feet Stone CNC Router", link: "/product/8x4-Feet-Stone-CNC-Router" },
+    { name: "Heavy Duty Stone CNC Router", link: "/product/Heavy-Duty-Stone-CNC-Router" },
     { name: "Wood Engraving CNC Router", link: "/product/Wood-Engraving-CNC-Router-Machine" },
-    { name: "Door Engraving CNC Router", link: "/product/Door-Engraving-CNC-Router-Machine" },
-    { name: "Wood CNC router", link: "/product/Wood-CNC-Router" },
-    { name: "Furniture CNC Router", link: "/product/Furniture-CNC-Router" },
+    { name: "Door ATC CNC Routers", link: "/product/Door-ATC-CNC-Routers" },
+    { name: "Metal Cutting CNC Router", link: "/product/Metal-Cutting-CNC-Router" },
+  ];
+
+  const navigationLinks = [
+    { name: "Home", link: "/" },
+    { name: "Products Catalog", link: "/productmain" },
+    { name: "About RK Corporation", link: "/about" },
+    { name: "Machine Gallery", link: "/gallery" },
+    { name: "Engineering Blog", link: "/blog" },
+    { name: "Careers", link: "/career" },
+    { name: "Contact Us", link: "/contact" },
   ];
 
   return (
-    <footer
-      className="pt-6 pb-2"
-      style={{
-        backgroundImage: "url('/assets/image/bg themes/banner.jpg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-        minHeight: "400px",
-      }}
-    >
-      {/* Scroll to top button */}
-      {isVisible && (
-        <button
-          onClick={scrollToTop}
-          className="fixed right-4 sm:right-8 bottom-4 sm:bottom-8 z-50 w-12 h-12 rounded-full bg-[#2457AA] text-white shadow-lg transition-all duration-300 flex items-center justify-center hover:scale-110 animate-bounce"
-          aria-label="Scroll to top"
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M5 10l7-7m0 0l7 7m-7-7v18"
-            />
-          </svg>
-        </button>
-      )}
+    <footer className="bg-navy-950 text-slate-300 relative overflow-hidden">
+      {/* Top Solid 3-Segment Brand Accent Bar */}
+      <div aria-hidden="true" className="h-1 w-full flex">
+        <span className="flex-1 bg-[#1D4ED8]" />
+        <span className="flex-1 bg-[#F59E0B]" />
+        <span className="flex-1 bg-[#DC2626]" />
+      </div>
 
-      {/* Main Footer Content */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-6 animate-fadeInUp">
-          {/* Company Info */}
-          <div className="space-y-3 transition-transform duration-700 ease-out transform hover:scale-105">
-            <img src="/assets/image/Logo_1.png" className="h-14 w-32" alt="Logo" />
-            <p className="text-[#313131] leading-relaxed text-sm sm:text-base">
-              We are a leading manufacturer of high-performance CNC Router
-              Machines, delivering cutting-edge solutions for industries across
-              India and abroad. With years of expertise in precision
-              engineering, we specialize in designing and producing machines
-              that offer superior accuracy, efficiency, and durability.
+      {/* Top CTA Band */}
+      <div className="relative border-b border-slate-800/90">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold text-amber-400 tracking-wide mb-2">
+              Greater Noida Manufacturing Plant · Est. 2002
             </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Need custom bed dimensions or multi-spindle configurations?
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => openQuote()}
+              className="px-6 py-3 rounded-lg bg-amber-400 text-navy-950 text-sm font-bold hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0"
+            >
+              Request Manufacturing Quote
+            </button>
+            <Link
+              to="/contact"
+              className="px-5 py-3 rounded-lg border border-blue-400/40 bg-blue-500/10 text-white text-sm font-semibold hover:bg-blue-500/20 transition-colors whitespace-nowrap shrink-0"
+            >
+              Schedule Plant Visit
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Columns */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link to="/" aria-label="RK Corporation Home" className="inline-flex items-center">
+              <div className="bg-white rounded-xl px-3 py-1.5 inline-flex items-center justify-center shadow-sm">
+                <span className="h-12 w-16 overflow-hidden flex items-center justify-center shrink-0">
+                  <img
+                    src="/assets/aistudio/rk_logo_401ebb02.png"
+                    alt="RK Corporation"
+                    className="w-full h-full object-contain scale-[1.35]"
+                  />
+                </span>
+              </div>
+            </Link>
+            <p className="text-sm text-slate-300/90 leading-relaxed max-w-sm">
+              Leading Indian manufacturer and supplier of precision CNC stone engraving routers, woodworking machines, metal CNC routers, and laser systems engineered for continuous industrial production.
+            </p>
+            <div className="text-xs text-sky-300 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span>Mon–Sat · 09:30–18:30 IST</span>
+              <span aria-hidden="true">/</span>
+              <span>Pan-India &amp; Global Export</span>
+            </div>
           </div>
 
           {/* Quick Links */}
-          <div className="animate-fadeInUp delay-200">
-            <h4 className="text-lg font-bold text-gray-700 mb-4 sm:mb-6 pb-2 border-b border-gray-700 relative group overflow-hidden">
-              QUICK LINKS
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-400 transition-all duration-500 group-hover:w-full"></span>
-            </h4>
-            <ul className="space-y-3">
-              {[
-                { name: "Home", link: "/" },
-                { name: "About Us", link: "/about" },
-                { name: "Products", link: "/productmain" }, 
-                { name: "Contact Us", link: "/contact" },
-                { name: "Blogs", link: "/blog" },
-                { name: "Career", link: "/career" },
-              ].map((item, index) => (
-                <li
-                  key={index}
-                  className="transition-all duration-500 transform hover:translate-x-2"
-                >
+          <div className="lg:col-span-2">
+            <h3 className="font-display text-sm font-bold text-white mb-4">
+              Company
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {navigationLinks.map((item) => (
+                <li key={item.link}>
                   <Link
                     to={item.link}
-                    className="text-[#313131]  flex items-center group"
+                    className="text-slate-400 hover:text-amber-300 transition-colors"
                   >
-                    <span className="w-1 h-1 bg-gray-500 rounded-full mr-2 transition-all duration-300 group-hover:bg-blue-400 group-hover:w-2 group-hover:h-2"></span>
-                    <span>{item.name}</span>
+                    {item.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Products */}
-          <div className="animate-fadeInUp delay-300">
-            <h4 className="text-lg font-bold text-gray-700 mb-4 sm:mb-6 pb-2 border-b border-gray-700 relative group overflow-hidden">
-              OUR PRODUCTS
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-400 transition-all duration-500 group-hover:w-full"></span>
-            </h4>
-            <ul className="space-y-3">
-              {products.slice(0, 6).map((product, index) => (
-                <li
-                  key={index}
-                  className="transition-all duration-500 transform hover:translate-x-2"
-                >
+          {/* Machines */}
+          <div className="lg:col-span-3">
+            <h3 className="font-display text-sm font-bold text-white mb-4">
+              CNC Machinery
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {featuredProducts.map((product) => (
+                <li key={product.link}>
                   <Link
                     to={product.link}
-                    className="text-[#313131] flex items-center group"
+                    className="text-slate-400 hover:text-sky-300 transition-colors"
                   >
-                    <span className="w-1 h-1 bg-gray-500 rounded-full mr-2 transition-all duration-300 group-hover:bg-purple-400 group-hover:w-2 group-hover:h-2"></span>
-                    <span>{product.name}</span>
+                    {product.name}
                   </Link>
                 </li>
               ))}
-              <li>
+              <li className="pt-1">
                 <Link
                   to="/productmain"
-                  className="text-red-500 font-medium flex items-center group"
+                  className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-semibold transition-colors"
                 >
-                  <span className="mr-2">View All Products</span>
-                  <span className="transform transition-transform duration-300 group-hover:translate-x-1">
-                    →
-                  </span>
+                  <span>View all 50+ machines</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div className="animate-fadeInUp delay-500">
-            <h4 className="text-lg font-bold text-gray-700 mb-4 sm:mb-6 pb-2 border-b border-gray-700 relative group overflow-hidden">
-              CONTACT   US
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-400 transition-all duration-500 group-hover:w-full"></span>
-            </h4>
-            <ul className="space-y-4 text-sm">
-              <li className="hover:translate-x-2 transition-transform duration-500">
-                <div className="flex items-center space-x-2">
-        <Factory className="text-gray-700 w-5 h-5" />
-        <h5 className="text-gray-700 font-bold">Plant 1</h5>
-      </div>
-                <p className="text-[#313131]">
-                  Plot No. 322, Sector-Ecotech-1 Exten, Greater Noida - 201310,
-                  Uttar Pradesh, India
-                </p>
+          {/* Plant Contact */}
+          <div className="lg:col-span-3">
+            <h3 className="font-display text-sm font-bold text-white mb-4">
+              Manufacturing Unit
+            </h3>
+            <ul className="space-y-4 text-sm text-slate-300">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-1" />
+                <span>
+                  Plot No. 322, Sector-Ecotech-1 Extension, Greater Noida – 201310, Uttar Pradesh, India
+                </span>
               </li>
-             
-              <li className="hover:translate-x-2 transition-transform duration-500">
-                <div className="flex items-center space-x-2">
-      <Phone className="text-gray-800 w-4 h-4" />
-      <h5 className="text-gray-700 font-bold">Phone</h5>
-    </div>
-                <p>
-                  <Link to="tel:9872563981" className="hover:text-blue-600">
-                    9872563981
-                  </Link>
-                  ,{" "}
-                  <Link to="tel:9988558289" className="hover:text-blue-600">
-                    9988558289
-                  </Link>
-                </p>
+              <li className="flex items-start gap-3">
+                <Phone className="w-4 h-4 text-sky-400 shrink-0 mt-1" />
+                <div className="flex flex-col gap-0.5 font-mono text-xs sm:text-sm tabular-nums">
+                  <a
+                    href="tel:+919872563981"
+                    className="hover:text-amber-300 transition-colors"
+                  >
+                    +91 98725 63981
+                  </a>
+                  <a
+                    href="tel:+919988558289"
+                    className="hover:text-amber-300 transition-colors"
+                  >
+                    +91 99885 58289
+                  </a>
+                </div>
               </li>
-              <li className="hover:translate-x-2 transition-transform duration-500">
-                <div className="flex items-start space-x-2">
-  <MailIcon className="text-gray-700 w-4 h-4 mt-1" />
-  <div>
-    <h5 className="text-gray-700 font-bold">Email</h5>
-    <a
-      href="mailto:rkgroupcnc@gmail.com"
-      className="hover:text-blue-600 hover:underline text-sm"
-    >
-      rkgroupcnc@gmail.com
-    </a>
-  </div>
-</div>
-
-                <p>
-                  <a href="mailto:" className="hover:text-blue-600 block"></a>
-                  <a href="mailto:" className="hover:text-blue-600 block"></a>
-                </p>
+              <li className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-red-400 shrink-0" />
+                <a
+                  href="mailto:rkgroupcnc@gmail.com"
+                  className="hover:text-amber-300 transition-colors"
+                >
+                  rkgroupcnc@gmail.com
+                </a>
               </li>
             </ul>
           </div>
         </div>
+      </div>
 
-        {/* Copyright */}
-        <div className="pt-4 border-t border-gray-400 animate-fadeInUp delay-700">
-          <div className="flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-2 sm:gap-0">
-            <p className="text-gray-500 text-xs sm:text-sm">
-              &copy; {new Date().getFullYear()}{" "}
-              <span className="text-red-500">R K CORPORATION</span> All Rights
-              Reserved.
-            </p>
-            <p className="text-gray-500 text-sm">
-              Designed & Developed By{" "}
-              <a
-                href="https://www.jaikviktechnology.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-red-500 hover:text-red-600"
-              >
-                Jaikvik Technology India Pvt Ltd
-              </a>
-            </p>
-          </div>
+      {/* Bottom Legal Bar */}
+      <div className="relative border-t border-slate-800/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+          <p>
+            &copy; {new Date().getFullYear()}{" "}
+            <span className="text-white font-semibold">RK Corporation</span>. All rights reserved.
+          </p>
+          <p>Greater Noida, Uttar Pradesh, India</p>
         </div>
       </div>
 
-      {/* Custom Animations */}
-      <style>{`
-        @keyframes fadeInUp {
-          0% {
-            opacity: 0;
-            transform: translateY(40px);
-          }
-          100% {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animate-fadeInUp {
-          animation: fadeInUp 1s ease-out forwards;
-        }
-        .delay-200 { animation-delay: 0.2s; }
-        .delay-300 { animation-delay: 0.3s; }
-        .delay-500 { animation-delay: 0.5s; }
-        .delay-700 { animation-delay: 0.7s; }
-      `}</style>
     </footer>
   );
-};
-
-export default Footer;
+}

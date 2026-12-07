@@ -1,524 +1,494 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Briefcase,
-  Users,
-  LightbulbIcon,
-  BarChart,
-  DollarSign,
-  Heart,
-  TrendingUp,
-  ToolCase,
-  MessageSquare,
-} from "lucide-react";
-import {
-  FaFacebookF,
-  FaTwitter,
-  FaGoogle,
-  FaInstagram,
-  FaWhatsapp,
-} from "react-icons/fa";
-const Careers = () => {
-  const [activeTab, setActiveTab] = useState("all");
+import { ArrowRight, CheckCircle2, X } from "lucide-react";
+import { Reveal, StaggerGrid, StaggerItem, EASE_SMOOTH } from "../../components/MotionPrimitives";
+import { useSEO } from "../../hooks/useSEO";
+
+const JOB_OPENINGS = [
+  {
+    id: 1,
+    title: "CNC Machine Operator & Tester",
+    department: "Production",
+    type: "Full-time",
+    location: "Greater Noida, UP",
+    experience: "2–5 Years",
+    description:
+      "Operate, calibrate, and perform pre-dispatch wet-cutting tests on multi-head stone and wood CNC routers at Plant 1.",
+  },
+  {
+    id: 2,
+    title: "Mechanical Design Engineer",
+    department: "Engineering",
+    type: "Full-time",
+    location: "Greater Noida, UP",
+    experience: "3–6 Years",
+    description:
+      "Design heavy-duty gantry frames, linear rail assemblies, and automated tool-changer mechanisms using SolidWorks and AutoCAD.",
+  },
+  {
+    id: 3,
+    title: "CNC Controls & PLC Specialist",
+    department: "R&D",
+    type: "Full-time",
+    location: "Greater Noida, UP",
+    experience: "2–5 Years",
+    description:
+      "Configure DSP/Syntec motion controllers, VFD spindle drives, and wiring harnesses for 3-axis and 4-axis rotary machines.",
+  },
+  {
+    id: 4,
+    title: "Field Commissioning & Support Technician",
+    department: "Customer Service",
+    type: "Full-time",
+    location: "Pan-India Travel",
+    experience: "1–4 Years",
+    description:
+      "Deliver on-site CNC machine installation, operator CAD/CAM training, and preventive maintenance at customer workshops across India.",
+  },
+  {
+    id: 5,
+    title: "Industrial B2B Sales Executive",
+    department: "Sales",
+    type: "Full-time",
+    location: "Delhi NCR",
+    experience: "2–5 Years",
+    description:
+      "Consult with stone fabricators, furniture manufacturers, and architectural contractors on selecting optimal CNC production systems.",
+  },
+  {
+    id: 6,
+    title: "Production & Assembly Apprentice",
+    department: "Production",
+    type: "Internship",
+    location: "Greater Noida, UP",
+    experience: "Fresher / Diploma",
+    description:
+      "Hands-on apprenticeship learning precision mechanical assembly, spindle mounting, and CNC quality inspection.",
+  },
+];
+
+const BENEFITS = [
+  {
+    number: "01.",
+    title: "Competitive Compensation",
+    description:
+      "Structured industrial pay packages with performance appraisals and overtime allowances.",
+  },
+  {
+    number: "02.",
+    title: "Hands-On CNC Exposure",
+    description:
+      "Work directly with multi-head stone gantries, ATC wood routers, fiber lasers, and precision linear motion systems.",
+  },
+  {
+    number: "03.",
+    title: "Technical Mentorship",
+    description:
+      "Learn alongside 15+ senior mechanical and controls engineers building machines shipped nationwide.",
+  },
+  {
+    number: "04.",
+    title: "Safe Modern Facility",
+    description:
+      "Well-equipped industrial plant in Sector-Ecotech-1 Extension with dedicated testing bays and safety protocols.",
+  },
+];
+
+const DEPARTMENTS = [
+  "All",
+  "Production",
+  "Engineering",
+  "R&D",
+  "Sales",
+  "Customer Service",
+];
+
+export default function Careers() {
+  const [activeDept, setActiveDept] = useState("All");
   const [selectedJob, setSelectedJob] = useState(null);
+  const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    resume: null,
+    resumeName: "",
     coverLetter: "",
   });
+  const [errors, setErrors] = useState({});
 
-  // --- DATA ---
-  const jobOpenings = [
-    {
-      id: 1,
-      title: "CNC Machine Operator",
-      department: "Production",
-      type: "Full-time",
-      location: "Detroit, MI",
-      experience: "Mid-level",
-      description:
-        "Operate and maintain CNC router machines, ensuring precision manufacturing of components.",
-    },
-    {
-      id: 2,
-      title: "Mechanical Engineer",
-      department: "Engineering",
-      type: "Full-time",
-      location: "Chicago, IL",
-      experience: "Senior",
-      description:
-        "Design and improve CNC router systems, working on mechanical components and systems.",
-    },
-    {
-      id: 3,
-      title: "Software Developer",
-      department: "R&D",
-      type: "Full-time",
-      location: "Remote",
-      experience: "Mid-level",
-      description:
-        "Develop control software for our CNC router machines and interface applications.",
-    },
-    {
-      id: 4,
-      title: "Technical Support Specialist",
-      department: "Customer Service",
-      type: "Full-time",
-      location: "Cleveland, OH",
-      experience: "Entry-level",
-      description:
-        "Provide technical support to customers using our CNC router machines.",
-    },
-    {
-      id: 5,
-      title: "Sales Representative",
-      department: "Sales",
-      type: "Full-time",
-      location: "Multiple Locations",
-      experience: "Mid-level",
-      description:
-        "Sell our CNC router machines to businesses in manufacturing and woodworking industries.",
-    },
-    {
-      id: 6,
-      title: "Production Intern",
-      department: "Production",
-      type: "Internship",
-      location: "Detroit, MI",
-      experience: "Intern",
-      description:
-        "Learn about CNC machining processes and assist our production team.",
-    },
-  ];
+  useSEO({
+    title: "Careers at RK Corporation – CNC Engineering Jobs Greater Noida",
+    description:
+      "Explore open CNC operator, mechanical design, controls engineering, and sales roles at RK Corporation in Greater Noida, Uttar Pradesh.",
+  });
 
-  const benefits = [
-    {
-      title: "Competitive Salary",
-      desc: "We offer industry-leading compensation packages",
-      icon: <DollarSign className="w-8 h-8 mx-auto text-blue-500" />,
-    },
-    {
-      title: "Health & Wellness",
-      desc: "Comprehensive medical, dental, and vision insurance",
-      icon: <Heart className="w-8 h-8 mx-auto text-red-500" />,
-    },
-    {
-      title: "Career Growth",
-      desc: "Opportunities for professional development and advancement",
-      icon: <TrendingUp className="w-8 h-8 mx-auto text-green-500" />,
-    },
-    {
-      title: "Modern Tools",
-      desc: "Work with state-of-the-art equipment and technology",
-      icon: <ToolCase className="w-8 h-8 mx-auto text-gray-500" />,
-    },
-  ];
-
-  const culturePoints = [
-    {
-      title: "Innovation at our Core",
-      desc: "We are relentless in our pursuit of new ideas that drive the industry forward.",
-      icon: <LightbulbIcon className="w-8 h-8 mx-auto text-yellow-500" />,
-    },
-    {
-      title: "Collaboration is Key",
-      desc: "We believe the best solutions come from diverse minds working together.",
-      icon: <Users className="w-8 h-8 mx-auto text-purple-500" />,
-    },
-    {
-      title: "Meaningful Impact",
-      desc: "The work you do here directly contributes to the success of businesses worldwide.",
-      icon: <BarChart className="w-8 h-8 mx-auto text-indigo-500" />,
-    },
-  ];
- 
-
- 
-
-  // --- LOGIC ---
   const filteredJobs =
-    activeTab === "all"
-      ? jobOpenings
-      : jobOpenings.filter((job) => job.department === activeTab);
+    activeDept === "All"
+      ? JOB_OPENINGS
+      : JOB_OPENINGS.filter((job) => job.department === activeDept);
 
-  const handleInputChange = (e) => {
-    const { name, value, files } = e.target;
-    if (name === "resume") {
-      setFormData({ ...formData, resume: files[0] });
-    } else {
-      setFormData({ ...formData, [name]: value });
-    }
+  const openModal = (job) => {
+    setSelectedJob(job);
+    setSubmitted(false);
+    setErrors({});
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    alert(
-      `Thank you, ${formData.name}! Your application for ${selectedJob.title} has been submitted.`
-    );
-    setSelectedJob(null);
+    const next = {};
+    if (!formData.name.trim()) next.name = "Full name is required.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      next.email = "Enter a valid email address.";
+    }
+    if (!formData.phone.trim()) next.phone = "Phone number is required.";
+    if (!formData.resumeName) next.resume = "Please attach your resume.";
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
+
+    setSubmitted(true);
     setFormData({
       name: "",
       email: "",
       phone: "",
-      resume: null,
+      resumeName: "",
       coverLetter: "",
     });
   };
 
-  // --- ANIMATION VARIANTS ---
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { type: "spring", stiffness: 100 },
-    },
-  };
-
-  const jobCardVariants = {
-    hidden: { opacity: 0, scale: 0.9 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { type: "spring", stiffness: 100, damping: 15 },
-    },
-    hover: {
-      scale: 1.03,
-      y: -5,
-      boxShadow:
-        "0 10px 25px -5px rgba(0,0,0,0.1), 0 5px 10px -5px rgba(0,0,0,0.04)",
-      transition: { type: "spring", stiffness: 400, damping: 17 },
-    },
-  };
-
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="w-full bg-gray-600">
-        {/* Mobile Banner */}
-        <img
-          src="/assets/image/banner/Career-mobile-view.jpg"
-          className="block md:hidden w-full h-[250px] object-fill"
-          alt="Career Mobile Banner"
-        />
-        {/* Desktop Banner */}
-        <img
-          src="/assets/image/banner/rk-career.jpg"
-          alt="Career Desktop Banner"
-          className="hidden md:block w-full h-auto object-cover max-h-96"
-        />
-      </section>
-
-      {/* Benefits Section */}
-      <section className="py-6">
-        <div className="container mx-auto px-4">
-          <motion.h2
-            className="text-3xl md:text-4xl font-bold text-center mb-8 md:mb-12"
-            initial={{ opacity: 0, y: -20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            Why You'll Love Working With Us
-          </motion.h2>
+    <div className="min-h-screen bg-slate-50">
+      {/* Header Band */}
+      <section className="relative bg-[#0B1B3E] text-white border-b-2 border-[#1D4ED8] overflow-hidden">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={containerVariants}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+            className="max-w-3xl"
           >
-            {benefits.map((benefit, i) => (
-              <motion.div
-                key={i}
-                className="bg-white p-6 md:p-8 rounded-xl shadow-lg text-center border-t-4 border-blue-500"
-                variants={itemVariants}
-                whileHover={{ scale: 1.05, y: -10 }}
-              >
-                <div className="mb-4">{benefit.icon}</div>
-                <h3 className="text-lg md:text-xl font-semibold mb-2">
-                  {benefit.title}
-                </h3>
-                <p className="text-gray-600 text-sm md:text-base">
-                  {benefit.desc}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Culture Section */}
-      <section className="py-6 bg-white">
-        <div className="container mx-auto px-4">
-          <motion.div
-            className="text-center"
-            initial={{ opacity: 0, y: -20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <Briefcase className="w-10 h-10 md:w-12 md:h-12 mx-auto text-blue-600 mb-4" />
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
-              Our Culture & Values
-            </h2>
-            <p className="max-w-3xl mx-auto text-gray-600 text-sm md:text-base mb-8 md:mb-12 px-4">
-              We're building more than just machines; we're building a community
-              where every member is empowered to do their best work.
+            <p className="text-xs font-bold text-amber-400 tracking-wide mb-3">
+              Careers at RK Corporation · Greater Noida, UP
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
+              Build industrial CNC machinery with our engineering team
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+              Join 50+ machinists, mechanical engineers, and field technicians designing and commissioning heavy-duty CNC systems across India.
             </p>
           </motion.div>
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={containerVariants}
-          >
-            {culturePoints.map((point, i) => (
-              <motion.div
-                key={i}
-                className="p-6 md:p-8 text-center"
-                variants={itemVariants}
-              >
-                <div className="mb-4">{point.icon}</div>
-                <h3 className="text-lg md:text-xl font-semibold mb-2">
-                  {point.title}
-                </h3>
-                <p className="text-gray-600 text-sm md:text-base">
-                  {point.desc}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
         </div>
       </section>
 
-      {/* Jobs Section */}
-      <section
-        className="py-8 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage:
-            "url('/assets/image/bg themes/IMG-20250725-WA0014.jpg')",
-        }}
-      >
-        <div className="container mx-auto px-4">
-          <motion.h2
-            className="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-8 md:mb-10"
-            initial={{ opacity: 0, y: -20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            Current Openings
-          </motion.h2>
+      {/* Why Work With Us */}
+      <section className="bg-white border-b border-slate-200 py-14 lg:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="mb-10">
+            <p className="text-xs font-medium text-brand-cobalt mb-2">
+              Workplace &amp; Growth
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-900">
+              Why engineers build long careers here
+            </h2>
+          </Reveal>
 
-          <div className="flex flex-wrap justify-center mb-8 md:mb-12 gap-2 md:gap-3 px-2">
-            {[
-              "all",
-              "Production",
-              "Engineering",
-              "R&D",
-              "Sales",
-              "Customer Service",
-            ].map((dept) => (
-              <motion.button
-                key={dept}
-                className={`px-3 py-1.5 md:px-5 md:py-2 rounded-full font-medium text-xs md:text-sm transition-colors duration-300 ${
-                  activeTab === dept
-                    ? "bg-blue-600 text-white shadow-md"
-                    : "bg-white text-gray-700 hover:bg-gray-100"
-                }`}
-                onClick={() => setActiveTab(dept)}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {dept === "all" ? "All Departments" : dept}
-              </motion.button>
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {BENEFITS.map((benefit) => (
+              <StaggerItem key={benefit.number}>
+                <div className="h-full rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+                  <span className="font-mono text-xs text-brand-cobalt">
+                    {benefit.number}
+                  </span>
+                  <h3 className="font-display text-lg font-semibold text-navy-900 mt-2">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                    {benefit.description}
+                  </p>
+                </div>
+              </StaggerItem>
             ))}
+          </StaggerGrid>
+        </div>
+      </section>
+
+      {/* Open Roles */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p className="text-xs font-medium text-brand-cobalt mb-2">
+              Open Positions
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-900">
+              Current Openings ({filteredJobs.length})
+            </h2>
           </div>
 
-          <motion.div
-            layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+          <div
+            role="tablist"
+            aria-label="Filter jobs by department"
+            className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-slate-200/70 rounded-xl self-start lg:self-auto"
           >
-            <AnimatePresence>
-              {filteredJobs.map((job) => (
-                <motion.div
-                  layout
-                  key={job.id}
-                  className="bg-white p-4 md:p-6 rounded-xl shadow-lg border-l-4 border-blue-600"
-                  variants={jobCardVariants}
-                  initial="hidden"
-                  animate="visible"
-                  exit="hidden"
-                  whileHover="hover"
+            {DEPARTMENTS.map((dept) => {
+              const selected = activeDept === dept;
+              return (
+                <button
+                  key={dept}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveDept(dept)}
+                  className={`relative px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    selected
+                      ? "text-navy-900"
+                      : "text-slate-600 hover:text-navy-900"
+                  }`}
                 >
-                  <h3 className="text-lg md:text-xl font-bold mb-2">
-                    {job.title}
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5 md:gap-2 mb-3 md:mb-4">
-                    <span className="bg-blue-100 text-blue-800 text-xs px-2 py-0.5 md:px-3 md:py-1 rounded-full">
+                  {selected && (
+                    <motion.span
+                      layoutId="careerDeptTab"
+                      transition={{ duration: 0.25, ease: EASE_SMOOTH }}
+                      className="absolute inset-0 bg-white rounded-lg shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{dept}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filteredJobs.map((job) => (
+              <motion.article
+                key={job.id}
+                layout
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.25, ease: EASE_SMOOTH }}
+                className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-brand-cobalt/40 hover:shadow-md"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-2.5">
+                    <span className="font-medium text-brand-cobalt">
                       {job.department}
                     </span>
-                    <span className="bg-green-100 text-green-800 text-xs px-2 py-0.5 md:px-3 md:py-1 rounded-full">
-                      {job.location}
-                    </span>
-                    <span className="bg-yellow-100 text-yellow-800 text-xs px-2 py-0.5 md:px-3 md:py-1 rounded-full">
-                      {job.experience}
-                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{job.location}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">{job.experience}</span>
                   </div>
-                  <p className="text-gray-600 text-sm md:text-base mb-4 md:mb-6">
+
+                  <h3 className="font-display text-lg font-bold text-navy-900">
+                    {job.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
                     {job.description}
                   </p>
-                  <motion.button
-                    className="font-semibold text-blue-600 hover:text-blue-800 transition-colors text-sm md:text-base"
-                    onClick={() => setSelectedJob(job)}
-                    whileHover={{ x: 5 }}
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-xs text-slate-500">{job.type}</span>
+                  <button
+                    type="button"
+                    onClick={() => openModal(job)}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-cobalt hover:text-navy-900 transition-colors"
                   >
-                    Apply Now →
-                  </motion.button>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                    <span>Apply Now</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
         </div>
       </section>
 
-   
-
-      {/* Apply Modal */}
+      {/* Application Modal */}
       <AnimatePresence>
         {selectedJob && (
-          <motion.div
-            className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-2 md:p-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedJob(null)}
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="apply-modal-title"
           >
             <motion.div
-              className="bg-white rounded-xl w-full max-w-md md:max-w-2xl lg:max-w-3xl overflow-hidden shadow-2xl max-h-[95vh] md:max-h-[90vh] mx-2"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedJob(null)}
+              className="fixed inset-0 bg-navy-950/70 backdrop-blur-sm"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.25, ease: EASE_SMOOTH }}
+              className="relative z-10 w-full max-w-lg bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
             >
-              <div className="bg-gradient-to-r from-blue-600 to-blue-800 p-4 md:p-5 text-white">
-                <h2 className="text-xl md:text-2xl font-bold">
-                  Apply for {selectedJob.title}
-                </h2>
-                <p className="text-blue-100 text-xs md:text-sm mt-1">
-                  {selectedJob.department} • {selectedJob.location}
-                </p>
+              <div className="bg-navy-900 px-6 py-5 text-white flex items-start justify-between gap-4">
+                <div>
+                  <h2
+                    id="apply-modal-title"
+                    className="font-display text-lg sm:text-xl font-semibold"
+                  >
+                    Apply for {selectedJob.title}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                    {selectedJob.department} · {selectedJob.location} · {selectedJob.type}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedJob(null)}
+                  aria-label="Close application modal"
+                  className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
 
-              <form
-                className="p-4 md:p-6 space-y-4 overflow-y-auto max-h-[calc(95vh-80px)] md:max-h-[calc(90vh-80px)]"
-                onSubmit={handleSubmit}
-              >
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      className="w-full px-3 py-2 text-sm md:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-                      required
-                      placeholder="Your full name"
-                    />
+              <div className="p-6 overflow-y-auto">
+                {submitted ? (
+                  <div className="py-8 text-center">
+                    <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+                      <CheckCircle2 className="w-6 h-6" />
+                    </div>
+                    <h3 className="font-display text-lg font-semibold text-navy-900">
+                      Application Submitted
+                    </h3>
+                    <p className="text-sm text-slate-600 mt-2 max-w-sm mx-auto leading-relaxed">
+                      Thank you for applying for {selectedJob.title}. Our HR &amp; engineering leads in Greater Noida will review your profile and get in touch.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedJob(null)}
+                      className="mt-6 px-5 py-2.5 rounded-lg bg-navy-900 text-white text-sm font-medium hover:bg-brand-cobalt transition-colors"
+                    >
+                      Close
+                    </button>
                   </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      className="w-full px-3 py-2 text-sm md:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-                      required
-                      placeholder="your.email@example.com"
-                    />
-                  </div>
-                </div>
+                ) : (
+                  <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                          Full Name *
+                        </label>
+                        <input
+                          type="text"
+                          value={formData.name}
+                          onChange={(e) =>
+                            setFormData({ ...formData, name: e.target.value })
+                          }
+                          placeholder="Your full name"
+                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:border-brand-cobalt focus:ring-2 focus:ring-brand-cobalt/15"
+                        />
+                        {errors.name && (
+                          <p className="text-xs text-red-600 mt-1">{errors.name}</p>
+                        )}
+                      </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Phone Number
-                  </label>
-                  <input
-                    type="text"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    className="w-full px-3 py-2 text-sm md:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-                    placeholder="+1 234 567 890"
-                  />
-                </div>
+                      <div>
+                        <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                          Email Address *
+                        </label>
+                        <input
+                          type="email"
+                          value={formData.email}
+                          onChange={(e) =>
+                            setFormData({ ...formData, email: e.target.value })
+                          }
+                          placeholder="you@example.com"
+                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:border-brand-cobalt focus:ring-2 focus:ring-brand-cobalt/15"
+                        />
+                        {errors.email && (
+                          <p className="text-xs text-red-600 mt-1">{errors.email}</p>
+                        )}
+                      </div>
+                    </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Upload Resume *
-                  </label>
-                  <input
-                    type="file"
-                    name="resume"
-                    onChange={handleInputChange}
-                    className="w-full text-sm md:text-base text-gray-700"
-                    required
-                  />
-                </div>
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                        Phone Number *
+                      </label>
+                      <input
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData({ ...formData, phone: e.target.value })
+                        }
+                        placeholder="+91 98765 43210"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:border-brand-cobalt focus:ring-2 focus:ring-brand-cobalt/15 tabular-nums"
+                      />
+                      {errors.phone && (
+                        <p className="text-xs text-red-600 mt-1">{errors.phone}</p>
+                      )}
+                    </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Cover Letter
-                  </label>
-                  <textarea
-                    name="coverLetter"
-                    value={formData.coverLetter}
-                    onChange={handleInputChange}
-                    rows={4}
-                    className="w-full px-3 py-2 text-sm md:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-                    placeholder="Write your cover letter here..."
-                  ></textarea>
-                </div>
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                        Resume / CV (PDF or DOC) *
+                      </label>
+                      <input
+                        type="file"
+                        accept=".pdf,.doc,.docx"
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            resumeName: e.target.files?.[0]?.name || "",
+                          })
+                        }
+                        className="w-full text-xs sm:text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-slate-100 file:text-navy-900 hover:file:bg-slate-200"
+                      />
+                      {errors.resume && (
+                        <p className="text-xs text-red-600 mt-1">{errors.resume}</p>
+                      )}
+                    </div>
 
-                <div className="flex justify-end space-x-2">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedJob(null)}
-                    className="px-4 py-2 bg-gray-300 text-gray-800 rounded-lg hover:bg-gray-400 transition"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
-                  >
-                    Submit
-                  </button>
-                </div>
-              </form>
+                    <div>
+                      <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                        Brief Experience Note
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={formData.coverLetter}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            coverLetter: e.target.value,
+                          })
+                        }
+                        placeholder="Share relevant CNC machinery, assembly, or sales experience..."
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:border-brand-cobalt focus:ring-2 focus:ring-brand-cobalt/15 resize-none"
+                      />
+                    </div>
+
+                    <div className="pt-2 flex items-center justify-end gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedJob(null)}
+                        className="px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="px-5 py-2.5 rounded-lg bg-brand-cobalt text-white text-sm font-semibold hover:bg-navy-900 transition-colors"
+                      >
+                        Submit Application
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
             </motion.div>
-          </motion.div>
+          </div>
         )}
       </AnimatePresence>
     </div>
   );
-};
-
-export default Careers;
+}

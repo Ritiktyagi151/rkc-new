@@ -1,124 +1,405 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { EASE_SMOOTH, SafeImage } from "../../components/MotionPrimitives";
+import { SAMPLE_WORKS } from "../Home/SampleWorkShowcase";
+import { useSEO } from "../../hooks/useSEO";
 
-const categories = [
-  { id: 1, title: "Stone cnc router machine 4 head", img: "/assets/image/Product/Stone-cnc-router-machine4-head.jpg" },
-  { id: 2, title: "Stone cnc router machine model 2036", img: "/assets/image/Product/Stone-cnc-router-machine-model-2036.jpg" },
-  { id: 3, title: "Stone cnc router model 2536 single head", img: "/assets/image/Product/Stone-cnc-router model-no-2536-single-head.jpg" },
-  { id: 4, title: "Wood cnc router machine multi head", img: "/assets/image/Product/Wood-cnc-router-machine-multi-head.jpg" },
-  { id: 5, title: "Stone profile cutting machine", img: "/assets/image/Product/Stone-profile-cutting-machine.jpg" },
-  { id: 6, title: "Wood auto tools changer cnc router machine multi", img: "/assets/image/Product/Wood-AUTO-TOOLS-CHANGER-cnc-router-machine-multi.png" },
-  { id: 7, title: "Wood cnc router model 1325", img: "/assets/image/Product/Wood-cnc-route-model-no-1325.jpg"},
-  { id: 8, title: "Metal engraving cnc model 4040", img: "/assets/image/Product/Metal-engraving-cnc-model-4040.jpg" },
-   { id: 9, title: "Metal engraving cnc machine model 6090", img: "/assets/image/Product/Metal-engraving-cnc-machine-model-6090.jpg" },
-  { id: 10, title: "Pattern cnc router machine model 1325", img: "/assets/image/Product/Pattern-cnc-router-machine-model-1325.png" },
-  { id: 11, title: "Cnc router machine model 1325 with rotary axis", img: "/assets/image/Product/Cnc-router-machine-model-no-1325-with-rotary-axis.jpg"},
-  { id: 12, title: "Stone piller carving machine model 3036", img: "/assets/image/Product/Stone-piller-carving-machine-model-no-3036.jpg" },
-];
-const videos = [
-  { id: 1, title: "Video 1", src: "/assets/video/WhatsApp Video 2025-07-25 at 12.12.01_cf1be1d8.mp4" },
-  { id: 2, title: "Video 2", src: "/assets/video/WhatsApp Video 2025-07-25 at 12.12.16_3c0b04f0.mp4" },
-  { id: 3, title: "Video 3", src: "/assets/video/WhatsApp Video 2025-07-25 at 12.37.38_662bd82d.mp4" },
-  { id: 4, title: "Video 4", src: "/assets/video/WhatsApp Video 2025-07-25 at 12.38.38_aa5a5dbf.mp4" },
+const GALLERY_IMAGES = [
+  {
+    id: 1,
+    title: "Stone CNC Router Machine 4-Head",
+    category: "Stone Series",
+    img: "/assets/image/Product/Stone-cnc-router-machine4-head.jpg",
+  },
+  {
+    id: 2,
+    title: "Stone CNC Router Model 2036",
+    category: "Stone Series",
+    img: "/assets/image/Product/Stone-cnc-router-machine-model-2036.jpg",
+  },
+  {
+    id: 3,
+    title: "Stone CNC Router Model 2536 Single Head",
+    category: "Stone Series",
+    img: "/assets/image/Product/Stone-cnc-router model-no-2536-single-head.jpg",
+  },
+  {
+    id: 4,
+    title: "Wood CNC Router Multi-Head",
+    category: "Woodworking",
+    img: "/assets/image/Product/Wood-cnc-router-machine-multi-head.jpg",
+  },
+  {
+    id: 5,
+    title: "Stone Profile Cutting Machine",
+    category: "Stone Profiling",
+    img: "/assets/image/Product/Stone-profile-cutting-machine.jpg",
+  },
+  {
+    id: 6,
+    title: "Wood Auto Tool Changer CNC Multi",
+    category: "Woodworking ATC",
+    img: "/assets/image/Product/Wood-AUTO-TOOLS-CHANGER-cnc-router-machine-multi.png",
+  },
+  {
+    id: 7,
+    title: "Wood CNC Router Model 1325",
+    category: "Woodworking",
+    img: "/assets/image/Product/Wood-cnc-route-model-no-1325.jpg",
+  },
+  {
+    id: 8,
+    title: "Metal Engraving CNC Model 4040",
+    category: "Metal Series",
+    img: "/assets/image/Product/Metal-engraving-cnc-model-4040.jpg",
+  },
+  {
+    id: 9,
+    title: "Metal Engraving CNC Model 6090",
+    category: "Metal Series",
+    img: "/assets/image/Product/Metal-engraving-cnc-machine-model-6090.jpg",
+  },
+  {
+    id: 10,
+    title: "Pattern CNC Router Model 1325",
+    category: "Pattern Series",
+    img: "/assets/image/Product/Pattern-cnc-router-machine-model-1325.png",
+  },
+  {
+    id: 11,
+    title: "CNC Router Model 1325 With Rotary Axis",
+    category: "4th Axis Rotary",
+    img: "/assets/image/Product/Cnc-router-machine-model-no-1325-with-rotary-axis.jpg",
+  },
+  {
+    id: 12,
+    title: "Stone Pillar Carving Machine Model 3036",
+    category: "Pillar Carving",
+    img: "/assets/image/Product/Stone-piller-carving-machine-model-no-3036.jpg",
+  },
 ];
 
-const Gallery = () => {
-  const [activeTab, setActiveTab] = useState("images");
+const GALLERY_VIDEOS = [
+  {
+    id: 1,
+    title: "Stone CNC Router Live Wet-Cutting Demo",
+    caption: "Multi-axis water-cooled spindle carving intricate stone relief on our Greater Noida floor.",
+    src: "/assets/video/stone-machine1.mp4",
+  },
+  {
+    id: 2,
+    title: "Factory Dispatch & Gantry Operation",
+    caption: "Precision axis calibration and heavy gantry motion verification prior to client shipping.",
+    src: "/assets/video/WhatsApp Video 2025-07-25 at 12.12.01_cf1be1d8.mp4",
+  },
+];
+
+export default function Gallery() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = searchParams.get("tab") === "samples" ? "samples" : "images";
+  const [activeTab, setActiveTab] = useState(initialTab);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  const activeImageList = activeTab === "samples" ? SAMPLE_WORKS : GALLERY_IMAGES;
+
+  useEffect(() => {
+    const paramTab = searchParams.get("tab");
+    if (paramTab === "samples" || paramTab === "images" || paramTab === "video") {
+      setActiveTab(paramTab);
+    }
+  }, [searchParams]);
+
+  useSEO({
+    title: "CNC Machine Photo, Sample Work & Video Gallery | RK Corporation",
+    description:
+      "Inspect high-resolution photographs, finished 3D carved marble & wood sample works, and live cutting videos of Stone, Wood, and Metal CNC Routers from RK Corporation.",
+  });
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setLightboxIndex(null);
+      if (e.key === "ArrowRight") {
+        setLightboxIndex((prev) => (prev + 1) % activeImageList.length);
+      }
+      if (e.key === "ArrowLeft") {
+        setLightboxIndex(
+          (prev) => (prev - 1 + activeImageList.length) % activeImageList.length
+        );
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [lightboxIndex, activeImageList.length]);
+
+  const handleTabChange = (tabId) => {
+    setActiveTab(tabId);
+    setLightboxIndex(null);
+    setSearchParams({ tab: tabId }, { replace: true });
+  };
 
   return (
-    <div className="w-full min-h-screen bg-gray-100 flex flex-col items-center">
-      
-      {/* Banner Section */}
-      <div className="w-full relative mb-6">
-        {/* Desktop Banner */}
-        <img
-          src="/assets/image/banner/rk-gallery.jpg"
-          alt="Gallery Banner"
-          className="hidden sm:block w-full h-auto object-cover"
-        />
-        {/* Mobile Banner */}
-        <img
-          src="/assets/image/banner/Gallery-mobile-view.jpg" // replace with your mobile banner path
-          alt="Gallery Mobile Banner"
-          className="block sm:hidden w-full h-[250px] object-fill"
-        />
-      </div>
+    <div className="min-h-screen bg-slate-50">
+      {/* Header Band */}
+      <section className="relative bg-[#0B1B3E] text-white border-b-2 border-[#1D4ED8] overflow-hidden">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+            className="max-w-2xl"
+          >
+            <p className="text-xs font-bold text-amber-400 tracking-wide mb-2">
+              Visual Showcase · Greater Noida Plant
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+              CNC Machine Gallery
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+              Inspect build quality, heavy steel gantries, multi-head configurations, and live cutting demonstrations straight from our production bay.
+            </p>
+          </motion.div>
 
-      {/* Tabs */}
-      <div className="flex mb-6">
-        <button
-          onClick={() => setActiveTab("images")}
-          className={`px-12 py-3  rounded-tl-md rounded-bl-md font-medium transition ${
-            activeTab === "images"
-              ? "bg-[#DC2626] text-white"
-              : "bg-gray-200 text-gray-800 hover:bg-gray-300"
-          }`}
-        >
-          Images
-        </button>
-        <button
-          onClick={() => setActiveTab("video")}
-          className={`px-12 py-3 rounded-tr-md rounded-br-md font-medium transition ${
-            activeTab === "video"
-              ? "bg-[#DC2626] text-white"
-              : "bg-gray-200 text-gray-800 hover:bg-gray-300"
-          }`}
-        >
-          Video
-        </button>
-      </div>
+          {/* Segmented Media Switch */}
+          <div
+            role="tablist"
+            aria-label="Gallery Media Type"
+            className="inline-flex flex-wrap items-center gap-1 p-1.5 bg-navy-900 border border-slate-800 rounded-xl self-start md:self-auto"
+          >
+            {[
+              { id: "images", label: `Machines (${GALLERY_IMAGES.length})` },
+              { id: "samples", label: `Sample Work (${SAMPLE_WORKS.length})` },
+              { id: "video", label: `Live Demos (${GALLERY_VIDEOS.length})` },
+            ].map((tab) => {
+              const selected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => handleTabChange(tab.id)}
+                  className={`relative px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                    selected ? "text-navy-950" : "text-slate-300 hover:text-white"
+                  }`}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="galleryMediaTab"
+                      transition={{ duration: 0.25, ease: EASE_SMOOTH }}
+                      className="absolute inset-0 bg-white rounded-lg"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-      {/* Heading */}
-      <h2 className="text-3xl font-bold mb-8 text-center px-4">
-        {activeTab === "images"
-          ? "Explore Quality Through Pictures"
-          : "Explore Quality Through Video"}
-      </h2>
-
-      {/* Tab Content */}
-      {activeTab === "images" ? (
-        // Image Section
-        <section className="w-full max-w-7xl px-8 mb-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-            {categories.map((item) => (
-              <div
-                key={item.id}
-                className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
-              >
-                <img
-                  src={item.img}
-                  alt={item.title}
-                  className="w-full h-48 md:h-56 object-cover"
-                />
-                <div className="bg-gray-700/60 text-white text-center py-3 h-16 text-sm md:text-base font-medium">
-                  {item.title}
+      {/* Media Content */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <AnimatePresence mode="wait">
+          {activeTab === "images" ? (
+            <motion.div
+              key="images"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: EASE_SMOOTH }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            >
+              {GALLERY_IMAGES.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  className="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-brand-cobalt/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cobalt"
+                >
+                  <div className="relative h-56 bg-slate-100 overflow-hidden">
+                    <SafeImage
+                      src={item.img}
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
+                    />
+                    <span className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-navy-950/65 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <Maximize2 className="w-4 h-4" />
+                    </span>
+                  </div>
+                  <div className="p-4">
+                    <p className="text-[11px] font-medium text-brand-cobalt">
+                      {item.category}
+                    </p>
+                    <h2 className="font-display text-sm font-semibold text-navy-900 mt-0.5 line-clamp-2">
+                      {item.title}
+                    </h2>
+                  </div>
+                </button>
+              ))}
+            </motion.div>
+          ) : activeTab === "samples" ? (
+            <motion.div
+              key="samples"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: EASE_SMOOTH }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {SAMPLE_WORKS.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  className="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-[#1D4ED8] hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                >
+                  <div className="relative h-64 bg-slate-100 overflow-hidden">
+                    <SafeImage
+                      src={item.img}
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
+                    />
+                    <span className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-[#0B1528]/80 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <Maximize2 className="w-4 h-4" />
+                    </span>
+                  </div>
+                  <div className="p-4">
+                    <p className="text-[11px] font-semibold text-[#1D4ED8]">
+                      {item.category} · {item.material}
+                    </p>
+                    <h2 className="font-display text-base font-bold text-[#0B1528] mt-1 line-clamp-1">
+                      {item.title}
+                    </h2>
+                    <p className="text-xs text-slate-600 mt-1">
+                      Machine: {item.machine}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="videos"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: EASE_SMOOTH }}
+              className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+            >
+              {GALLERY_VIDEOS.map((video) => (
+                <div
+                  key={video.id}
+                  className="bg-white rounded-2xl border border-slate-200 overflow-hidden"
+                >
+                  <div className="aspect-video bg-navy-950">
+                    <video
+                      src={video.src}
+                      title={video.title}
+                      controls
+                      playsInline
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h2 className="font-display text-lg font-semibold text-navy-900">
+                      {video.title}
+                    </h2>
+                    <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                      {video.caption}
+                    </p>
+                  </div>
                 </div>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </section>
+
+      {/* Interactive Lightbox Modal */}
+      <AnimatePresence>
+        {lightboxIndex !== null && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Image lightbox preview"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setLightboxIndex(null)}
+              className="fixed inset-0 bg-navy-950/90 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.24, ease: EASE_SMOOTH }}
+              className="relative z-10 w-full max-w-4xl bg-navy-900 rounded-2xl border border-slate-700 overflow-hidden shadow-2xl"
+            >
+              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 text-white">
+                <div>
+                  <p className="text-xs text-sky-400">
+                    {activeImageList[lightboxIndex]?.category} ·{" "}
+                    <span className="font-mono tabular-nums">
+                      {lightboxIndex + 1} / {activeImageList.length}
+                    </span>
+                  </p>
+                  <h3 className="font-display text-base sm:text-lg font-semibold">
+                    {activeImageList[lightboxIndex]?.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(null)}
+                  aria-label="Close lightbox"
+                  className="w-10 h-10 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-            ))}
-          </div>
-        </section>
-      ) : (
-        // Video Section
-        <section className="w-full max-w-7xl px-4 sm:px-8 lg:px-32 mb-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-items-center">
-            {videos.map((video) => (
-              <div
-                key={video.id}
-                className="relative h-[200px] sm:h-[250px] md:h-[300px] lg:h-[370px] w-full max-w-[310px] rounded-md shadow-lg overflow-hidden"
-              >
-                <video
-                  className="absolute object-fill top-0 left-0 w-full h-full"
-                  src={video.src}
-                  title={video.title}
-                  controls
-                  loop
-                ></video>
+
+              <div className="relative bg-navy-950 flex items-center justify-center max-h-[72vh] min-h-[300px]">
+                <SafeImage
+                  src={activeImageList[lightboxIndex]?.img}
+                  alt={activeImageList[lightboxIndex]?.title || "Gallery image"}
+                  className="max-h-[70vh] w-auto object-contain"
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIndex(
+                      (prev) =>
+                        (prev - 1 + activeImageList.length) %
+                        activeImageList.length
+                    )
+                  }
+                  aria-label="Previous image"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-navy-900/80 border border-white/15 text-white hover:bg-white hover:text-navy-950 transition-colors flex items-center justify-center"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIndex(
+                      (prev) => (prev + 1) % activeImageList.length
+                    )
+                  }
+                  aria-label="Next image"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-navy-900/80 border border-white/15 text-white hover:bg-white hover:text-navy-950 transition-colors flex items-center justify-center"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
               </div>
-            ))}
+            </motion.div>
           </div>
-        </section>
-      )}
+        )}
+      </AnimatePresence>
     </div>
   );
-};
-
-export default Gallery;
+}

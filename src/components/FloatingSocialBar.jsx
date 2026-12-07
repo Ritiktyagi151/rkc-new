@@ -1,0 +1,87 @@
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  FaWhatsapp,
+  FaPhoneAlt,
+  FaFacebookF,
+  FaInstagram,
+  FaYoutube,
+} from "react-icons/fa";
+import { EASE_SMOOTH } from "./MotionPrimitives";
+
+const SOCIAL_LINKS = [
+  {
+    name: "WhatsApp",
+    href: "https://wa.me/919872563981?text=Hello%20RK%20Corporation%2C%20I%20would%20like%20details%20about%20your%20CNC%20machines.",
+    bg: "bg-[#16A34A] hover:bg-[#15803D]",
+    Icon: FaWhatsapp,
+    external: true,
+    ariaLabel: "Chat with RK Corporation on WhatsApp",
+  },
+  {
+    name: "Call Now",
+    href: "tel:+919872563981",
+    bg: "bg-[#1D4ED8] hover:bg-[#1E40AF]",
+    Icon: FaPhoneAlt,
+    external: false,
+    ariaLabel: "Call RK Corporation at +91 98725 63981",
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/",
+    bg: "bg-[#1877F2] hover:bg-[#1565C0]",
+    Icon: FaFacebookF,
+    external: true,
+    ariaLabel: "Follow RK Corporation on Facebook",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/",
+    bg: "bg-[#E1306C] hover:bg-[#C12259]",
+    Icon: FaInstagram,
+    external: true,
+    ariaLabel: "Follow RK Corporation on Instagram",
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com/",
+    bg: "bg-[#DC2626] hover:bg-[#B91C1C]",
+    Icon: FaYoutube,
+    external: true,
+    ariaLabel: "Watch RK Corporation CNC demos on YouTube",
+  },
+];
+
+export default function FloatingSocialBar() {
+  return (
+    <motion.aside
+      initial={{ opacity: 0, x: 24 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.45, delay: 0.2, ease: EASE_SMOOTH }}
+      aria-label="Constant Social Media & Quick Contact Links"
+      className="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col items-end gap-1.5"
+    >
+      {SOCIAL_LINKS.map((item) => {
+        const Icon = item.Icon;
+        return (
+          <a
+            key={item.name}
+            href={item.href}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noopener noreferrer" : undefined}
+            aria-label={item.ariaLabel}
+            title={item.name}
+            className={`group flex items-center justify-end text-white ${item.bg} shadow-md rounded-l-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]`}
+          >
+            <span className="hidden sm:inline-block max-w-0 overflow-hidden whitespace-nowrap text-xs font-semibold tracking-wide transition-all duration-200 group-hover:max-w-[96px] group-hover:pl-3 group-hover:pr-1">
+              {item.name}
+            </span>
+            <span className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center shrink-0">
+              <Icon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+            </span>
+          </a>
+        );
+      })}
+    </motion.aside>
+  );
+}

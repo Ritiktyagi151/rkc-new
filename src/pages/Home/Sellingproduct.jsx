@@ -1,140 +1,164 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
+import { Navigation, Autoplay } from "swiper/modules";
 import { Link } from "react-router-dom";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import "swiper/css";
-import "swiper/css/navigation";
+import { Reveal, SafeImage } from "../../components/MotionPrimitives";
 
-export default function TopSellingProducts() {
-  const products = [
-    {
-      title: "Stone CNC Router",
-      img: "/assets/image/bg themes/Stone-CNC-Router.png",
-      link: "/product/Stone-CNC-Router-2",
-    },
-    {
-      title: "Stone cnc router model 2536 single head ",
-      img: "/assets/image/product category/Stone-cnc-router_model-no-2536-single-head.png",
-      link: "/product/Stone-cnc-router-model-2536-single-head",
-    },
-    {
-      title: "Glass Engraving CNC Machine",
-      img: "/assets/image/bg themes/Glass-Engraving-CNC-Machine.png",
-      link: "/product/Glass-Engraving-CNC-Machine",
-    },
-    {
-      title: "Stone CNC Router Machine",
-      img: "/assets/image/bg themes/Stone-Engraving-Machine.png",
-      link: "/product/Stone-CNC-Router-Machine",
-    },
-    {
-      title: "Metal Cutting CNC Router",
-      img: "/assets/image/bg themes/Metal-Cutting-CNC-Router.png",
-      link: "/product/Metal-Cutting-CNC-Router",
-    },
-    {
-      title: "Stone cnc router machine 4-head",
-      img: "/assets/image/product category/Stone-cnc-router-machine4-head.png",
-      link: "/product/Stone-cnc-router-machine-4head",
-    },
-    {
-      title: "Door Cutting CNC Router",
-      img: "/assets/image/bg themes/Door-Cutting-CNC-Router.png",
-      link: "/product/Door-Cutting-CNC-Router",
-    },
-    {
-      title: "Furniture cnc router",
-      img: "/assets/image/bg themes/Furniture-CNC-Router.png",
-      link: "/product/Furniture-CNC-Router",
-    },
-    {
-      title: "Stone cnc router machine model-2036",
-      img: "/assets/image/product category/Stone-cnc-router-machine-model-2036.png",
-      link: "/product/Stone-cnc-router-machine-model-2036",
-    },
-    {
-      title: "Stone profile cutting machine",
-      img: "/assets/image/product category/Stone-profile-cutting-machine.png",
-      link: "/product/Stone-Profile-Cutting-Machine",
-    },
-  ];
+const TOP_PRODUCTS = [
+  {
+    title: "Stone CNC Router",
+    category: "Stone Series",
+    img: "/assets/image/bg themes/Stone-CNC-Router.png",
+    link: "/product/Stone-CNC-Router-2",
+  },
+  {
+    title: "Stone CNC Model 2536 Single Head",
+    category: "Stone Series",
+    img: "/assets/image/product category/Stone-cnc-router_model-no-2536-single-head.png",
+    link: "/product/Stone-cnc-router-model-2536-single-head",
+  },
+  {
+    title: "Glass Engraving CNC Machine",
+    category: "Glass & Specialty",
+    img: "/assets/image/bg themes/Glass-Engraving-CNC-Machine.png",
+    link: "/product/Glass-Engraving-CNC-Machine",
+  },
+  {
+    title: "Stone CNC Router Machine",
+    category: "Stone Series",
+    img: "/assets/image/bg themes/Stone-Engraving-Machine.png",
+    link: "/product/Stone-CNC-Router-Machine",
+  },
+  {
+    title: "Metal Cutting CNC Router",
+    category: "Metal Fabrication",
+    img: "/assets/image/bg themes/Metal-Cutting-CNC-Router.png",
+    link: "/product/Metal-Cutting-CNC-Router",
+  },
+  {
+    title: "Stone CNC Router 4-Head",
+    category: "Multi-Spindle",
+    img: "/assets/image/product category/Stone-cnc-router-machine4-head.png",
+    link: "/product/Stone-cnc-router-machine-4head",
+  },
+  {
+    title: "Door Cutting CNC Router",
+    category: "Door Systems",
+    img: "/assets/image/bg themes/Door-Cutting-CNC-Router.png",
+    link: "/product/Door-Cutting-CNC-Router",
+  },
+  {
+    title: "Furniture CNC Router",
+    category: "Woodworking",
+    img: "/assets/image/bg themes/Furniture-CNC-Router.png",
+    link: "/product/Furniture-CNC-Router",
+  },
+  {
+    title: "Stone CNC Router Model 2036",
+    category: "Stone Series",
+    img: "/assets/image/product category/Stone-cnc-router-machine-model-2036.png",
+    link: "/product/Stone-cnc-router-machine-model-2036",
+  },
+  {
+    title: "Stone Profile Cutting Machine",
+    category: "Stone Profiling",
+    img: "/assets/image/product category/Stone-profile-cutting-machine.png",
+    link: "/product/Stone-Profile-Cutting-Machine",
+  },
+];
+
+export default function Sellingproduct() {
+  const prevRef = useRef(null);
+  const nextRef = useRef(null);
 
   return (
-    <section className="py-6 bg-[#F9FBFF]">
-      {/* Heading */}
-      <div className="text-center max-w-3xl mx-auto mb-12 px-4 sm:px-6">
-        <h2 className="text-3xl font-bold flex items-center justify-center gap-2 text-[#0b1d3a]">
-          <span className="relative inline-block">
-            <span className="w-4 h-4 bg-blue-600 rounded-full inline-block"></span>
-            <span className="w-4 h-4 border-2 border-yellow-400 rounded-full inline-block absolute -right-1.5"></span>
-          </span>
-          <span>Top Selling Products</span>
-        </h2>
-        <p className="text-gray-600 mt-3 text-sm leading-relaxed">
-          Our top-selling CNC machines include high-performance stone routers,
-          precision wood engraving routers, and durable metal cutting routers —
-          designed to deliver efficiency and accuracy across industries.
-        </p>
-      </div>
+    <section className="bg-[#EFF6FF] py-16 lg:py-20 border-b border-blue-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="text-xs font-bold text-[#DC2626] tracking-wide mb-2">
+              Most Requested Models
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900">
+              Top Selling CNC Machines
+            </h2>
+          </div>
 
-      {/* Swiper Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              ref={prevRef}
+              type="button"
+              aria-label="Previous top selling machines"
+              className="w-10 h-10 rounded-lg border border-blue-200 bg-white text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white hover:border-[#1D4ED8] transition-colors flex items-center justify-center shadow-sm"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              ref={nextRef}
+              type="button"
+              aria-label="Next top selling machines"
+              className="w-10 h-10 rounded-lg border border-blue-200 bg-white text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white hover:border-[#1D4ED8] transition-colors flex items-center justify-center shadow-sm"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </Reveal>
+
         <Swiper
-          modules={[Navigation]}
-          navigation
+          modules={[Navigation, Autoplay]}
           loop
           spaceBetween={20}
-          slidesPerView={1}
+          slidesPerView={1.2}
+          autoplay={{ delay: 3800, disableOnInteraction: true }}
+          navigation={{
+            prevEl: prevRef.current,
+            nextEl: nextRef.current,
+          }}
+          onBeforeInit={(swiper) => {
+            swiper.params.navigation.prevEl = prevRef.current;
+            swiper.params.navigation.nextEl = nextRef.current;
+          }}
           breakpoints={{
-            640: { slidesPerView: 2 },
+            640: { slidesPerView: 2.2 },
             768: { slidesPerView: 3 },
-            1024: { slidesPerView: 5 },
+            1024: { slidesPerView: 4 },
             1280: { slidesPerView: 5 },
           }}
-          className="pb-10"
+          className="rk-swiper"
         >
-          {products.map((product, index) => (
-            <SwiperSlide key={index}>
-              <Link to={product.link}>
-                <div className="group bg-white border border-gray-200 shadow-sm hover:shadow-lg hover:border-gray-300 transition-all duration-300 flex flex-col h-[230px] cursor-pointer">
-                  {/* Image Section */}
-                  <div className="h-[180px] flex items-center justify-center p-1 bg-[#f8fafc] overflow-hidden">
-                    <img
-                      src={product.img}
-                      alt={product.title}
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-
-                  {/* Bottom Info */}
-                  <div className="h-[40px] flex items-center border-t justify-center bg-white rounded-b-2xl">
-                    <p className="text-black font-semibold text-xs  md:text-sm text-center px-1 leading-tight">
-                      {product.title}
+          {TOP_PRODUCTS.map((product) => (
+            <SwiperSlide key={product.link} className="h-auto">
+              <Link
+                to={product.link}
+                className="group bg-white rounded-2xl border border-blue-100 overflow-hidden flex flex-col h-full transition-all duration-200 hover:-translate-y-1 hover:border-[#1D4ED8]/50 hover:shadow-lg hover:shadow-blue-900/10"
+              >
+                <div className="h-44 bg-[#F8FAFC] border-b border-slate-200 p-4 flex items-center justify-center overflow-hidden">
+                  <SafeImage
+                    src={product.img}
+                    alt={product.title}
+                    className="w-full h-full object-contain transition-transform duration-300 ease-smooth group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <p className="text-[11px] font-semibold text-[#1D4ED8] mb-1">
+                      {product.category}
                     </p>
+                    <h3 className="font-display text-sm font-bold text-navy-900 leading-snug group-hover:text-[#1D4ED8] transition-colors line-clamp-2">
+                      {product.title}
+                    </h3>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#DC2626] group-hover:text-[#1D4ED8]">
+                    <span>View Machine</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </div>
                 </div>
               </Link>
             </SwiperSlide>
           ))}
         </Swiper>
-
-        {/* Custom Navigation Styling */}
-        <style>{`
-          .swiper-button-prev,
-          .swiper-button-next {
-            color: black;
-            transition: all 0.3s ease;
-          }
-          .swiper-button-prev:hover,
-          .swiper-button-next:hover {
-            color: #0b1d3a;
-          }
-          .swiper-button-next::after,
-          .swiper-button-prev::after {
-            font-size: 15px;
-            font-weight: bold;
-          }
-        `}</style>
       </div>
     </section>
   );

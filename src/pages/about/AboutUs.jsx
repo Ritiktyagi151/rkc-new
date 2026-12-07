@@ -1,268 +1,323 @@
 import React from "react";
-import {
-  FaFacebookF,
-  FaGoogle,
-  FaInstagram,
-  FaTwitter,
-  FaWhatsapp,
-} from "react-icons/fa";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import factoryTeamImg from "../../assets/images/about_precision_engineering_1796617902270.jpg";
+import qualityInspectImg from "../../assets/images/about_quality_inspection_1796617903982.jpg";
+import { Reveal, StaggerGrid, StaggerItem, EASE_SMOOTH } from "../../components/MotionPrimitives";
+import { useQuoteModal } from "../../components/QuoteModal";
+import DirectorMessage from "../../components/DirectorMessage";
+import { useSEO } from "../../hooks/useSEO";
 
-const AboutUs = () => {
-  const features = [
-    {
-      title: "Our Vision",
-      description:
-        "To provide exceptional, innovative technology at the most cost-effective prices, continuously striving to meet and exceed customer expectations with integrity, sustainability, growth, reliability, and excellence.",
-      bgColor: "bg-[#2457AA]",
-      textColor: "text-white",
-    },
-    {
-      title: "Our Mission",
-      description:
-        "To design and deliver world-class CNC Routers that are reliable, high-quality, and energy-efficient, empowering industries like furniture, signage, and interior designing with durable machines and strong after-sales support.",
-      bgColor: "bg-[#FFD200]",
-      textColor: "text-black",
-    },
-    {
-      title: "Core Values",
-      description:
-        "Integrity, innovation, customer focus, quality, sustainability, commitment, trust, excellence, transparency, reliability, growth, responsibility, collaboration, accountability, respect, creativity, adaptability, dedication, teamwork, professionalism.",
-      bgColor: "bg-[#02112B]",
-      textColor: "text-white",
-    },
-  ];
-  const teamMembers = [
-    {
-      name: "Danial Jain",
-      role: "Mechanical Engineer",
-      avatar:
-        "https://themes.adnanshoukat.com/designsbridge/esoxspec/images/team-1.jpg",
-      social: {
-        facebook: "#",
-        twitter: "#",
-        google: "#",
-        instagram: "#",
-        phone: "#",
-      },
-    },
-    {
-      name: "Margorie Hych",
-      role: "Testing Manager",
-      avatar:
-        "https://themes.adnanshoukat.com/designsbridge/esoxspec/images/team-2.jpg",
-      social: {
-        facebook: "#",
-        twitter: "#",
-        google: "#",
-        instagram: "#",
-        phone: "#",
-      },
-    },
-    {
-      name: "Cheryl Ray",
-      role: "Interior Designer",
-      avatar:
-        "https://themes.adnanshoukat.com/designsbridge/esoxspec/images/team-3.jpg",
-      social: {
-        facebook: "#",
-        twitter: "#",
-        google: "#",
-        instagram: "#",
-        phone: "#",
-      },
-    },
-  ];
+const PILLARS = [
+  {
+    number: "01.",
+    title: "Our Vision",
+    description:
+      "To engineer dependable, cost-effective CNC machinery that consistently exceeds industrial tolerances through disciplined craftsmanship, sustainable manufacturing, and lasting client partnerships.",
+  },
+  {
+    number: "02.",
+    title: "Our Mission",
+    description:
+      "To design and deliver energy-efficient CNC routers for stone engraving, furniture, signage, door manufacturing, and metalworking—backed by rapid commissioning and nationwide after-sales support.",
+  },
+  {
+    number: "03.",
+    title: "Core Values",
+    description:
+      "Integrity, engineering rigor, transparency, customer accountability, continuous training, and long-term reliability in every gantry frame and spindle we ship.",
+  },
+];
+
+const STATS = [
+  { value: "2002", label: "Founded in India" },
+  { value: "50+", label: "Skilled staff members" },
+  { value: "15+", label: "Dedicated CNC engineers" },
+  { value: "15+ States", label: "Domestic & export network" },
+];
+
+const TEAM_MEMBERS = [
+  {
+    id: "operations-head",
+    role: "Operations & Production Lead",
+    department: "Greater Noida Plant",
+    description:
+      "Oversees heavy CNC gantry fabrication, multi-spindle assembly, and timely nationwide machine dispatch.",
+    image:
+      "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.55.28_AM_4bc2a66d.jpeg",
+    accentBar: "bg-[#1D4ED8]",
+  },
+  {
+    id: "engineering-lead",
+    role: "Engineering & Quality Head",
+    department: "R&D & Calibration",
+    description:
+      "Leads linear rail alignment, DSP controller integration, and full load calibration before every shipment.",
+    image:
+      "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.55.28_AM__1__716afd04.jpeg",
+    accentBar: "bg-[#F59E0B]",
+  },
+  {
+    id: "sales-support-head",
+    role: "Sales & Client Relations Head",
+    department: "Pan-India & Export",
+    description:
+      "Guides workshops on machine sizing, custom bed specs, on-site installation, and lifetime spares support.",
+    image:
+      "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.55.29_AM_905266dc.jpeg",
+    accentBar: "bg-[#DC2626]",
+  },
+];
+
+export default function AboutUs() {
+  const { openQuote } = useQuoteModal();
+
+  useSEO({
+    title: "About RK Corporation – CNC Router Manufacturer Since 2002",
+    description:
+      "Learn about RK Corporation's Greater Noida manufacturing facility, 50+ engineering staff, quality assurance policies, and CNC machinery heritage since 2002.",
+  });
 
   return (
-    <section className="bg-gray-50">
-      {/* ✅ Banner Section */}
-      <section className="w-full relative overflow-hidden">
-        {/* Mobile Banner */}
-        <img
-          src="/assets/image/banner/ABOUT-US-mobile-view.jpg"
-          className="block md:hidden w-full h-[250px] h- object-fill"
-          alt="Mobile Banner"
-        />
-        {/* Desktop Banner */}
-        <img
-          src="/assets/image/banner/rk-about-us1.jpg"
-          className="hidden md:block w-full h-auto object-cover"
-          alt="Desktop Banner"
-        />
+    <div className="bg-slate-50">
+      {/* Solid Architectural Page Header */}
+      <section className="relative bg-[#0B1B3E] text-white border-b-2 border-[#1D4ED8] overflow-hidden">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: EASE_SMOOTH }}
+            className="max-w-3xl"
+          >
+            <p className="text-xs font-bold text-amber-400 tracking-wide mb-3">
+              About RK Corporation · Greater Noida, Uttar Pradesh
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
+              Two decades of precision CNC engineering for Indian industry
+            </h1>
+            <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
+              Established in 2002, RK Corporation manufactures and supplies industrial Stone CNC Routers, Wood CNC Routers, 3D Engraving Systems, Door ATC Routers, and Metal CNC equipment across India and global export markets.
+            </p>
+          </motion.div>
+
+          <div className="mt-10 pt-8 border-t border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {STATS.map((stat) => (
+              <div key={stat.label}>
+                <div className="font-display text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                  {stat.value}
+                </div>
+                <div className="text-xs sm:text-sm text-slate-400 mt-1">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* First Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-8 py-10 lg:py-10">
-        {/* Left Content */}
-        <div className="lg:w-1/2 text-justify">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">
-            About Us
-          </h2>
-          <p className="mb-4 text-sm sm:text-base leading-relaxed">
-            Established in 2002, we are a premium Manufacturer, Supplier, and
-            Distributor of CNC Routers and industrial machines, dedicated to
-            providing high-quality, innovative, and reliable solutions to a
-            diverse range of industries. With over two decades of experience, we
-            have developed an extensive and flawless product line that includes
-            CNC Routers, Wood CNC Routers, 3D CNC Routers, Engraving Machines,
-            Stone CNC Routers, Door CNC Routers, and numerous specialized
-            machines designed to meet specific industrial needs.
-          </p>
-          <p className="text-sm sm:text-base leading-relaxed">
-            Our strong market credibility, vast technical expertise,
-            customer-centric approach, and stringent quality-driven operations
-            enable us to consistently exceed client expectations. By offering
-            exceptional products, comprehensive after-sales support, customized
-            solutions, and continuous guidance, we have successfully built
-            long-term relationships and trust with customers across India.
-          </p>
-        </div>
-
-        {/* Right Image */}
-        <div className="lg:w-1/2 flex justify-center lg:justify-end mt-6 lg:mt-0">
-          <video
-            src="/assets/video/about.mp4"
-            className="w-full max-w-lg h-auto rounded-md shadow-lg object-cover"
-            autoPlay
-            loop
-            muted
-            playsInline
-          ></video>
-        </div>
-      </div>
-
-      {/* Features Section */}
-      <section className="py-8 lg:py-2">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col md:flex-row w-full overflow-hidden shadow-lg">
-            {features.map((feature, index) => (
-              <div
-                key={index}
-                className={`flex-1 p-4 sm:p-6 flex flex-col ${feature.bgColor}`}
+      {/* Company Overview + Live Shop-Floor Video */}
+      <section className="bg-white border-b border-slate-200 py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <Reveal className="lg:col-span-6 flex flex-col justify-center">
+            <p className="text-xs font-medium text-brand-cobalt tracking-wide mb-2">
+              Our Heritage
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-900">
+              Manufactured in Greater Noida for nonstop factory workflows
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              With over twenty years of specialized CNC engineering, we have built a comprehensive product line spanning Stone CNC Routers, Multi-Head Carving Systems, Wood CNC Routers, 3D Engraving Machines, and bespoke Door CNC solutions tailored to workshop production volumes.
+            </p>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Our technical credibility, customer-first approach, and strict pre-dispatch inspection procedures have earned long-term trust with stone fabricators, temple architects, furniture producers, and metalworking plants across India.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                to="/productmain"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy-900 text-white text-sm font-medium hover:bg-brand-cobalt transition-colors"
               >
-                <h3
-                  className={`text-lg sm:text-xl font-bold mb-2 sm:mb-3 ${feature.textColor}`}
-                >
-                  {feature.title}
-                </h3>
-                <p
-                  className={`text-xs sm:text-sm ${feature.textColor} leading-relaxed`}
-                >
-                  {feature.description}
+                <span>Explore Machinery</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => openQuote()}
+                className="px-5 py-2.5 rounded-lg border border-slate-300 text-navy-900 text-sm font-medium hover:border-navy-900 transition-colors"
+              >
+                Request Factory Tour
+              </button>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="lg:col-span-6 flex flex-col">
+            <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-navy-950 flex-1 min-h-[280px] sm:min-h-[340px]">
+              <video
+                src="/assets/video/stone-machine1.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-[#0B1528]/90 border-t border-white/10 p-5">
+                <p className="font-mono text-xs text-sky-300">
+                  Plant 1 · Sector-Ecotech-1 Extension
+                </p>
+                <p className="text-sm font-medium text-white mt-0.5">
+                  Live CNC Stone Router wet-cutting verification
                 </p>
               </div>
-            ))}
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Third Section (Image Left, Content Right) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-8 py-10 lg:py-4">
-        {/* Left Image */}
-        <div className="lg:w-1/2 flex justify-center lg:justify-start">
-          <img
-            src="https://www.bweld.in/frontend/assets/img/about/c-policy.png"
-            alt="Advanced Welding"
-            className="w-full max-w-lg h-auto rounded-md shadow-lg"
-          />
-        </div>
+      {/* Director's Message */}
+      <DirectorMessage variant="tinted" />
 
-        {/* Right Content */}
-        <div className="lg:w-1/2 text-justify">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">
-            Customer Policy
-          </h2>
-          <p className="text-sm sm:text-base leading-relaxed">
-            At our company, we strongly believe in transparent dealings, ethical
-            business practices, and complete customer satisfaction. Every
-            machine we manufacture is meticulously designed and engineered for
-            maximum durability, reliability, operational efficiency, and
-            long-term performance.
-          </p>
-          <p className="mt-4 text-sm sm:text-base leading-relaxed">
-            To ensure smooth and uninterrupted functioning, we provide
-            comprehensive after-sales support including installation training,
-            onsite assistance, operational guidance, detailed user manuals,
-            timely spare parts supply, technical consultation, preventive
-            maintenance, troubleshooting, software updates, process
-            optimization, performance monitoring, safety instructions, warranty
-            support, staff training, and customized solutions tailored to
-            specific client requirements.
-          </p>
-        </div>
-      </div>
-
-      {/* Fourth Section (Image Right, Content Left) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-8 py-10 lg:py-4">
-        {/* Left Content */}
-        <div className="lg:w-1/2 text-justify order-2 lg:order-1">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">
-            People Development & Growth (People Policy)
-          </h2>
-          <p className="text-sm sm:text-base leading-relaxed">
-            Our people are the cornerstone of our success and the driving force
-            behind our innovation and growth. With a dedicated team of over 50
-            staff members and 15 highly skilled engineers, we emphasize
-            continuous training, professional development, and skill enhancement
-            to ensure that every individual reaches their full potential.
-          </p>
-          <p className="mt-4 text-sm sm:text-base leading-relaxed">
-            We foster a culture that encourages innovation, technical
-            excellence, and collaboration, while creating a safe, supportive,
-            and growth-oriented workplace. By providing opportunities for
-            long-term career advancement, mentoring, and exposure to advanced
-            technologies, we aim to build a motivated workforce that contributes
-            meaningfully to organizational success.
-          </p>
-        </div>
-
-        {/* Right Image */}
-        <div className="lg:w-1/2 flex justify-center lg:justify-end order-1 lg:order-2">
-          <img
-            src="https://www.bweld.in/frontend/assets/img/about/p-policy.png"
-            alt="Why Choose Us"
-            className="w-full max-w-lg h-auto rounded-md shadow-lg"
-          />
-        </div>
-      </div>
-
-      {/* Testimonials Section */}
-      <section className="py-6 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-800 mb-2">Our Team</h2>
-            <p className="text-gray-600 max-w-xl mx-auto">
-              Meet our talented and dedicated team members who bring expertise
-              and passion to every project. Together, we strive to deliver the
-              best results for our clients.
+      {/* Our Leadership & Engineering Team */}
+      <section className="bg-white border-b border-slate-200 py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <p className="text-xs font-bold text-[#1D4ED8] tracking-wide mb-2">
+                Our Core Team · RK Corporation
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0B1528]">
+                Meet the People Behind Every Machine
+              </h2>
+            </div>
+            <p className="text-sm sm:text-base text-slate-600 max-w-md">
+              Experienced industrial leaders driving precision manufacturing, quality assurance, and dedicated pan-India customer service.
             </p>
+          </Reveal>
+
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            {TEAM_MEMBERS.map((member) => (
+              <StaggerItem key={member.id}>
+                <article className="group h-full bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-[#1D4ED8] transition-all duration-200 hover:-translate-y-1 flex flex-col">
+                  <div className={`h-1.5 w-full ${member.accentBar}`} />
+                  <div className="aspect-[4/5] w-full bg-slate-50 overflow-hidden border-b border-slate-200">
+                    <img
+                      src={member.image}
+                      alt={`${member.role} – RK Corporation`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-smooth group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      <p className="font-mono text-xs font-semibold text-[#1D4ED8] uppercase tracking-wider">
+                        {member.department}
+                      </p>
+                      <h3 className="font-display text-xl font-bold text-[#0B1528] mt-1">
+                        {member.role}
+                      </h3>
+                      <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                        {member.description}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        </div>
+      </section>
+
+      {/* Vision, Mission, Core Values */}
+      <section className="bg-slate-50 border-b border-slate-200 py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PILLARS.map((item) => (
+              <StaggerItem key={item.number}>
+                <div className="h-full bg-white rounded-2xl border border-slate-200 p-7">
+                  <span className="font-mono text-xs font-medium text-brand-cobalt">
+                    {item.number}
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-navy-900 mt-2">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        </div>
+      </section>
+
+      {/* Customer Policy & Quality Calibration */}
+      <section className="bg-white border-b border-slate-200 py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 lg:space-y-24">
+          {/* Customer Policy Split */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <Reveal className="lg:col-span-6">
+              <div className="rounded-2xl overflow-hidden border border-slate-200 h-full min-h-[280px]">
+                <img
+                  src={qualityInspectImg}
+                  alt="CNC spindle calibration and controller testing bay"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08} className="lg:col-span-6 flex flex-col justify-center">
+              <p className="text-xs font-medium text-brand-cobalt tracking-wide mb-2">
+                Service &amp; Commissioning
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-900">
+                Customer Policy
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                We believe in transparent engineering specifications, ethical business practices, and long-term machine reliability. Every CNC machine leaving our floor is inspected for structural alignment, electrical safety, and spindle stability.
+              </p>
+              <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                To keep your production uninterrupted, we provide end-to-end after-sales support including installation training, on-site assistance, detailed operator manuals, timely spare parts dispatch, preventive maintenance, software guidance, and 1-year warranty coverage.
+              </p>
+            </Reveal>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-24 max-w-6xl mx-auto">
-            {teamMembers.map((member, i) => (
-              <div key={i} className="relative text-center group">
-                <div className="relative">
-                  <img
-                    src={member.avatar}
-                    alt={member.name}
-                    className="w-full h-96 object-cover"
-                  />
-
-                  <div className="absolute bottom-14 right-0 transform translate-x-14">
-                    <span className="px-4 py-2 text-white font-medium bg-[#DD1921] group-hover:bg-black transition-colors duration-300 ">
-                      {member.name}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="italic text-gray-700 mt-3">{member.role}</p>
+          {/* People Policy Split */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <Reveal className="lg:col-span-6 order-2 lg:order-1 flex flex-col justify-center">
+              <p className="text-xs font-medium text-brand-cobalt tracking-wide mb-2">
+                Engineering Culture
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-navy-900">
+                People Development &amp; Growth
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Our engineering team is the foundation of our quality. With over 50 production staff members and 15 specialized mechanical and CNC controls engineers, we invest continuously in hands-on calibration training and modern automation workflows.
+              </p>
+              <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                We maintain a safe, collaborative workshop environment that encourages technical curiosity, precision workmanship, and long-term career advancement in Indian industrial manufacturing.
+              </p>
+              <div className="mt-6">
+                <Link
+                  to="/career"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-cobalt hover:text-navy-900 transition-colors"
+                >
+                  <span>Explore open engineering roles</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
-            ))}
+            </Reveal>
+
+            <Reveal delay={0.08} className="lg:col-span-6 order-1 lg:order-2">
+              <div className="rounded-2xl overflow-hidden border border-slate-200 h-full min-h-[280px]">
+                <img
+                  src={factoryTeamImg}
+                  alt="RK Corporation engineers inspecting CNC gantry assembly"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
-    </section>
+    </div>
   );
-};
-
-export default AboutUs;
+}

@@ -1,222 +1,120 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { Reveal, SafeImage } from "../../components/MotionPrimitives";
 
-function Banner() {
-  const features = [
-    {
-      desktopImg: "/assets/image/banner/cnc-banner5.jpg",
-      mobileImg: "/assets/image/banner/cnc-banner5.jpg",
-      bgColor: "bg-black",
-      link: "/product/CNC-Router-With-Rotary",
-      title: "Rotary CNC Router",
-    },
-    {
-      desktopImg: "/assets/image/banner/Stone-3D-CNC.jpg",
-      mobileImg: "/assets/image/banner/Stone-3D-CNC.jpg",
-      bgColor: "bg-[#FFD200]",
-      link: "/product/3D-Stone-CNC-Router",
-      title: "Stone 3D CNC Machine",
-    },
-    {
-      desktopImg: "/assets/image/banner/Stone-CNC-Router-Machine-Model2036.jpg",
-      mobileImg: "/assets/image/banner/banner-MOBILE-VIEW.jpg",
-      bgColor: "bg-[#02112B]",
-      link: "/product/Stone-cnc-router-machine-model-2036",
-      title: "Stone CNC Router",
-    },
-    {
-      desktopImg: "/assets/image/banner/Stone-profile-cutting.jpg",
-      mobileImg: "/assets/image/banner/rk.jpg",
-      bgColor: "bg-[#00B894]",
-      link: "/product/Stone-Profile-Cutting-Machine",
-      title: "Stone Profile Cutter",
-    },
-  ];
+const FEATURED_SYSTEMS = [
+  {
+    title: "Stone CNC Router Model 2036",
+    category: "Heavy-Duty Stone Carving",
+    description:
+      "High-rigidity multi-axis stone router engineered for deep temple relief, granite engraving, and architectural marble slabs.",
+    image: "/assets/image/Product/Stone-cnc-router-machine-model-2036.jpg",
+    link: "/product/Stone-cnc-router-machine-model-2036",
+    span: "lg:col-span-6 lg:row-span-2 min-h-[340px] lg:min-h-[480px]",
+  },
+  {
+    title: "3D Stone CNC Machine",
+    category: "Sculptural 3D Relief",
+    description:
+      "Multi-axis 3D relief engraving for monuments, decorative stone panels, and sandstone architecture.",
+    image: "/assets/image/Stone-3D-CNC-Machine.jpg",
+    link: "/product/3D-Stone-CNC-Router",
+    span: "lg:col-span-3 min-h-[230px]",
+  },
+  {
+    title: "CNC Router With Rotary Axis",
+    category: "Cylindrical Pillar Turning",
+    description:
+      "4th-axis rotary attachment for carved marble pillars, balustrades, and bespoke furniture legs.",
+    image: "/assets/image/Product/Cnc-router-machine-model-no-1325-with-rotary-axis.jpg",
+    link: "/product/CNC-Router-With-Rotary",
+    span: "lg:col-span-3 min-h-[230px]",
+  },
+  {
+    title: "Wood Auto Tool Changer Multi",
+    category: "Automated Woodworking",
+    description:
+      "Multi-head automatic tool changing gantry engineered for uninterrupted cabinet and door manufacturing.",
+    image: "/assets/image/Product/Wood-cnc-router-machine-multi-head.jpg",
+    link: "/product/Wood-Auto-Tools-Changer-CNC-Router-Machine-Multi",
+    span: "lg:col-span-3 min-h-[230px]",
+  },
+  {
+    title: "Fiber Metal Laser Machine",
+    category: "Sheet Metal Fabrication",
+    description:
+      "High-speed industrial laser system delivering burr-free precision cuts across steel and aluminum.",
+    image: "/assets/image/bg themes/fiber-laser-metal-cutting-machine.jpg",
+    link: "/product/Metal-Laser-Machine",
+    span: "lg:col-span-3 min-h-[230px]",
+  },
+];
 
-  const boxVariants = [
-    { hidden: { opacity: 0, x: -50 }, visible: { opacity: 1, x: 0, transition: { duration: 0.6 } }, hover: { scale: 1.02 } },
-    { hidden: { opacity: 0, y: 50 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.2 } }, hover: { scale: 1.02, rotate: 1 } },
-    { hidden: { opacity: 0, scale: 0.8 }, visible: { opacity: 1, scale: 1, transition: { duration: 0.7 } }, hover: { scale: 1.03 } },
-    { hidden: { opacity: 0, rotateY: 90 }, visible: { opacity: 1, rotateY: 0, transition: { duration: 0.8 } }, hover: { scale: 1.02 } },
-  ];
-
-  const imageVariants = {
-    hidden: { scale: 1.1 },
-    visible: { scale: 1, transition: { duration: 0.7 } },
-    hover: { scale: 1.05, transition: { duration: 0.4 } },
-  };
-
-  const overlayVariants = {
-    hidden: { opacity: 0 },
-    hover: { opacity: 1, transition: { duration: 0.3 } },
-  };
-
-  const titleVariants = {
-    hidden: { y: 20, opacity: 0 },
-    hover: { y: 0, opacity: 1, transition: { duration: 0.4 } },
-  };
-
+export default function Banner() {
   return (
-    <motion.section
-      className="bg-gray-50 py-6"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      viewport={{ once: true, margin: "-50px" }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-14">
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 auto-rows-auto"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-        >
-          {/* Box 1 */}
-          <motion.div
-            className="w-full relative "
-            variants={boxVariants[0]}
-            initial="hidden"
-            whileInView="visible"
-            whileHover="hover"
+    <section className="bg-white py-16 lg:py-20 border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="text-xs font-bold text-[#1D4ED8] tracking-wide mb-2">
+              Flagship Industrial Systems
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900">
+              Engineered for specialized workshop demands
+            </h2>
+          </div>
+          <Link
+            to="/productmain"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#DC2626] hover:text-[#1D4ED8] transition-colors whitespace-nowrap shrink-0"
           >
-            <Link to={features[0].link}>
-              <div className={`flex items-center justify-center h-48 ${features[0].bgColor} overflow-hidden relative`}>
-                <motion.img
-                  src={features[0].desktopImg}
-                  alt={features[0].title}
-                  className="hidden sm:block h-full w-full object-cover"
-                  variants={imageVariants}
-                />
-                <motion.img
-                  src={features[0].mobileImg}
-                  alt={features[0].title}
-                  className="block sm:hidden h-full w-full object-fill"
-                  variants={imageVariants}
-                />
+            <span>View all 50+ machines</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
+        </Reveal>
 
-                <motion.div
-                  className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center"
-                  variants={overlayVariants}
-                  initial="hidden"
-                  whileHover="hover"
-                >
-                  <motion.span className="text-white text-lg sm:text-xl font-bold" variants={titleVariants}>
-                    {features[0].title}
-                  </motion.span>
-                </motion.div>
-              </div>
-            </Link>
-          </motion.div>
-
-          {/* Box 2 */}
-          <motion.div
-            className="w-full relative"
-            variants={boxVariants[1]}
-            initial="hidden"
-            whileInView="visible"
-            whileHover="hover"
-          >
-            <Link to={features[1].link}>
-              <div className={`flex items-center justify-center h-48 ${features[1].bgColor} overflow-hidden relative`}>
-                <motion.img
-                  src={features[1].desktopImg}
-                  alt={features[1].title}
-                  className="hidden sm:block h-full w-full object-cover"
-                  variants={imageVariants}
+        {/* 5-Card Asymmetric Visual Bento Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5">
+          {FEATURED_SYSTEMS.map((item, idx) => (
+            <Reveal
+              key={item.link}
+              delay={idx * 0.06}
+              className={item.span}
+            >
+              <Link
+                to={item.link}
+                className="group relative block h-full w-full rounded-2xl overflow-hidden border border-slate-200 bg-navy-900 shadow-sm hover:shadow-xl hover:shadow-blue-950/15 transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+              >
+                <SafeImage
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
                 />
-                <motion.img
-                  src={features[1].mobileImg}
-                  alt={features[1].title}
-                  className="block sm:hidden h-full w-full object-fill"
-                  variants={imageVariants}
-                />
-
-                <motion.div
-                  className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center"
-                  variants={overlayVariants}
-                  initial="hidden"
-                  whileHover="hover"
-                >
-                  <motion.span className="text-white text-lg sm:text-xl font-bold" variants={titleVariants}>
-                    {features[1].title}
-                  </motion.span>
-                </motion.div>
-              </div>
-            </Link>
-          </motion.div>
-
-          {/* Box 4 (tall box) */}
-          <motion.div
-            className="w-full sm:col-span-2 md:row-span-2 md:col-auto relative"
-            variants={boxVariants[3]}
-            initial="hidden"
-            whileInView="visible"
-            whileHover="hover"
-          >
-            <Link to={features[3].link}>
-              <div className={`flex items-center justify-center h-48 md:h-full min-h-[240px] ${features[3].bgColor} overflow-hidden relative`}>
-                <motion.img
-                  src={features[3].desktopImg}
-                  alt={features[3].title}
-                  className="hidden sm:block h-full w-full object-cover"
-                  variants={imageVariants}
-                />
-                <motion.img
-                  src={features[3].mobileImg}
-                  alt={features[3].title}
-                  className="block sm:hidden h-full w-full object-fill"
-                  variants={imageVariants}
-                />
-
-                <motion.div
-                  className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center"
-                  variants={overlayVariants}
-                  initial="hidden"
-                  whileHover="hover"
-                >
-                  <motion.span className="text-white text-lg sm:text-xl font-bold" variants={titleVariants}>
-                    {features[3].title}
-                  </motion.span>
-                </motion.div>
-              </div>
-            </Link>
-          </motion.div>
-
-          {/* Box 3 (wide box) — hidden on mobile */}
-          <motion.div
-            className="hidden sm:block w-full sm:col-span-2 md:col-span-2 relative"
-            variants={boxVariants[2]}
-            initial="hidden"
-            whileInView="visible"
-            whileHover="hover"
-          >
-            <Link to={features[2].link}>
-              <div className={`flex items-center justify-center h-48 ${features[2].bgColor} overflow-hidden relative`}>
-                <motion.img
-                  src={features[2].desktopImg}
-                  alt={features[2].title}
-                  className="h-full w-full object-cover"
-                  variants={imageVariants}
-                />
-
-                <motion.div
-                  className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center"
-                  variants={overlayVariants}
-                  initial="hidden"
-                  whileHover="hover"
-                >
-                  <motion.span className="text-white text-lg sm:text-xl font-bold" variants={titleVariants}>
-                    {features[2].title}
-                  </motion.span>
-                </motion.div>
-              </div>
-            </Link>
-          </motion.div>
-        </motion.div>
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 bg-[#0B1528]/90 border-t border-white/10 flex items-end justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-amber-300 mb-1">
+                      {item.category}
+                    </p>
+                    <h3
+                      className={`font-display font-bold text-white leading-snug ${
+                        idx === 0 ? "text-2xl sm:text-3xl" : "text-lg"
+                      }`}
+                    >
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-200 mt-1.5 line-clamp-2">
+                      {item.description}
+                    </p>
+                  </div>
+                  <span className="w-9 h-9 rounded-full bg-amber-400 text-navy-950 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-white">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
-
-export default Banner;

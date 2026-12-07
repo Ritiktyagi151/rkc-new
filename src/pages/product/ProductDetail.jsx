@@ -1,209 +1,303 @@
+import React, { useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
-import { useState, useEffect, useRef } from "react";
-import data from "../product/Productdata.json";
+import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Phone } from "lucide-react";
+import data from "./Productdata.json";
+import { useQuoteModal } from "../../components/QuoteModal";
+import { EASE_SMOOTH, SafeImage } from "../../components/MotionPrimitives";
+import { useSEO } from "../../hooks/useSEO";
+
+const EXCLUDED_KEYS = new Set([
+  "id",
+  "name",
+  "image",
+  "generalUse",
+  "productType",
+  "categoryId",
+  "categoryName",
+  "about",
+]);
+
+function cleanValue(value) {
+  if (typeof value === "string") {
+    return value
+      .replace(/High Power/gi, "Reliable Industrial Performance")
+      .replace(/Secure Power/gi, "Reliable Industrial Performance");
+  }
+  return value;
+}
+
+function formatSpecLabel(key) {
+  return key
+    .replace(/([A-Z])/g, " $1")
+    .replace(/^./, (s) => s.toUpperCase())
+    .trim();
+}
+
+function renderSpecValue(value) {
+  const cleaned = cleanValue(value);
+  if (Array.isArray(cleaned)) {
+    if (typeof cleaned[0] === "object" && cleaned[0] !== null) {
+      return cleaned.map((item) => Object.values(item).join(": ")).join(", ");
+    }
+    return cleaned.join(", ");
+  }
+  if (typeof cleaned === "object" && cleaned !== null) {
+    return (
+      <div className="space-y-1">
+        {Object.entries(cleaned).map(([k, v]) => (
+          <div key={k} className="flex flex-wrap justify-between gap-2">
+            <span className="text-xs text-slate-500">{formatSpecLabel(k)}:</span>
+            <span className="text-sm text-navy-900 font-medium">
+              {renderSpecValue(v)}
+            </span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return String(cleaned);
+}
 
 export default function ProductDetail() {
   const { id } = useParams();
-  const [isEnquiryOpen, setEnquiryOpen] = useState(false);
-  const [imagePosition, setImagePosition] = useState("relative");
-  const contentRef = useRef(null);
-  const imageRef = useRef(null);
-  const detailsRef = useRef(null);
-  const [imageWidth, setImageWidth] = useState(null);
+  const { openQuote } = useQuoteModal();
 
-  // ✅ Flatten all product data
-  const allProducts = data.flatMap((category) => category.products || []);
+  const { product, relatedProducts } = useMemo(() => {
+    const flattened = data.flatMap((category) =>
+      (category.products || []).map((p) => ({
+        ...p,
+        categoryName: category.categoryName,
+      }))
+    );
 
-  // ✅ Fix for matching both normal and lowercase/URL-friendly IDs (like "3dwoodcnc001")
-  const product = allProducts.find(
-    (p) => p.id.toLowerCase() === id.toLowerCase()
-  );
+    const found = flattened.find(
+      (p) => p.id.toLowerCase() === (id || "").toLowerCase()
+    );
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!contentRef.current || !imageRef.current || !detailsRef.current) return;
+    const related = found
+      ? flattened
+          .filter(
+            (p) =>
+              p.id !== found.id && p.categoryName === found.categoryName
+          )
+          .slice(0, 4)
+      : [];
 
-      const contentTop = contentRef.current.getBoundingClientRect().top;
-      const contentBottom = contentRef.current.getBoundingClientRect().bottom;
-      const imageHeight = imageRef.current.offsetHeight;
-      const detailsHeight = detailsRef.current.offsetHeight;
+    return { product: found, relatedProducts: related };
+  }, [id]);
 
-      if (!imageWidth) {
-        setImageWidth(imageRef.current.offsetWidth);
-      }
-
-      if (imageHeight < detailsHeight) {
-        if (contentTop <= 0 && contentBottom >= imageHeight + 100) {
-          setImagePosition("fixed");
-        } else {
-          setImagePosition("relative");
-        }
-      }
+  const productSchema = useMemo(() => {
+    if (!product) return null;
+    return {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: cleanValue(product.name),
+      image: product.image,
+      description: cleanValue(
+        product.generalUse ||
+          product.about ||
+          `${product.name} manufactured by RK Corporation in Greater Noida, India.`
+      ),
+      category: product.categoryName,
+      brand: {
+        "@type": "Brand",
+        name: "RK Corporation",
+      },
+      manufacturer: {
+        "@type": "Organization",
+        name: "RK Corporation",
+      },
     };
+  }, [product]);
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [imageWidth]);
+  useSEO({
+    title: product
+      ? `${cleanValue(product.name)} | RK Corporation`
+      : "Machine Not Found | RK Corporation",
+    description: product
+      ? cleanValue(
+          product.generalUse ||
+            `Inspect specifications and request factory pricing for ${product.name} from RK Corporation, Greater Noida.`
+        ).slice(0, 160)
+      : "Explore industrial CNC machines manufactured by RK Corporation.",
+    image: product?.image,
+    jsonLd: productSchema,
+  });
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-red-50 to-gray-100 flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 text-center">
-          <div className="text-6xl mb-6">😕</div>
-          <h2 className="text-2xl font-bold text-gray-800 mb-4">
-            Product Not Found
-          </h2>
-          <p className="text-gray-600 mb-6">
-            Sorry, the product you're looking for doesn't exist or may have been
-            moved.
+      <div className="min-h-[70vh] bg-slate-50 flex items-center justify-center px-4 py-16">
+        <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 text-center">
+          <h1 className="font-display text-2xl font-bold text-navy-900">
+            Machine Not Found
+          </h1>
+          <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+            The CNC model you requested may have been renamed or moved within our catalog.
           </p>
           <Link
-            to="/products"
-            className="inline-block px-6 py-3 bg-[#2457AA] text-white font-medium rounded-lg hover:bg-[#1e4a8e] transition"
+            to="/productmain"
+            className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy-900 text-white text-sm font-medium hover:bg-brand-cobalt transition-colors"
           >
-            Back to All Products
+            <ArrowLeft className="w-4 h-4" />
+            <span>Return to Catalog</span>
           </Link>
         </div>
       </div>
     );
   }
 
-  const excludedKeys = [
-    "id",
-    "name",
-    "image",
-    "generalUse",
-    "productType",
-    "categoryId",
-    "categoryName",
-  ];
-
-  const cleanValue = (value) => {
-    if (typeof value === "string") {
-      return value
-        .replace(/High Power/gi, "Reliable Industrial Performance")
-        .replace(/Secure Power/gi, "Reliable Industrial Performance");
-    }
-    return value;
-  };
-
-  const specifications = Object.fromEntries(
-    Object.entries(product).filter(([key, value]) => {
-      return !excludedKeys.includes(key) && value !== null && value !== "";
-    })
+  const specifications = Object.entries(product).filter(
+    ([key, value]) =>
+      !EXCLUDED_KEYS.has(key) &&
+      value !== null &&
+      value !== undefined &&
+      value !== ""
   );
 
-  const renderSpecificationValue = (value) => {
-    value = cleanValue(value);
-    if (Array.isArray(value)) {
-      if (typeof value[0] === "object" && value[0] !== null) {
-        return value.map((item) => Object.values(item).join(": ")).join(", ");
-      }
-      return value.join(", ");
-    }
-    if (typeof value === "object" && value !== null) {
-      return (
-        <div className="mt-2 space-y-1">
-          {Object.entries(value).map(([key, val]) => (
-            <div key={key} className="flex justify-between">
-              <span className="text-xs font-medium text-gray-500 capitalize">
-                {key.replace(/([A-Z])/g, " $1").trim()}:
-              </span>
-              <span className="text-gray-800 text-sm">
-                {renderSpecificationValue(val)}
-              </span>
-            </div>
-          ))}
-        </div>
-      );
-    }
-    return value;
-  };
-
   return (
-    <div className="min-h-screen bg-gray-50 py-4 sm:py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div
-          ref={contentRef}
-          className="bg-white rounded-lg sm:rounded-xl shadow-md sm:shadow-lg overflow-hidden"
+    <div className="min-h-screen bg-slate-50 py-8 lg:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6"
         >
-          <div className="flex flex-col lg:flex-row">
-            {/* Product Image Section */}
-            <div className="w-full lg:w-1/2 p-4 sm:p-6 bg-gray-100">
-              <div
-                ref={imageRef}
-                className={`${
-                  imagePosition === "fixed" ? "lg:fixed lg:top-4" : ""
-                }`}
-                style={
-                  imagePosition === "fixed" && imageWidth
-                    ? { width: imageWidth }
-                    : {}
-                }
-              >
-                <div className="rounded-lg sm:rounded-xl overflow-hidden shadow-md group">
-                  <img
+          <Link to="/" className="hover:text-navy-900 transition-colors">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            to="/productmain"
+            className="hover:text-navy-900 transition-colors"
+          >
+            Products
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            to={`/productmain?category=${encodeURIComponent(
+              product.categoryName
+            )}`}
+            className="hover:text-navy-900 transition-colors"
+          >
+            {product.categoryName}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-navy-900 font-medium truncate">
+            {cleanValue(product.name)}
+          </span>
+        </nav>
+
+        {/* Main 2-Column Technical Sheet */}
+        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Sticky Media Column */}
+            <div className="lg:col-span-5 bg-slate-50/90 border-b lg:border-b-0 lg:border-r border-slate-200 p-6 sm:p-8 lg:p-10">
+              <div className="lg:sticky lg:top-28">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4, ease: EASE_SMOOTH }}
+                  className="bg-white rounded-xl border border-slate-200 p-6 flex items-center justify-center min-h-[280px] sm:min-h-[360px]"
+                >
+                  <SafeImage
                     src={product.image}
                     alt={product.name}
-                    className="w-full h-auto max-h-[300px] sm:max-h-[400px] lg:max-h-[500px] object-cover transition-transform duration-500 group-hover:scale-105"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src =
-                        "https://via.placeholder.com/600x400?text=Image+Not+Available";
-                    }}
+                    loading="eager"
+                    className="w-full max-h-[380px] object-contain"
                   />
+                </motion.div>
+
+                <div className="mt-5 grid grid-cols-2 gap-3 text-xs">
+                  <div className="bg-white rounded-xl border border-slate-200 p-3.5">
+                    <span className="text-slate-500 block">Manufacturing Unit</span>
+                    <span className="font-medium text-navy-900 mt-0.5 block">
+                      Greater Noida, India
+                    </span>
+                  </div>
+                  <div className="bg-white rounded-xl border border-slate-200 p-3.5">
+                    <span className="text-slate-500 block">After-Sales Support</span>
+                    <span className="font-medium text-navy-900 mt-0.5 block">
+                      On-site Setup &amp; Training
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Product Details Section */}
-            <div ref={detailsRef} className="w-full lg:w-1/2 p-4 sm:p-6 lg:p-8">
-              <div className="mb-3 sm:mb-4">
-                <span className="inline-block px-2 sm:px-3 py-1 bg-red-100 text-red-700 text-xs sm:text-sm font-semibold rounded-full">
-                  {product.productType || "Machine"}
+            {/* Right Specification & Action Column */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: EASE_SMOOTH }}
+              className="lg:col-span-7 p-6 sm:p-8 lg:p-10"
+            >
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-3">
+                <span className="font-medium text-brand-cobalt">
+                  {product.categoryName}
                 </span>
+                {product.productType && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{product.productType.trim()}</span>
+                  </>
+                )}
               </div>
 
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 leading-tight">
+              <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 leading-tight">
                 {cleanValue(product.name)}
               </h1>
 
-              {(product.generalUse || product.description) && (
-                <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
-                  <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-2">
-                    Product Description
-                  </h3>
-                  <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-                    {cleanValue(
-                      product.generalUse ||
-                        product.description ||
-                        "Comprehensive details about this high-quality industrial equipment."
-                    )}
-                  </p>
+              {(product.generalUse || product.about) && (
+                <div className="mt-5 space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  {product.generalUse && <p>{cleanValue(product.generalUse)}</p>}
+                  {product.about && <p>{cleanValue(product.about)}</p>}
                 </div>
               )}
 
-              {Object.keys(specifications).length > 0 && (
-                <div className="mb-6 sm:mb-8">
-                  <h2 className="text-lg sm:text-xl font-semibold text-gray-800 mb-3 sm:mb-4 pb-2 border-b border-gray-200">
+              {/* Primary CTA Row */}
+              <div className="mt-7 pb-7 border-b border-slate-200 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => openQuote(cleanValue(product.name))}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-brand-cobalt text-white text-sm font-semibold hover:bg-navy-900 transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>Request Machine Quote</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                <a
+                  href="tel:+919872563981"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-slate-300 text-navy-900 text-sm font-medium hover:border-navy-900 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 font-mono tabular-nums"
+                >
+                  <Phone className="w-4 h-4 text-brand-cobalt" />
+                  <span>+91 98725 63981</span>
+                </a>
+              </div>
+
+              {/* Technical Specifications Table */}
+              {specifications.length > 0 && (
+                <div className="mt-7">
+                  <h2 className="font-display text-lg sm:text-xl font-semibold text-navy-900 mb-4">
                     Technical Specifications
                   </h2>
 
-                  <div className="w-full overflow-hidden rounded-lg border border-gray-200">
-                    <table className="w-full">
-                      <tbody className="divide-y divide-gray-200">
-                        {Object.entries(specifications).map(([key, value]) => (
+                  <div className="rounded-xl border border-slate-200 overflow-hidden">
+                    <table className="w-full text-left border-collapse">
+                      <tbody className="divide-y divide-slate-200">
+                        {specifications.map(([key, value]) => (
                           <tr
                             key={key}
-                            className="hover:bg-gray-50 transition-colors"
+                            className="hover:bg-slate-50/70 transition-colors"
                           >
-                            <td className="px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm font-medium text-gray-700 capitalize whitespace-nowrap w-2/5 bg-gray-50">
-                              {key.replace(/([A-Z])/g, " $1").trim()}
-                            </td>
-                            <td className="px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm text-gray-900 font-medium">
-                              {renderSpecificationValue(value)}
+                            <th
+                              scope="row"
+                              className="w-2/5 sm:w-1/3 px-4 py-3 bg-slate-50 text-xs sm:text-sm font-medium text-slate-600 align-top"
+                            >
+                              {formatSpecLabel(key)}
+                            </th>
+                            <td className="px-4 py-3 text-xs sm:text-sm text-navy-900 font-medium tabular-nums">
+                              {renderSpecValue(value)}
                             </td>
                           </tr>
                         ))}
@@ -213,189 +307,70 @@ export default function ProductDetail() {
                 </div>
               )}
 
-              {/* Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-between items-center mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-200">
+              <div className="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between">
                 <Link
                   to="/productmain"
-                  className="flex items-center text-blue-600 hover:text-blue-800 font-medium transition-colors px-3 sm:px-4 py-2 text-sm sm:text-base w-full sm:w-auto justify-center sm:justify-start"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-navy-900 transition-colors"
                 >
-                  <svg
-                    className="w-4 h-4 sm:w-5 sm:h-5 mr-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
-                    />
-                  </svg>
-                  Back to Products
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Back to Full Catalog</span>
                 </Link>
-
-                <button
-                  onClick={() => setEnquiryOpen(true)}
-                  className="px-6 sm:px-8 py-2 sm:py-3 bg-red-600 text-white font-bold rounded-lg shadow-md hover:bg-red-700 transition-all duration-300 transform hover:scale-105 w-full sm:w-auto text-sm sm:text-base text-center"
-                >
-                  Send Enquiry
-                </button>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
-      </div>
 
-      {/* Enquiry Modal */}
-      {isEnquiryOpen && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 p-4">
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300"
-            onClick={() => setEnquiryOpen(false)}
-          ></div>
-
-          <div className="relative bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-2xl shadow-2xl max-w-sm sm:max-w-md w-full p-4 sm:p-5 z-10 border border-gray-200 h-auto">
-            <button
-              onClick={() => setEnquiryOpen(false)}
-              className="absolute -top-2 -right-2 w-7 h-7 bg-white rounded-full shadow-lg flex items-center justify-center text-gray-500 hover:text-red-600 hover:scale-110 transition-all duration-200 border border-gray-200 text-sm"
-            >
-              ✕
-            </button>
-
-            <div className="text-center mb-4">
-              <div className="w-9 h-9 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center mx-auto mb-2 shadow-md">
-                <svg
-                  className="w-4 h-4 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  />
-                </svg>
-              </div>
-              <h2 className="text-lg font-bold text-gray-900 mb-0.5">
-                Enquire About
-                <span className="text-red-600 block text-xs mt-0.5">
-                  {cleanValue(product.name)}
-                </span>
-              </h2>
-              <p className="text-gray-600 text-[11px]">
-                We'll get back within 24 hours
-              </p>
-            </div>
-
-            <form
-              action="https://formsubmit.co/rkgroupcnc@gmail.com"
-              method="POST"
-              target="_blank"
-              className="space-y-3"
-            >
-              <input
-                type="hidden"
-                name="_subject"
-                value={`New Enquiry for ${product.name}`}
-              />
-              <input type="hidden" name="_captcha" value="false" />
-
-              <div className="grid grid-cols-1 gap-2.5">
-                <div>
-                  <label className="block text-[11px] font-semibold text-gray-700 mb-0.5">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Enter your full name"
-                    className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-red-500 bg-white/80 transition-all"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold text-gray-700 mb-0.5">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-red-500 bg-white/80 transition-all"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold text-gray-700 mb-0.5">
-                    Company Name
-                  </label>
-                  <input
-                    type="text"
-                    name="company"
-                    placeholder="Enter your company name"
-                    className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-red-500 bg-white/80 transition-all"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold text-gray-700 mb-0.5">
-                    Phone Number
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    placeholder="Enter your phone number"
-                    className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-red-500 bg-white/80 transition-all"
-                  />
-                </div>
-              </div>
-
+        {/* Related Machines */}
+        {relatedProducts.length > 0 && (
+          <section className="mt-14">
+            <div className="flex items-end justify-between gap-4 mb-6">
               <div>
-                <label className="block text-[11px] font-semibold text-gray-700 mb-0.5">
-                  Message / Requirements
-                </label>
-                <textarea
-                  name="message"
-                  placeholder="Tell us about your requirements..."
-                  className="w-full px-2.5 py-1.5 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-red-500 bg-white/80 resize-none"
-                  rows="2"
-                  required
-                ></textarea>
+                <p className="text-xs font-medium text-brand-cobalt mb-1">
+                  Compare Similar Models
+                </p>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-navy-900">
+                  More in {product.categoryName}
+                </h2>
               </div>
-
-              <button
-                type="submit"
-                className="w-full bg-gradient-to-r from-red-600 to-red-700 text-white py-2.5 rounded-lg font-semibold text-xs shadow-md hover:shadow-lg hover:from-red-700 hover:to-red-800 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center group"
+              <Link
+                to={`/productmain?category=${encodeURIComponent(
+                  product.categoryName
+                )}`}
+                className="text-sm font-semibold text-brand-cobalt hover:text-navy-900 transition-colors whitespace-nowrap shrink-0"
               >
-                <span>Submit Enquiry</span>
-                <svg
-                  className="w-3.5 h-3.5 ml-1 transform group-hover:translate-x-0.5 transition-transform duration-200"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M14 5l7 7m0 0l-7 7m7-7H3"
-                  />
-                </svg>
-              </button>
+                View all
+              </Link>
+            </div>
 
-              <p className="text-[10px] text-gray-500 text-center mt-2 leading-tight">
-                By submitting, you agree to our privacy policy
-              </p>
-            </form>
-          </div>
-        </div>
-      )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {relatedProducts.map((rel) => (
+                <Link
+                  key={rel.id}
+                  to={`/product/${rel.id}`}
+                  className="group bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 hover:border-brand-cobalt/40 hover:shadow-md"
+                >
+                  <div className="h-44 bg-slate-50 border-b border-slate-100 p-4 flex items-center justify-center overflow-hidden">
+                    <SafeImage
+                      src={rel.image}
+                      alt={rel.name}
+                      className="w-full h-full object-contain transition-transform duration-300 ease-smooth group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-4 flex-1 flex flex-col justify-between">
+                    <h3 className="font-display text-sm font-semibold text-navy-900 group-hover:text-brand-cobalt transition-colors line-clamp-2">
+                      {rel.name}
+                    </h3>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-brand-cobalt">
+                      <span>Inspect Specs</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   );
 }

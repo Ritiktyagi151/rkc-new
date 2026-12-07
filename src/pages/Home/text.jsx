@@ -167,7 +167,7 @@ const Categories = () => {
 
         {/* Navigation Tabs */}
         <div className="flex overflow-x-auto scrollbar-hide bg-gray-200 rounded-lg mb-10 justify-start lg:ml-96 w-full lg:w-fit">
-          {categories.map((category, index) => (
+          {categories.map((category) => (
             <button
               key={category}
               onClick={() => setActiveCategory(category)}

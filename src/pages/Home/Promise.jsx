@@ -1,50 +1,43 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { Reveal } from "../../components/MotionPrimitives";
+import { useQuoteModal } from "../../components/QuoteModal";
 
-export default function OurPromise() {
+export default function PromiseSection() {
+  const { openQuote } = useQuoteModal();
+
   return (
-    <section
-      className="relative bg-cover bg-center bg-no-repeat bg-fixed"
-      style={{
-        backgroundImage: "url('/assets/image/product category/bg-theme-2.png')",
-      }}
-    >
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/60"></div>
-
-      <div className="relative container mx-auto px-4 sm:px-6 py-8 sm:py-10 lg:py-10 text-center text-white max-w-4xl">
-        {/* Heading */}
-        <div className="flex items-center justify-center gap-2 mb-6">
-          <span className="relative inline-block">
-            <span className="w-3 h-3 sm:w-4 sm:h-4 bg-blue-600 rounded-full inline-block"></span>
-            <span className="w-3 h-3 sm:w-4 sm:h-4 border-2 border-yellow-400 rounded-full inline-block absolute -top-0 sm:-top-3 -right-2"></span>
-          </span>
-          <h2 className="text-xl sm:text-2xl lg:text-4xl font-bold">
-            Our Promise
+    <section className="relative bg-[#1D4ED8] text-white py-16 lg:py-20 overflow-hidden">
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <Reveal>
+          <p className="text-xs font-bold text-amber-300 tracking-wide mb-3">
+            Our Manufacturing Commitment
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight">
+            Built for marble, granite, wood &amp; architectural precision
           </h2>
-        </div>
+          <p className="mt-5 text-sm sm:text-base lg:text-lg text-blue-50 leading-relaxed max-w-3xl mx-auto">
+            RK Corporation delivers tailored CNC stone engraving, carving, and cutting systems alongside woodworking and metal CNC routers. Every machine is built for lasting rigidity, lower production cycle times, and reliable after-sales engineering support across India and overseas markets.
+          </p>
 
-        {/* Content */}
-        <p className="text-sm sm:text-base md:text-lg leading-relaxed px-2 sm:px-0">
-          RK Corporation offers a comprehensive range of CNC router and cutting
-          machines, designed for stone industries like <span className="text-yellow-400 font-bold"> stone engraving, stone carving and
-          stone cutting machine </span>. Our advanced CNC solutions promise high
-          precision, durability, and efficiency, empowering manufacturers to
-          achieve superior quality with reduced production time. With a
-          commitment to innovation and reliability, RK Corporation delivers
-          tailored CNC machines that ensure accuracy, performance, and
-          long-term value, making us a trusted partner for businesses worldwide.
-        </p>
-
-        {/* Button */}
-        <div className="mt-6 sm:mt-8">
-          <Link
-            to="/productmain"
-            className="bg-yellow-400 text-black font-semibold px-4 sm:px-6 py-2 sm:py-3 rounded-sm hover:bg-yellow-500 transition"
-          >
-            View Products
-          </Link>
-        </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/productmain"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-amber-400 text-navy-950 text-sm font-bold hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0 shadow-lg shadow-navy-950/20"
+            >
+              <span>Browse Full Catalog</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => openQuote()}
+              className="inline-flex items-center px-6 py-3.5 rounded-lg border border-white/40 bg-white/10 text-white text-sm font-semibold hover:bg-white/20 transition-colors whitespace-nowrap shrink-0"
+            >
+              Talk to an Engineer
+            </button>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
