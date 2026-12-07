@@ -199,12 +199,12 @@ export default function Heroheader() {
             <div className="relative rounded-2xl overflow-hidden border border-blue-400/25 bg-navy-900 shadow-2xl shadow-blue-950/60 flex-1 min-h-[340px] sm:min-h-[400px] lg:min-h-[450px] flex flex-col justify-between">
               {/* Media Viewport */}
               <div className="relative flex-1 min-h-[260px] sm:min-h-[310px] overflow-hidden bg-navy-950">
-                <AnimatePresence mode="wait">
+                <AnimatePresence initial={false}>
                   <motion.div
                     key={current.id}
                     initial={{ opacity: 0, scale: 1.03 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.99 }}
+                    exit={{ opacity: 0 }}
                     transition={{ duration: 0.45, ease: EASE_SMOOTH }}
                     className="absolute inset-0"
                   >

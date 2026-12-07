@@ -27,7 +27,7 @@ export default function Home() {
   });
 
   return (
-    <div className="bg-slate-50 overflow-x-hidden">
+    <div className="bg-slate-50 overflow-x-clip">
       <ScrollProgressBar />
       <Heroheader />
 
