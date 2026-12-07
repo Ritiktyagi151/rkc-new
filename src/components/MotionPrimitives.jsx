@@ -1,9 +1,51 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Cpu } from "lucide-react";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const EASE_SMOOTH = [0.16, 1, 0.3, 1];
+
+export function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX }}
+      className="fixed top-0 left-0 right-0 h-[3px] bg-[#F59E0B] origin-left z-50 pointer-events-none"
+    />
+  );
+}
+
+export function ScrollSlideSection({
+  children,
+  direction = "up",
+  className = "",
+}) {
+  const offsets = {
+    left: { x: -56, y: 0 },
+    right: { x: 56, y: 0 },
+    up: { x: 0, y: 48 },
+  };
+  const initialOffset = offsets[direction] || offsets.up;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: initialOffset.x, y: initialOffset.y }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: false, amount: "some", margin: "0px 0px -60px 0px" }}
+      transition={{ duration: 0.65, ease: EASE_SMOOTH }}
+      className={`will-change-transform ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export function Reveal({
   children,

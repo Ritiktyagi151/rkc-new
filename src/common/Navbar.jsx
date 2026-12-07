@@ -199,34 +199,30 @@ export default function Navbar() {
       {/* TIER 2: Main Navigation Bar with Logo, Live Search Bar & Actions (Solid White) */}
       <div className="bg-white border-t-[3px] border-t-[#1D4ED8] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] md:h-[84px] flex items-center justify-between gap-4 lg:gap-6">
-          {/* Zone 1: Highlighted & Animated Brand Logo */}
+          {/* Zone 1: Clean Highlighted & Animated Brand Logo */}
           <Link
             to="/"
             aria-label="RK Corporation Home"
-            className="relative inline-flex items-center shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] group"
+            className="inline-flex items-center shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] group"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.86, y: -6 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              whileHover={{ scale: 1.06 }}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              whileHover={{ scale: 1.07 }}
               whileTap={{ scale: 0.96 }}
-              transition={{ duration: 0.45, ease: EASE_SMOOTH }}
-              className="relative h-14 w-[108px] sm:h-16 sm:w-[122px] md:h-[68px] md:w-[134px] rounded-xl bg-[#EFF6FF] border-2 border-[#1D4ED8]/35 shadow-sm group-hover:border-[#1D4ED8] group-hover:bg-white group-hover:shadow-md transition-colors duration-200 overflow-hidden flex items-center justify-center px-1"
+              transition={{ duration: 0.35, ease: EASE_SMOOTH }}
+              className="h-14 w-[108px] sm:h-16 sm:w-[122px] md:h-[68px] md:w-[134px] overflow-hidden flex items-center justify-center"
             >
-              <span
-                aria-hidden="true"
-                className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#1D4ED8] group-hover:bg-[#DC2626] transition-colors duration-200"
-              />
               <motion.img
                 src="/assets/aistudio/rk_logo_401ebb02.png"
                 alt="RK Corporation – CNC Router Machine Manufacturer"
-                animate={{ y: [0, -2.5, 0], scale: [1.72, 1.79, 1.72] }}
+                animate={{ y: [0, -2, 0], scale: [1.74, 1.8, 1.74] }}
                 transition={{
-                  duration: 3.2,
+                  duration: 3.6,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="w-full h-full object-contain drop-shadow-[0_2px_6px_rgba(29,78,216,0.25)]"
+                className="w-full h-full object-contain mix-blend-multiply drop-shadow-[0_3px_8px_rgba(29,78,216,0.22)] group-hover:drop-shadow-[0_5px_14px_rgba(29,78,216,0.38)] transition-[filter] duration-200"
               />
             </motion.div>
           </Link>
@@ -597,21 +593,17 @@ export default function Navbar() {
                   aria-label="RK Corporation Home"
                   className="inline-flex items-center"
                 >
-                  <span className="relative h-14 w-[108px] rounded-xl bg-[#EFF6FF] border-2 border-[#1D4ED8]/35 overflow-hidden flex items-center justify-center shrink-0 px-1">
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#1D4ED8]"
-                    />
+                  <span className="h-14 w-[108px] overflow-hidden flex items-center justify-center shrink-0">
                     <motion.img
                       src="/assets/aistudio/rk_logo_401ebb02.png"
                       alt="RK Corporation"
-                      animate={{ scale: [1.68, 1.75, 1.68] }}
+                      animate={{ scale: [1.72, 1.78, 1.72] }}
                       transition={{
-                        duration: 3.2,
+                        duration: 3.6,
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
-                      className="w-full h-full object-contain drop-shadow-[0_2px_5px_rgba(29,78,216,0.22)]"
+                      className="w-full h-full object-contain mix-blend-multiply drop-shadow-[0_3px_8px_rgba(29,78,216,0.22)]"
                     />
                   </span>
                 </Link>

@@ -1,7 +1,47 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import {
+  FaWhatsapp,
+  FaFacebookF,
+  FaInstagram,
+  FaYoutube,
+  FaLinkedinIn,
+} from "react-icons/fa";
 import { useQuoteModal } from "../components/QuoteModal";
+
+const SOCIAL_LINKS = [
+  {
+    name: "WhatsApp",
+    href: "https://wa.me/919872563981?text=Hello%20RK%20Corporation%2C%20I%20would%20like%20details%20about%20your%20CNC%20machines.",
+    Icon: FaWhatsapp,
+    hoverBg: "hover:bg-[#16A34A] hover:border-[#16A34A]",
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/rkcorporation1234",
+    Icon: FaFacebookF,
+    hoverBg: "hover:bg-[#1877F2] hover:border-[#1877F2]",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/rkcorp_cnc/",
+    Icon: FaInstagram,
+    hoverBg: "hover:bg-[#E1306C] hover:border-[#E1306C]",
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/144191291",
+    Icon: FaLinkedinIn,
+    hoverBg: "hover:bg-[#0A66C2] hover:border-[#0A66C2]",
+  },
+  {
+    name: "YouTube",
+    href: "https://youtube.com/@rkcorporation2141?si=rsmP4eFkYOgW6B83",
+    Icon: FaYoutube,
+    hoverBg: "hover:bg-[#DC2626] hover:border-[#DC2626]",
+  },
+];
 
 export default function Footer() {
   const { openQuote } = useQuoteModal();
@@ -69,12 +109,12 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <Link to="/" aria-label="RK Corporation Home" className="inline-flex items-center">
-              <div className="bg-white rounded-xl px-2.5 py-1 inline-flex items-center justify-center shadow-md border-b-[3px] border-[#1D4ED8]">
+              <div className="bg-white rounded-xl px-3 py-1 inline-flex items-center justify-center shadow-sm">
                 <span className="h-14 w-[108px] overflow-hidden flex items-center justify-center shrink-0">
                   <img
                     src="/assets/aistudio/rk_logo_401ebb02.png"
                     alt="RK Corporation"
-                    className="w-full h-full object-contain scale-[1.72]"
+                    className="w-full h-full object-contain scale-[1.74] mix-blend-multiply"
                   />
                 </span>
               </div>
@@ -86,6 +126,31 @@ export default function Footer() {
               <span>Mon–Sat · 09:30–18:30 IST</span>
               <span aria-hidden="true">/</span>
               <span>Pan-India &amp; Global Export</span>
+            </div>
+
+            {/* Social Media Links */}
+            <div className="pt-1">
+              <p className="text-xs font-semibold text-white mb-2.5">
+                Connect With Us
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5">
+                {SOCIAL_LINKS.map((item) => {
+                  const Icon = item.Icon;
+                  return (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Follow RK Corporation on ${item.name}`}
+                      title={item.name}
+                      className={`w-10 h-10 rounded-lg bg-[#112240] border border-slate-700 text-slate-200 hover:text-white ${item.hoverBg} transition-colors duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </div>
 

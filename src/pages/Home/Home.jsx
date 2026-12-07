@@ -12,6 +12,10 @@ import Chooseus from "./Chooseus";
 import Blog from "./Blog";
 import FaqSection from "./FaqSection";
 import DirectorMessage from "../../components/DirectorMessage";
+import {
+  ScrollSlideSection,
+  ScrollProgressBar,
+} from "../../components/MotionPrimitives";
 import { useSEO } from "../../hooks/useSEO";
 
 export default function Home() {
@@ -23,20 +27,57 @@ export default function Home() {
   });
 
   return (
-    <div className="bg-slate-50">
+    <div className="bg-slate-50 overflow-x-hidden">
+      <ScrollProgressBar />
       <Heroheader />
-      <About />
-      <Categories />
-      <Banner />
-      <Product />
-      <SampleWorkShowcase />
-      <GalleryStrip />
-      <Sellingproduct />
-      <Chooseus />
-      <DirectorMessage showAboutLink />
-      <PromiseSection />
-      <Blog />
-      <FaqSection />
+
+      <ScrollSlideSection direction="left">
+        <About />
+      </ScrollSlideSection>
+
+      <ScrollSlideSection direction="right">
+        <Categories />
+      </ScrollSlideSection>
+
+      <ScrollSlideSection direction="up">
+        <Banner />
+      </ScrollSlideSection>
+
+      <ScrollSlideSection direction="left">
+        <Product />
+      </ScrollSlideSection>
+
+      <ScrollSlideSection direction="right">
+        <SampleWorkShowcase />
+      </ScrollSlideSection>
+
+      <ScrollSlideSection direction="up">
+        <GalleryStrip />
+      </ScrollSlideSection>
+
+      <ScrollSlideSection direction="left">
+        <Sellingproduct />
+      </ScrollSlideSection>
+
+      <ScrollSlideSection direction="right">
+        <Chooseus />
+      </ScrollSlideSection>
+
+      <ScrollSlideSection direction="left">
+        <DirectorMessage showAboutLink />
+      </ScrollSlideSection>
+
+      <ScrollSlideSection direction="up">
+        <PromiseSection />
+      </ScrollSlideSection>
+
+      <ScrollSlideSection direction="right">
+        <Blog />
+      </ScrollSlideSection>
+
+      <ScrollSlideSection direction="up">
+        <FaqSection />
+      </ScrollSlideSection>
     </div>
   );
 }

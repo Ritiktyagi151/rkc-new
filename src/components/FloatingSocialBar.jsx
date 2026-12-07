@@ -5,6 +5,7 @@ import {
   FaPhoneAlt,
   FaFacebookF,
   FaInstagram,
+  FaLinkedinIn,
   FaYoutube,
 } from "react-icons/fa";
 import { EASE_SMOOTH } from "./MotionPrimitives";
@@ -28,7 +29,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "Facebook",
-    href: "https://www.facebook.com/",
+    href: "https://www.facebook.com/rkcorporation1234",
     bg: "bg-[#1877F2] hover:bg-[#1565C0]",
     Icon: FaFacebookF,
     external: true,
@@ -36,15 +37,23 @@ const SOCIAL_LINKS = [
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/",
+    href: "https://www.instagram.com/rkcorp_cnc/",
     bg: "bg-[#E1306C] hover:bg-[#C12259]",
     Icon: FaInstagram,
     external: true,
     ariaLabel: "Follow RK Corporation on Instagram",
   },
   {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/144191291",
+    bg: "bg-[#0A66C2] hover:bg-[#004182]",
+    Icon: FaLinkedinIn,
+    external: true,
+    ariaLabel: "Connect with RK Corporation on LinkedIn",
+  },
+  {
     name: "YouTube",
-    href: "https://www.youtube.com/",
+    href: "https://youtube.com/@rkcorporation2141?si=rsmP4eFkYOgW6B83",
     bg: "bg-[#DC2626] hover:bg-[#B91C1C]",
     Icon: FaYoutube,
     external: true,
