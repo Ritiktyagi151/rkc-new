@@ -113,7 +113,7 @@ export default function Heroheader() {
           alt="RK Corporation multi-head CNC stone router carving marble slab"
           className="w-full h-full object-cover opacity-40"
         />
-        <div className="absolute inset-0 bg-[#0B1528]/82" />
+        <div className="absolute inset-0 bg-[#0B1528]/80" />
       </div>
 
       {/* Main Split Content */}

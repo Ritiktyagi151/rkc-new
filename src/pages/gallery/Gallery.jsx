@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
@@ -380,15 +381,17 @@ export default function Gallery() {
         </AnimatePresence>
       </section>
 
-      {/* Interactive Lightbox Modal */}
-      <AnimatePresence>
-        {lightboxIndex !== null && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-8"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Image lightbox preview"
-          >
+      {/* Interactive Lightbox Modal (Portaled Above Navbar) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxIndex !== null && (
+              <div
+                className="fixed inset-0 z-[9999] flex items-center justify-center p-2.5 sm:p-8"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Image lightbox preview"
+              >
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -461,7 +464,9 @@ export default function Gallery() {
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body
+        )}
     </div>
   );
 }

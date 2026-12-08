@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -19,9 +20,9 @@ import { useQuoteModal } from "../../components/QuoteModal";
 export const SAMPLE_WORKS = [
   {
     id: "shiva-feature-wall",
-    title: "Lord Shiva Backlit Sandstone Feature Wall",
-    category: "Architectural Stone Mural",
-    material: "Natural Sandstone",
+    title: "Shiva Sandstone Mural",
+    category: "Stone Mural",
+    material: "Sandstone",
     machine: "Heavy-Duty Stone CNC Router",
     machineLink: "/product/Heavy-Duty-Stone-CNC-Router",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.30_AM__1__3ebb6441.jpeg",
@@ -30,9 +31,9 @@ export const SAMPLE_WORKS = [
   },
   {
     id: "carved-marble-temple-pillar",
-    title: "Intricate White Marble Temple Pillar & Jaali",
-    category: "3D Rotary Pillar Carving",
-    material: "Pure White Marble",
+    title: "Marble Temple Pillar",
+    category: "Rotary Pillar",
+    material: "White Marble",
     machine: "Stone Pillar Carving Machine",
     machineLink: "/product/Stone-Pillar-Carving-Machine-Model-3036",
     img: "/rkc-newdata/WhatsApp Image 2026-12-03 at 9.58.03 AM.jpeg",
@@ -41,8 +42,8 @@ export const SAMPLE_WORKS = [
   },
   {
     id: "seven-horses-mural",
-    title: "Seven Galloping Horses 3D Marble Mural",
-    category: "3D Marble Relief",
+    title: "7 Horses 3D Mural",
+    category: "3D Relief",
     material: "White Marble",
     machine: "3D Stone CNC Router",
     machineLink: "/product/3D-Stone-CNC-Router",
@@ -52,9 +53,9 @@ export const SAMPLE_WORKS = [
   },
   {
     id: "om-lotus-panel",
-    title: "Sacred Om & Lotus Temple Relief Panel",
-    category: "Temple & Heritage Carving",
-    material: "Carved Sandstone / Wood",
+    title: "Om & Lotus Panel",
+    category: "Temple Relief",
+    material: "Wood / Stone",
     machine: "Stone CNC Router Model 2036",
     machineLink: "/product/Stone-cnc-router-machine-model-2036",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.32_AM_621dd926.jpeg",
@@ -63,9 +64,9 @@ export const SAMPLE_WORKS = [
   },
   {
     id: "marble-tree-wet-cut",
-    title: "Live Wet-Cut White Marble Tree of Life",
-    category: "Precision Wet Engraving",
-    material: "Makrana / White Marble",
+    title: "Marble Tree Engraving",
+    category: "Wet Carving",
+    material: "White Marble",
     machine: "Stone CNC Router Machine",
     machineLink: "/product/Stone-CNC-Router-Machine",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.31_AM_f56af8cc.jpeg",
@@ -74,9 +75,9 @@ export const SAMPLE_WORKS = [
   },
   {
     id: "geometric-mandala-panel",
-    title: "Geometric Mandala 3D Jaali Panel",
-    category: "3D Jaali & Decorative Wall",
-    material: "Sandstone / Hardwood",
+    title: "3D Mandala Jaali",
+    category: "3D Jaali",
+    material: "Sandstone",
     machine: "Wood Engraving CNC Router",
     machineLink: "/product/Wood-Engraving-CNC-Router-Machine",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.31_AM__2__07d12a92.jpeg",
@@ -85,9 +86,9 @@ export const SAMPLE_WORKS = [
   },
   {
     id: "namaste-door-panel",
-    title: "Namaste Welcome Floral 3D Door Panel",
-    category: "3D Door & Entry Carving",
-    material: "Solid Teak / MDF / Stone",
+    title: "Namaste 3D Door",
+    category: "Door Carving",
+    material: "Teak / MDF",
     machine: "Door ATC CNC Routers",
     machineLink: "/product/Door-ATC-CNC-Routers",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.29_AM_3cf901ac.jpeg",
@@ -96,9 +97,9 @@ export const SAMPLE_WORKS = [
   },
   {
     id: "heritage-dwarapal-panels",
-    title: "Rajasthani Heritage Dwarapal & Arch Panels",
-    category: "Heritage Pillar & Jamb",
-    material: "Architectural Sandstone",
+    title: "Heritage Arch Panels",
+    category: "Heritage Stone",
+    material: "Sandstone",
     machine: "Stone CNC Router 4-Head",
     machineLink: "/product/Stone-cnc-router-machine-4head",
     img: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.54.30_AM_d9f697b5.jpeg",
@@ -113,6 +114,8 @@ export default function SampleWorkShowcase() {
 
   useEffect(() => {
     if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e) => {
       if (e.key === "Escape") setLightboxIndex(null);
       if (e.key === "ArrowRight") {
@@ -125,7 +128,10 @@ export default function SampleWorkShowcase() {
       }
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [lightboxIndex]);
 
   return (
@@ -143,8 +149,8 @@ export default function SampleWorkShowcase() {
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight">
               What Our CNC Machines Carve &amp; Deliver
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              From deep 3D marble murals and backlit sandstone temple walls to ornate wooden welcome doors and heritage pillars—see the actual surface finish produced by RK Corporation CNC routers.
+            <p className="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+              Actual 3D marble, sandstone, and wood carvings produced on RK Corporation CNC machines.
             </p>
           </div>
 
@@ -191,25 +197,14 @@ export default function SampleWorkShowcase() {
                   <Maximize2 className="w-4 h-4" />
                 </span>
 
-                {/* Solid Dark Translucent Caption Bar (No Gradient) */}
-                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-[#0B1528]/92 border-t border-white/10">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#FBBF24] mb-1">
-                    <span className="truncate">{work.category}</span>
-                    <span className="text-sky-300 shrink-0 hidden sm:inline">
-                      {work.material}
-                    </span>
-                  </div>
-                  <h3
-                    className={`font-display font-bold text-white leading-snug ${
-                      idx === 0 ? "text-lg sm:text-2xl" : "text-sm sm:text-base"
-                    } line-clamp-1`}
-                  >
+                {/* Minimal Single-Row Caption Bar with Crisp Black Text */}
+                <div className="absolute inset-x-0 bottom-0 px-3.5 py-2.5 bg-white/95 backdrop-blur-sm border-t border-slate-200 flex items-center justify-between gap-2">
+                  <h3 className="font-display font-bold text-black text-xs sm:text-sm leading-tight truncate">
                     {work.title}
                   </h3>
-                  <p className="text-xs text-slate-300 mt-1 truncate">
-                    Carved on:{" "}
-                    <span className="text-white font-medium">{work.machine}</span>
-                  </p>
+                  <span className="text-[11px] font-semibold text-[#1D4ED8] shrink-0">
+                    {work.material}
+                  </span>
                 </div>
               </button>
             </Reveal>
@@ -217,22 +212,24 @@ export default function SampleWorkShowcase() {
         </div>
       </div>
 
-      {/* Full-Resolution Uncropped Artwork Lightbox */}
-      <AnimatePresence>
-        {lightboxIndex !== null && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-8"
-            role="dialog"
-            aria-modal="true"
-            aria-label="CNC sample work full preview"
-          >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setLightboxIndex(null)}
-              className="fixed inset-0 bg-[#050B16]/92"
-            />
+      {/* Full-Resolution Uncropped Artwork Lightbox (Portaled Above Navbar) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxIndex !== null && (
+              <div
+                className="fixed inset-0 z-[9999] flex items-center justify-center p-2.5 sm:p-8"
+                role="dialog"
+                aria-modal="true"
+                aria-label="CNC sample work full preview"
+              >
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setLightboxIndex(null)}
+                  className="fixed inset-0 bg-[#050B16]/90 backdrop-blur-sm"
+                />
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -320,7 +317,9 @@ export default function SampleWorkShowcase() {
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 }
