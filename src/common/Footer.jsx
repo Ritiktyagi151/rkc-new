@@ -246,12 +246,20 @@ export default function Footer() {
 
       {/* Bottom Legal Bar */}
       <div className="relative border-t border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row items-center justify-between gap-3 text-center text-xs text-slate-400">
           <p>
             &copy; {new Date().getFullYear()}{" "}
             <span className="text-white font-semibold">RK Corporation</span>. All rights reserved.
           </p>
-          <p>Greater Noida, Uttar Pradesh, India</p>
+          <p>
+            Designed and Developed by{" "}
+            <a
+              href="https://www.jaiviktechnology.com/"
+              className="text-white font-semibold hover:text-amber-300 transition-colors"
+            >
+              Jaikvik Technology India Pvt. Ltd.
+            </a>
+          </p>
         </div>
       </div>
 
