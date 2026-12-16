@@ -1,5 +1,4 @@
 import React from "react";
-import factoryTeamImg from "../../assets/images/about_precision_engineering_1796617902270.jpg";
 import { Reveal, StaggerGrid, StaggerItem } from "../../components/MotionPrimitives";
 
 const ADVANTAGES = [
@@ -49,18 +48,18 @@ export default function Chooseus() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left Editorial Factory Photography */}
           <Reveal className="lg:col-span-5 flex flex-col">
-            <div className="relative rounded-2xl overflow-hidden border border-blue-400/25 shadow-2xl flex-1 min-h-[320px] lg:min-h-full">
+            <div className="relative rounded-2xl overflow-hidden border border-blue-400/25 shadow-2xl flex-1 min-h-[360px] lg:min-h-full bg-[#071020]">
               <img
-                src={factoryTeamImg}
-                alt="RK Corporation engineers calibrating CNC gantry rails in Greater Noida"
-                className="w-full h-full object-cover"
+                src="/rkc-newdata/images/factory-photo-front-1.jpg"
+                alt="RK Corporation Greater Noida CNC manufacturing facility exterior"
+                className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-x-0 bottom-0 p-6 bg-[#0B1528]/90 border-t border-white/10">
+              <div className="absolute inset-x-0 bottom-0 p-6 bg-[#0B1528]/92 border-t border-white/10">
                 <p className="font-mono text-xs text-amber-400 tabular-nums">
-                  Ecotech-1 Extension · Greater Noida
+                  Plot No. 322 · Sector-Ecotech-1 Extension, Greater Noida
                 </p>
                 <p className="font-display text-lg font-bold text-white mt-1">
-                  Precision assembly and dial-gauge calibration before every shipment.
+                  Visit our Greater Noida manufacturing headquarters for live CNC trials.
                 </p>
               </div>
             </div>

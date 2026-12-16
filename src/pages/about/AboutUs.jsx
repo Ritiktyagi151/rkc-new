@@ -3,8 +3,13 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import factoryTeamImg from "../../assets/images/about_precision_engineering_1796617902270.jpg";
-import qualityInspectImg from "../../assets/images/about_quality_inspection_1796617903982.jpg";
-import { Reveal, StaggerGrid, StaggerItem, EASE_SMOOTH } from "../../components/MotionPrimitives";
+import {
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+  EASE_SMOOTH,
+  toSafeMediaUrl,
+} from "../../components/MotionPrimitives";
 import { useQuoteModal } from "../../components/QuoteModal";
 import DirectorMessage from "../../components/DirectorMessage";
 import { useSEO } from "../../hooks/useSEO";
@@ -39,31 +44,31 @@ const STATS = [
 
 const TEAM_MEMBERS = [
   {
-    id: "operations-head",
-    role: "Operations & Production Lead",
-    department: "Greater Noida Plant",
+    id: "zsm-jaipur-rajasthan",
+    role: "ZSM – Jaipur, Rajasthan",
+    department: "Zonal Sales · Rajasthan",
     description:
-      "Oversees heavy CNC gantry fabrication, multi-spindle assembly, and timely nationwide machine dispatch.",
+      "Leads CNC router consultations, stone & temple carving machinery sales, and client partnerships across Jaipur and Rajasthan.",
     image:
       "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.55.28_AM_4bc2a66d.jpeg",
     accentBar: "bg-[#1D4ED8]",
   },
   {
-    id: "engineering-lead",
-    role: "Engineering & Quality Head",
-    department: "R&D & Calibration",
+    id: "delhi-ncr",
+    role: "Delhi NCR",
+    department: "Regional Sales & Operations",
     description:
-      "Leads linear rail alignment, DSP controller integration, and full load calibration before every shipment.",
+      "Manages client consultations, Greater Noida plant visits, machine configurations, and regional coordination across Delhi NCR.",
     image:
       "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.55.28_AM__1__716afd04.jpeg",
     accentBar: "bg-[#F59E0B]",
   },
   {
-    id: "sales-support-head",
-    role: "Sales & Client Relations Head",
-    department: "Pan-India & Export",
+    id: "technical-engineer",
+    role: "Technical Engineer",
+    department: "Installation & Technical Support",
     description:
-      "Guides workshops on machine sizing, custom bed specs, on-site installation, and lifetime spares support.",
+      "Specializes in CNC machine commissioning, DSP controller setup, spindle calibration, operator training, and after-sales technical service.",
     image:
       "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.55.29_AM_905266dc.jpeg",
     accentBar: "bg-[#DC2626]",
@@ -117,8 +122,8 @@ export default function AboutUs() {
       </section>
 
       {/* Company Overview + Live Shop-Floor Video */}
-      <section className="bg-white border-b border-slate-200 py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+      <section className="bg-white border-b border-slate-200 py-12 sm:py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <Reveal className="lg:col-span-6 flex flex-col justify-center">
             <p className="text-xs font-medium text-brand-cobalt tracking-wide mb-2">
               Our Heritage
@@ -132,10 +137,10 @@ export default function AboutUs() {
             <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
               Our technical credibility, customer-first approach, and strict pre-dispatch inspection procedures have earned long-term trust with stone fabricators, temple architects, furniture producers, and metalworking plants across India.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <Link
                 to="/productmain"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy-900 text-white text-sm font-medium hover:bg-brand-cobalt transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-navy-900 text-white text-sm font-medium hover:bg-brand-cobalt transition-colors"
               >
                 <span>Explore Machinery</span>
                 <ArrowRight className="w-4 h-4" />
@@ -143,7 +148,7 @@ export default function AboutUs() {
               <button
                 type="button"
                 onClick={() => openQuote()}
-                className="px-5 py-2.5 rounded-lg border border-slate-300 text-navy-900 text-sm font-medium hover:border-navy-900 transition-colors"
+                className="px-5 py-2.5 rounded-lg border border-slate-300 text-navy-900 text-sm font-medium hover:border-navy-900 transition-colors text-center"
               >
                 Request Factory Tour
               </button>
@@ -151,21 +156,28 @@ export default function AboutUs() {
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-6 flex flex-col">
-            <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-navy-950 flex-1 min-h-[280px] sm:min-h-[340px]">
-              <video
-                src="/assets/video/stone-machine1.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-[#0B1528]/90 border-t border-white/10 p-5">
+            <div className="rounded-2xl overflow-hidden border border-slate-200 bg-[#071020] flex flex-col flex-1 shadow-sm">
+              <div className="aspect-video lg:aspect-auto lg:flex-1 min-h-[220px] sm:min-h-[280px] bg-[#071020]">
+                <video
+                  src={toSafeMediaUrl(
+                    "/rkc-newdata/WhatsApp Video 2026-12-02 at 7.53.23 PM.mp4"
+                  )}
+                  poster="/rkc-newdata/images/poster-rotary-1.jpg"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                  preload="metadata"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="bg-[#0B1528] border-t border-white/10 p-4 sm:p-5">
                 <p className="font-mono text-xs text-sky-300">
                   Plant 1 · Sector-Ecotech-1 Extension
                 </p>
                 <p className="text-sm font-medium text-white mt-0.5">
-                  Live CNC Stone Router wet-cutting verification
+                  Live 4-Axis Rotary Stone Pillar Carving verification
                 </p>
               </div>
             </div>
@@ -177,9 +189,9 @@ export default function AboutUs() {
       <DirectorMessage variant="tinted" />
 
       {/* Our Leadership & Engineering Team */}
-      <section className="bg-white border-b border-slate-200 py-16 lg:py-20">
+      <section className="bg-white border-b border-slate-200 py-12 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
             <div>
               <p className="text-xs font-bold text-[#1D4ED8] tracking-wide mb-2">
                 Our Core Team · RK Corporation
@@ -193,7 +205,7 @@ export default function AboutUs() {
             </p>
           </Reveal>
 
-          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
             {TEAM_MEMBERS.map((member) => (
               <StaggerItem key={member.id}>
                 <article className="group h-full bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-[#1D4ED8] transition-all duration-200 hover:-translate-y-1 flex flex-col">
@@ -255,11 +267,11 @@ export default function AboutUs() {
           {/* Customer Policy Split */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <Reveal className="lg:col-span-6">
-              <div className="rounded-2xl overflow-hidden border border-slate-200 h-full min-h-[280px]">
+              <div className="rounded-2xl overflow-hidden border border-slate-200 h-full min-h-[320px] bg-slate-100">
                 <img
-                  src={qualityInspectImg}
-                  alt="CNC spindle calibration and controller testing bay"
-                  className="w-full h-full object-cover"
+                  src="/rkc-newdata/images/factory-photo-front-1.jpg"
+                  alt="RK Corporation Greater Noida CNC manufacturing plant front view"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
             </Reveal>

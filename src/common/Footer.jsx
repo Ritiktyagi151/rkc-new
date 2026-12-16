@@ -66,7 +66,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-navy-950 text-slate-300 relative overflow-hidden">
+    <footer className="bg-navy-950 text-slate-300 relative overflow-hidden pb-12 sm:pb-0">
       {/* Top Solid 3-Segment Brand Accent Bar */}
       <div aria-hidden="true" className="h-1 w-full flex">
         <span className="flex-1 bg-[#1D4ED8]" />
@@ -246,7 +246,7 @@ export default function Footer() {
 
       {/* Bottom Legal Bar */}
       <div className="relative border-t border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row items-center justify-between gap-3 text-center text-xs text-slate-400">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 text-center sm:text-left">
           <p>
             &copy; {new Date().getFullYear()}{" "}
             <span className="text-white font-semibold">RK Corporation</span>. All rights reserved.
@@ -255,7 +255,9 @@ export default function Footer() {
             Designed and Developed by{" "}
             <a
               href="https://www.jaiviktechnology.com/"
-              className="text-white font-semibold hover:text-amber-300 transition-colors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-400 hover:text-amber-300 font-semibold transition-colors underline-offset-4 hover:underline"
             >
               Jaikvik Technology India Pvt. Ltd.
             </a>

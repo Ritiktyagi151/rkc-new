@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "image": " /assets/image/Blog/High Precision Woodwork.png",
+    "image": "/assets/image/Blog/High Precision Woodwork.png",
     "category": "Wood CNC Router",
     "date": "Jun 05, 2025",
     "readTime": "8 min read",
@@ -11,7 +11,7 @@
   },
   {
     "id": 2,
-    "image": " /assets/image/Blog/Stone CNC Innovation.png",
+    "image": "/assets/image/Blog/Stone CNC Innovation.png",
     "category": "Stone CNC Router",
     "title": "Stone CNC Routers: Redefining Marble & Granite Engraving",
     "description": "Stone CNC Routers are ideal for marble, granite, and other hard materials. With automated precision, they allow flawless carving for monuments, temples, and architectural works...",
@@ -21,7 +21,7 @@
   },
   {
     "id": 3,
-    "image": " /assets/image/Blog/Industrial Metal CNC Routers.png",
+    "image": "/assets/image/Blog/Industrial Metal CNC Routers.png",
     "category": "Metal CNC Router",
     "title": "Metal CNC Routers for Industrial Applications",
     "description": "Metal CNC Routers are widely used in aerospace, automotive, and fabrication industries. With robust power and accuracy, they handle steel, aluminum, and other metals with ease...",
@@ -31,7 +31,7 @@
   },
   {
     "id": 5,
-    "image": " /assets/image/Blog/Polyfoam CNC Routers_simple_compos.png",
+    "image": "/assets/image/Blog/Polyfoam CNC Routers_simple_compos.png",
     "category": "Polyfoam CNC Router",
     "title": "Polyfoam CNC Routers for Mould Making",
     "date": "Aug 02, 2024",
@@ -41,7 +41,7 @@
   },
   {
     "id": 6,
-    "image": " /assets/image/Blog/3D CNC Routers_simple.png",
+    "image": "/assets/image/Blog/3D CNC Routers_simple.png",
     "category": "3D CNC Router",
     "title": "3D CNC Routers – Bringing Imagination to Reality",
     "description": "3D CNC Routers allow complex engraving and shaping with high detail. Perfect for sign boards, wooden crafts, and decorative items, they bring creativity to the next level...",
@@ -51,7 +51,7 @@
   },
   {
     "id": 7,
-    "image": " /assets/image/Blog/Precision CNC Door Design_simple.png",
+    "image": "/assets/image/Blog/Precision CNC Door Design_simple.png",
     "category": "Door CNC Router",
     "title": "Door CNC Routers: Precision in Designing Modern Doors",
     "description": "Door CNC Routers ensure flawless carving and cutting for modern wooden doors. They save time, reduce wastage, and guarantee uniform quality in every design...",

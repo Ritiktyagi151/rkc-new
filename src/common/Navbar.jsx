@@ -144,9 +144,9 @@ export default function Navbar() {
     >
       {/* TIER 1: Top Contact Navbar (Solid Deep Navy - No Gradients) */}
       <div className="bg-[#0B1528] text-slate-200 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 sm:h-10 flex items-center justify-between gap-4 text-xs">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-9 sm:h-10 flex items-center justify-between gap-2 sm:gap-4 text-[11px] sm:text-xs">
           {/* Contact Phones & Email */}
-          <div className="flex items-center gap-3 sm:gap-5 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-5 min-w-0">
             <a
               href="tel:+919872563981"
               className="inline-flex items-center gap-1.5 font-mono text-white hover:text-[#FBBF24] transition-colors whitespace-nowrap shrink-0 tabular-nums"
@@ -198,7 +198,7 @@ export default function Navbar() {
 
       {/* TIER 2: Main Navigation Bar with Logo, Live Search Bar & Actions (Solid White) */}
       <div className="bg-white border-t-[3px] border-t-[#1D4ED8] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] md:h-[84px] flex items-center justify-between gap-4 lg:gap-6">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-[70px] sm:h-[76px] md:h-[82px] flex items-center justify-between gap-3 lg:gap-5">
           {/* Zone 1: Clean Highlighted & Animated Brand Logo */}
           <Link
             to="/"
@@ -211,7 +211,7 @@ export default function Navbar() {
               whileHover={{ scale: 1.07 }}
               whileTap={{ scale: 0.96 }}
               transition={{ duration: 0.35, ease: EASE_SMOOTH }}
-              className="h-14 w-[108px] sm:h-16 sm:w-[122px] md:h-[68px] md:w-[134px] overflow-hidden flex items-center justify-center"
+              className="h-12 w-[96px] sm:h-14 sm:w-[112px] lg:h-[66px] lg:w-[130px] overflow-hidden flex items-center justify-center"
             >
               <motion.img
                 src="/assets/aistudio/rk_logo_401ebb02.png"
@@ -230,7 +230,7 @@ export default function Navbar() {
           {/* Zone 2: Inline Live Search Bar (Desktop & Tablet) */}
           <div
             ref={searchBoxRef}
-            className="hidden md:block relative flex-1 max-w-xs lg:max-w-sm"
+            className="hidden md:block relative flex-1 md:max-w-[190px] lg:max-w-xs xl:max-w-sm"
           >
             <form onSubmit={handleSearchSubmit} role="search">
               <Search className="w-4 h-4 text-[#1D4ED8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -370,7 +370,7 @@ export default function Navbar() {
           {/* Medium-Large Compact Navigation (md to xl) */}
           <nav
             aria-label="Tablet Navigation"
-            className="hidden md:flex xl:hidden items-center gap-4 shrink-0"
+            className="hidden md:flex xl:hidden items-center gap-3.5 lg:gap-5 shrink-0"
           >
             <button
               type="button"
@@ -390,6 +390,12 @@ export default function Navbar() {
             </Link>
             <Link to="/gallery" className={navLinkClass("/gallery")}>
               Gallery
+            </Link>
+            <Link
+              to="/blog"
+              className={`${navLinkClass("/blog")} hidden lg:inline-block`}
+            >
+              Blog
             </Link>
             <Link to="/contact" className={navLinkClass("/contact")}>
               Contact
