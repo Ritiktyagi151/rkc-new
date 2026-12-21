@@ -94,7 +94,7 @@ export default function Banner() {
                   <SafeImage
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
+                    className="w-full h-full object-contain"
                   />
                 </div>
                 <div className="p-4 sm:p-5 bg-[#0B1528] border-t border-white/10 flex items-end justify-between gap-3 flex-1 lg:flex-none">

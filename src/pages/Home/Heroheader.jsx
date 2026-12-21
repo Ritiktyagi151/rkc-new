@@ -111,7 +111,7 @@ export default function Heroheader() {
         <img
           src={heroFacilityImg}
           alt="RK Corporation multi-head CNC stone router carving marble slab"
-          className="w-full h-full object-cover opacity-40"
+          className="w-full h-full object-contain opacity-40"
         />
         <div className="absolute inset-0 bg-[#0B1528]/80" />
       </div>
@@ -212,7 +212,7 @@ export default function Heroheader() {
                 <AnimatePresence initial={false}>
                   <motion.div
                     key={current.id}
-                    initial={{ opacity: 0, scale: 1.02 }}
+                    initial={{ opacity: 0 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.4, ease: EASE_SMOOTH }}
@@ -234,7 +234,7 @@ export default function Heroheader() {
                         src={current.src}
                         alt={current.title}
                         loading="eager"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain"
                       />
                     )}
                   </motion.div>

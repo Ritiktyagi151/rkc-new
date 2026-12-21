@@ -43,7 +43,7 @@ export default function DirectorMessage({
                   src={DIRECTOR_IMAGE}
                   alt="Managing Director of RK Corporation"
                   loading="lazy"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-contain object-top"
                 />
               </div>
 

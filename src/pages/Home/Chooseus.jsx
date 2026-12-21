@@ -52,7 +52,7 @@ export default function Chooseus() {
               <img
                 src="/rkc-newdata/images/factory-photo-front-1.jpg"
                 alt="RK Corporation Greater Noida CNC manufacturing facility exterior"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-contain object-center"
               />
               <div className="absolute inset-x-0 bottom-0 p-6 bg-[#0B1528]/92 border-t border-white/10">
                 <p className="font-mono text-xs text-amber-400 tabular-nums">

@@ -215,7 +215,7 @@ export default function AboutUs() {
                       src={member.image}
                       alt={`${member.role} – RK Corporation`}
                       loading="lazy"
-                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-smooth group-hover:scale-[1.03]"
+                      className="w-full h-full object-contain object-top"
                     />
                   </div>
                   <div className="p-6 flex-1 flex flex-col justify-between">
@@ -271,7 +271,7 @@ export default function AboutUs() {
                 <img
                   src="/rkc-newdata/images/factory-photo-front-1.jpg"
                   alt="RK Corporation Greater Noida CNC manufacturing plant front view"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-contain object-center"
                 />
               </div>
             </Reveal>
@@ -323,7 +323,7 @@ export default function AboutUs() {
                 <img
                   src={factoryTeamImg}
                   alt="RK Corporation engineers inspecting CNC gantry assembly"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
             </Reveal>

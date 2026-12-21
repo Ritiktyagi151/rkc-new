@@ -129,9 +129,7 @@ export default function GalleryStrip() {
                   <SafeImage
                     src={item.img}
                     alt={`${item.title} manufactured by RK Corporation`}
-                    className={`w-full h-full transition-transform duration-500 ease-smooth group-hover:scale-105 ${
-                      item.fit === "contain" ? "object-contain" : "object-cover"
-                    }`}
+                    className="w-full h-full object-contain"
                   />
                   <span className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-[#0B1528]/80 border border-white/20 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <Maximize2 className="w-4 h-4" />

@@ -80,7 +80,7 @@ export default function BlogSection() {
                 <SafeImage
                   src={FEATURED_ARTICLE.image}
                   alt={FEATURED_ARTICLE.title}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between">
@@ -122,7 +122,7 @@ export default function BlogSection() {
                     <SafeImage
                       src={post.image}
                       alt={post.title}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
+                      className="w-full h-full object-contain"
                     />
                   </div>
                   <div className="p-5 flex-1 flex flex-col justify-between">

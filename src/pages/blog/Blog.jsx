@@ -128,7 +128,7 @@ export default function BlogPage() {
                   <SafeImage
                     src={blog.image}
                     alt={blog.title}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
+                    className="w-full h-full object-contain"
                   />
                 </Link>
 

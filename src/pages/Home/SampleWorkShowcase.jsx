@@ -193,7 +193,7 @@ export default function SampleWorkShowcase() {
                 <SafeImage
                   src={work.img}
                   alt={`${work.title} – CNC carved sample work by RK Corporation`}
-                  className={`w-full h-full object-cover ${work.objectPos} transition-transform duration-500 ease-smooth group-hover:scale-105`}
+                  className={`w-full h-full object-contain ${work.objectPos}`}
                 />
 
                 {/* Top Expand Indicator */}

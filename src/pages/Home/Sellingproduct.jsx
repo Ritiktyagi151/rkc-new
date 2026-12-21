@@ -162,7 +162,7 @@ export default function Sellingproduct() {
                   <SafeImage
                     src={product.img}
                     alt={product.title}
-                    className="w-full h-full object-contain transition-transform duration-300 ease-smooth group-hover:scale-105"
+                    className="w-full h-full object-contain"
                   />
                 </div>
                 <div className="p-4 flex-1 flex flex-col justify-between">

@@ -110,7 +110,7 @@ export default function BlogDetail() {
               src={blog.image}
               alt={blog.title}
               loading="eager"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
             />
           </div>
 
@@ -173,7 +173,7 @@ export default function BlogDetail() {
                     <SafeImage
                       src={item.image}
                       alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="w-full h-full object-contain"
                     />
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between">

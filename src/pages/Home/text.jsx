@@ -135,7 +135,7 @@ const Categories = () => {
             <img
               src={product.img}
               alt={product.name}
-              className="p-2 object-contain h-full w-full transform transition-transform duration-500 hover:scale-105"
+              className="p-2 object-contain h-full w-full"
             />
           </div>
           <div className="p-3 text-center">

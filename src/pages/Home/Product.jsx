@@ -269,7 +269,7 @@ export default function Product() {
                   <SafeImage
                     src={machine.img}
                     alt={machine.title}
-                    className="max-h-full max-w-full object-contain transition-transform duration-300 ease-smooth group-hover:scale-105"
+                    className="max-h-full max-w-full object-contain"
                   />
                 </div>
 

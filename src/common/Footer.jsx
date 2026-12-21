@@ -114,7 +114,7 @@ export default function Footer() {
                   <img
                     src="/assets/aistudio/rk_logo_401ebb02.png"
                     alt="RK Corporation"
-                    className="w-full h-full object-contain scale-[1.74] mix-blend-multiply"
+                    className="w-full h-full object-contain mix-blend-multiply"
                   />
                 </span>
               </div>

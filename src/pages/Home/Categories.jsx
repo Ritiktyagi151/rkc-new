@@ -240,7 +240,7 @@ export default function Categories() {
                   <SafeImage
                     src={product.img}
                     alt={product.name}
-                    className="w-full h-full object-contain transition-transform duration-300 ease-smooth group-hover:scale-105"
+                    className="w-full h-full object-contain"
                   />
                 </div>
                 <div className="p-4 flex-1 flex flex-col justify-between">
