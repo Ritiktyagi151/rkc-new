@@ -16,6 +16,10 @@ import {
 } from "../../components/MotionPrimitives";
 import { useQuoteModal } from "../../components/QuoteModal";
 
+function showPreview(dialog) {
+  if (dialog && !dialog.open) dialog.showModal();
+}
+
 // eslint-disable-next-line react-refresh/only-export-components
 export const SAMPLE_WORKS = [
   {
@@ -217,10 +221,10 @@ export default function SampleWorkShowcase() {
         createPortal(
           <AnimatePresence>
             {lightboxIndex !== null && (
-              <div
-                className="fixed inset-0 z-[9999] flex items-center justify-center p-2.5 sm:p-8"
-                role="dialog"
-                aria-modal="true"
+              <dialog
+                ref={showPreview}
+                onCancel={() => setLightboxIndex(null)}
+                className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-transparent p-2.5 sm:p-8 open:flex items-center justify-center backdrop:bg-transparent"
                 aria-label="CNC sample work full preview"
               >
                 <motion.div
@@ -235,7 +239,7 @@ export default function SampleWorkShowcase() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.24, ease: EASE_SMOOTH }}
-              className="relative z-10 w-full max-w-4xl bg-[#0B1528] rounded-2xl border border-slate-700 overflow-hidden shadow-2xl"
+              className="relative z-10 w-full max-w-4xl max-h-full bg-[#0B1528] rounded-2xl border border-slate-700 overflow-y-auto overscroll-contain shadow-2xl"
             >
               <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-800 text-white">
                 <div className="min-w-0">
@@ -260,11 +264,11 @@ export default function SampleWorkShowcase() {
                 </button>
               </div>
 
-              <div className="relative bg-[#071020] flex items-center justify-center max-h-[65vh] min-h-[240px] sm:min-h-[300px] p-2.5 sm:p-4">
+              <div className="relative bg-[#071020] flex items-center justify-center p-2.5 sm:p-4">
                 <SafeImage
                   src={SAMPLE_WORKS[lightboxIndex].img}
                   alt={SAMPLE_WORKS[lightboxIndex].title}
-                  className="max-h-[60vh] w-auto object-contain rounded-lg"
+                  className="max-h-[min(60dvh,max(140px,calc(100dvh_-_16rem)))] w-auto object-contain rounded-lg"
                 />
                 <button
                   type="button"
@@ -315,7 +319,7 @@ export default function SampleWorkShowcase() {
                 </button>
               </div>
             </motion.div>
-          </div>
+          </dialog>
         )}
           </AnimatePresence>,
           document.body

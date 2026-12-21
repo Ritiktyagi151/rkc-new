@@ -34,7 +34,7 @@ const TOP_PRODUCTS = [
   {
     title: "No-Table 1000mm High-Gantry CNC",
     category: "Heavy Stone Blocks",
-    img: "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
+    img: "/rkc-newdata/images/No-Table Type 1000mm High-Gantry Stone CNC Router.jpeg",
     link: "/product/No-Table-1000mm-Stone-CNC-Router",
   },
   {

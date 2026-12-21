@@ -33,7 +33,7 @@ const CATEGORY_PRODUCTS = {
     {
       name: "No-Table 1000mm High-Gantry Stone CNC",
       spec: "1000mm Z-Height · Heavy Blocks",
-      img: "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
+      img: "/rkc-newdata/images/No-Table Type 1000mm High-Gantry Stone CNC Router.jpeg",
       link: "/product/No-Table-1000mm-Stone-CNC-Router",
     },
   ],
@@ -59,7 +59,7 @@ const CATEGORY_PRODUCTS = {
     {
       name: "No-Table 1000mm Stone Block CNC",
       spec: "Open-Floor Portal · 7.5kW",
-      img: "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
+      img: "/rkc-newdata/images/No-Table Type 1000mm High-Gantry Stone CNC Router.jpeg",
       link: "/product/No-Table-1000mm-Stone-CNC-Router",
     },
     {

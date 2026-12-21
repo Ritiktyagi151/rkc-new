@@ -29,7 +29,7 @@ const FEATURED_SYSTEMS = [
     category: "Oversized Stone Blocks",
     description:
       "Open-floor portal gantry with 1000mm Z-clearance built for massive sandstone and marble blocks.",
-    image: "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
+    image: "/rkc-newdata/images/No-Table Type 1000mm High-Gantry Stone CNC Router.jpeg",
     link: "/product/No-Table-1000mm-Stone-CNC-Router",
     span: "lg:col-span-3",
     mediaHeight: "aspect-[16/10] lg:h-44",

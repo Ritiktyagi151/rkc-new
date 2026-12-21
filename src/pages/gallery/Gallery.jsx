@@ -47,7 +47,7 @@ const GALLERY_IMAGES = [
     id: 6,
     title: "No-Table 1000mm High-Gantry Stone CNC Router",
     category: "1000mm Z-Clearance",
-    img: "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
+    img: "/rkc-newdata/images/No-Table Type 1000mm High-Gantry Stone CNC Router.jpeg",
   },
   {
     id: 7,

@@ -28,7 +28,7 @@ const GALLERY_SHOWCASE = [
   {
     title: "No-Table 1000mm High-Gantry Stone CNC",
     category: "1000mm Z-Clearance",
-    img: "/rkc-newdata/images/stone-1000mm-no-table-cnc.jpg",
+    img: "/rkc-newdata/images/No-Table Type 1000mm High-Gantry Stone CNC Router.jpeg",
   },
   {
     title: "RK-2536 Double-Head Stone Profile Cutter",
