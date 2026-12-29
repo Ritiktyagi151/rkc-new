@@ -15,30 +15,35 @@ const SOCIAL_LINKS = [
     name: "WhatsApp",
     href: "https://wa.me/919872563981?text=Hello%20RK%20Corporation%2C%20I%20would%20like%20details%20about%20your%20CNC%20machines.",
     Icon: FaWhatsapp,
+    color: "#25D366",
     hoverBg: "hover:bg-[#16A34A] hover:border-[#16A34A]",
   },
   {
     name: "Facebook",
     href: "https://www.facebook.com/rkcorporation1234",
     Icon: FaFacebookF,
+    color: "#1877F2",
     hoverBg: "hover:bg-[#1877F2] hover:border-[#1877F2]",
   },
   {
     name: "Instagram",
     href: "https://www.instagram.com/rkcorp_cnc/",
     Icon: FaInstagram,
+    color: "#E4405F",
     hoverBg: "hover:bg-[#E1306C] hover:border-[#E1306C]",
   },
   {
     name: "LinkedIn",
     href: "https://www.linkedin.com/company/144191291",
     Icon: FaLinkedinIn,
+    color: "#0A66C2",
     hoverBg: "hover:bg-[#0A66C2] hover:border-[#0A66C2]",
   },
   {
     name: "YouTube",
     href: "https://youtube.com/@rkcorporation2141?si=rsmP4eFkYOgW6B83",
     Icon: FaYoutube,
+    color: "#FF0000",
     hoverBg: "hover:bg-[#DC2626] hover:border-[#DC2626]",
   },
 ];
@@ -79,7 +84,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold text-amber-400 tracking-wide mb-2">
-              Greater Noida Manufacturing Plant · Est. 2002
+              Greater Noida Manufacturing Plant · Est. 2011
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
               Need custom bed dimensions or multi-spindle configurations?
@@ -105,7 +110,7 @@ export default function Footer() {
 
       {/* Main Columns */}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <Link to="/" aria-label="RK Corporation Home" className="inline-flex items-center">
@@ -144,9 +149,9 @@ export default function Footer() {
                       rel="noopener noreferrer"
                       aria-label={`Follow RK Corporation on ${item.name}`}
                       title={item.name}
-                      className={`w-10 h-10 rounded-lg bg-[#112240] border border-slate-700 text-slate-200 hover:text-white ${item.hoverBg} transition-colors duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]`}
+                      className={`w-10 h-10 rounded-lg bg-[#112240] border border-slate-700 ${item.hoverBg} transition-colors duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]`}
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="w-4 h-4" style={{ color: item.color }} />
                     </a>
                   );
                 })}
@@ -154,6 +159,7 @@ export default function Footer() {
             </div>
           </div>
 
+          <div className="grid grid-cols-2 gap-4 sm:gap-8 lg:contents">
           {/* Quick Links */}
           <div className="lg:col-span-2">
             <h3 className="font-display text-sm font-bold text-white mb-4">
@@ -199,6 +205,7 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
+          </div>
           </div>
 
           {/* Plant Contact */}

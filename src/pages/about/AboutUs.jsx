@@ -36,7 +36,7 @@ const PILLARS = [
 ];
 
 const STATS = [
-  { value: "2002", label: "Founded in India" },
+  { value: "2011", label: "Founded in India" },
   { value: "50+", label: "Skilled staff members" },
   { value: "15+", label: "Dedicated CNC engineers" },
   { value: "15+ States", label: "Domestic & export network" },
@@ -79,9 +79,9 @@ export default function AboutUs() {
   const { openQuote } = useQuoteModal();
 
   useSEO({
-    title: "About RK Corporation – CNC Router Manufacturer Since 2002",
+    title: "About RK Corporation – CNC Router Manufacturer Since 2011",
     description:
-      "Learn about RK Corporation's Greater Noida manufacturing facility, 50+ engineering staff, quality assurance policies, and CNC machinery heritage since 2002.",
+      "Learn about RK Corporation's Greater Noida manufacturing facility, 50+ engineering staff, quality assurance policies, and CNC machinery heritage since 2011.",
   });
 
   return (
@@ -99,10 +99,10 @@ export default function AboutUs() {
               About RK Corporation · Greater Noida, Uttar Pradesh
             </p>
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
-              Two decades of precision CNC engineering for Indian industry
+              Over a decade of precision CNC engineering for Indian industry
             </h1>
             <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
-              Established in 2002, RK Corporation manufactures and supplies industrial Stone CNC Routers, Wood CNC Routers, 3D Engraving Systems, Door ATC Routers, and Metal CNC equipment across India and global export markets.
+              Established in 2011, RK Corporation manufactures and supplies industrial Stone CNC Routers, Wood CNC Routers, 3D Engraving Systems, Door ATC Routers, and Metal CNC equipment across India and global export markets.
             </p>
           </motion.div>
 

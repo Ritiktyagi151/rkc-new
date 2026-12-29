@@ -12,6 +12,7 @@ const EXCLUDED_KEYS = new Set([
   "name",
   "image",
   "brochurePdf",
+  "catalogueSheet",
   "generalUse",
   "productType",
   "categoryId",
@@ -331,6 +332,19 @@ export default function ProductDetail() {
             </motion.div>
           </div>
         </div>
+
+        {product.catalogueSheet && (
+          <section className="mt-12 mx-auto max-w-4xl">
+            <h2 className="text-xl font-bold text-slate-900">Samples, features and technical specifications</h2>
+            <a href={product.catalogueSheet} target="_blank" rel="noopener noreferrer"
+              className="block mt-3 text-sm font-semibold text-blue-700 hover:underline">
+              Open full-size catalogue sheet
+              <img src={product.catalogueSheet} loading="lazy" width="1786" height="2526"
+                className="mt-4 w-full border border-slate-200 rounded-lg cursor-zoom-in"
+                alt={`${product.name} - samples and specifications for ${product.models}`} />
+            </a>
+          </section>
+        )}
 
         {/* Related Machines */}
         {relatedProducts.length > 0 && (

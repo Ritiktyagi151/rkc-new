@@ -8,7 +8,7 @@ const DIRECTOR_IMAGE =
   "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.46.22_AM_20be617a.jpeg";
 
 const LEADERSHIP_COMMITMENTS = [
-  { label: "Est. 2002", detail: "Two decades of CNC innovation" },
+  { label: "Est. 2011", detail: "Over a decade of CNC innovation" },
   { label: "100% Tested", detail: "Load-calibrated before dispatch" },
   { label: "Pan-India", detail: "Installation & lifetime spares" },
 ];
@@ -81,7 +81,7 @@ export default function DirectorMessage({
               />
               <blockquote className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
                 <p>
-                  &ldquo;When we founded RK Corporation in 2002, our vision was straightforward: to give Indian stone fabricators, woodworkers, and industrial workshops world-class CNC router technology engineered for real factory conditions—without compromise on frame rigidity, precision, or after-sales accountability.&rdquo;
+                  &ldquo;When we founded RK Corporation in 2011, our vision was straightforward: to give Indian stone fabricators, woodworkers, and industrial workshops world-class CNC router technology engineered for real factory conditions—without compromise on frame rigidity, precision, or after-sales accountability.&rdquo;
                 </p>
                 <p>
                   &ldquo;Every machine that rolls out of our Greater Noida manufacturing unit carries our team&apos;s personal commitment. From heavy stress-relieved steel beds and precision spindles to on-site installation and operator training across India, we measure our success by the uptime and growth of our customers&apos; businesses.&rdquo;

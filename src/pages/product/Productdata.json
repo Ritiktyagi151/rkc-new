@@ -4,6 +4,46 @@
     "categoryName": "Stone CNC Router",
     "products": [
       {
+        "id": "rk-stone-and-wood-cnc-router",
+        "name": "Stone and Wood CNC Router",
+        "image": "/catalogue/1.webp",
+        "models": "RK-1310, RK-1325",
+        "generalUse": "Carve wood or engrave marble, granite and bluestone with a 300 mm gantry.",
+        "catalogueSheet": "/catalogue/1-sheet.webp"
+      },
+      {
+        "id": "rk-single-or-double-head-stone-cnc-router",
+        "name": "Single or Double Head Stone CNC Router",
+        "image": "/catalogue/3.webp",
+        "models": "RK-2030, RK-2036, RK-2045",
+        "generalUse": "Carve reliefs and decorative panels in marble, granite and other stone.",
+        "catalogueSheet": "/catalogue/3-sheet.webp"
+      },
+      {
+        "id": "rk-double-head-bridge-type-stone-cnc-router",
+        "name": "Double Head Bridge Type Stone CNC Router",
+        "image": "/catalogue/4.webp",
+        "models": "RK-2536, RK-2045",
+        "generalUse": "Machine stone panels with two engraving heads mounted on a bridge.",
+        "catalogueSheet": "/catalogue/4-sheet.webp"
+      },
+      {
+        "id": "rk-stone-cnc-router-with-cutter",
+        "name": "Stone CNC Router with Cutter",
+        "image": "/catalogue/6.webp",
+        "models": "RK-2536, RK-2545",
+        "generalUse": "Cut and engrave marble, granite and bluestone on the same machine.",
+        "catalogueSheet": "/catalogue/6-sheet.webp"
+      },
+      {
+        "id": "rk-single-or-double-head-pillar-stone-cnc-router",
+        "name": "Single or Double Head Pillar Stone CNC Router",
+        "image": "/catalogue/10.webp",
+        "models": "RK-3030, RK-3036, RK-2530, RK-2536, RK-2545",
+        "generalUse": "Saw and engrave stone pillars with a rotary workholding system.",
+        "catalogueSheet": "/catalogue/10-sheet.webp"
+      },
+      {
         "id": "Stone-cnc-router-machine-model-2036",
         "name": "Stone cnc router machine model 2036",
         "image": "/rkc-newdata/images/rk-stone-2036-double-head-1.jpg",
@@ -375,6 +415,38 @@
     "categoryName": "Stone Engraving CNC Router",
     "products": [
       {
+        "id": "rk-single-or-double-head-stone-engraving-cnc-router",
+        "name": "Single or Double Head Stone Engraving CNC Router",
+        "image": "/catalogue/2.webp",
+        "models": "RK-2530, RK-2536, RK-2545",
+        "generalUse": "Engrave stone on a 2500 mm wide bed with working lengths of 3000, 3600 or 4500 mm.",
+        "catalogueSheet": "/catalogue/2-sheet.webp"
+      },
+      {
+        "id": "rk-four-head-stone-engraving-machine",
+        "name": "Four Head Stone Engraving Machine",
+        "image": "/catalogue/5.webp",
+        "models": "RK-3015, RK-3025, RK-3625, RK-3030",
+        "generalUse": "Produce repeated ornamental patterns on stone panels with four engraving heads.",
+        "catalogueSheet": "/catalogue/5-sheet.webp"
+      },
+      {
+        "id": "rk-single-head-stone-engraving-machine",
+        "name": "Single Head Stone Engraving Machine",
+        "image": "/catalogue/7.webp",
+        "models": "RK-1325, RK-1530, RK-2030",
+        "generalUse": "Engrave detailed motifs and reliefs on stone panels with a single spindle.",
+        "catalogueSheet": "/catalogue/7-sheet.webp"
+      },
+      {
+        "id": "rk-rk-1325-stone-engraving-and-pattern-making-machine",
+        "name": "RK-1325 Stone Engraving and Pattern Making Machine",
+        "image": "/catalogue/8.webp",
+        "models": "RK-1325",
+        "generalUse": "Engrave stone and make patterns in wood, thermocol and aluminium.",
+        "catalogueSheet": "/catalogue/8-sheet.webp"
+      },
+      {
         "id": "Stone-CNC-Router-Machine-1",
         "name": "Stone CNC Router Machine",
         "image": "/rkc-newdata/images/stone-cnc-1325-single-head-1.jpg",
@@ -492,6 +564,14 @@
     "categoryId": "cat003",
     "categoryName": "Wood Engraving CNC Router",
     "products": [
+      {
+        "id": "rk-wood-engraving-cnc-router",
+        "name": "Wood Engraving CNC Router",
+        "image": "/catalogue/9.webp",
+        "models": "RK-1325, RK-1530, RK-1536, RK-1545",
+        "generalUse": "Carve wood, acrylic, ACP, plastic and HDMR. Options include a roller, vacuum bed and side rotary attachment.",
+        "catalogueSheet": "/catalogue/9-sheet.webp"
+      },
       {
         "id": "Wood-Engraving-CNC-Router-Machine",
         "name": "Wood Engraving CNC Router Machine",

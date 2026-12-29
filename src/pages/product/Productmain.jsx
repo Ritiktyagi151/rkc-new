@@ -54,6 +54,7 @@ export default function ProductList() {
 
       return (
         product.name.toLowerCase().includes(q) ||
+        product.models?.toLowerCase().includes(q) ||
         (product.categoryName &&
           product.categoryName.toLowerCase().includes(q)) ||
         (product.generalUse && product.generalUse.toLowerCase().includes(q)) ||

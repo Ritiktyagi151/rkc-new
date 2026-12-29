@@ -71,7 +71,7 @@ const SHOWCASE_SLIDES = [
 ];
 
 const METRICS = [
-  { value: "22+ Years", label: "Manufacturing excellence since 2002", accent: "text-amber-400" },
+  { value: "15+ Years", label: "Manufacturing excellence since 2011", accent: "text-amber-400" },
   { value: "50+ Models", label: "Stone, wood, door, metal & laser CNC", accent: "text-sky-400" },
   { value: "20 Units/Day", label: "Greater Noida plant supply capacity", accent: "text-amber-400" },
   { value: "1-Year", label: "Factory warranty & pan-India support", accent: "text-sky-400" },
@@ -111,23 +111,23 @@ export default function Heroheader() {
         <img
           src={heroFacilityImg}
           alt="RK Corporation multi-head CNC stone router carving marble slab"
-          className="w-full h-full object-contain opacity-40"
+          className="w-full h-full object-cover opacity-20 sm:object-contain sm:opacity-40"
         />
-        <div className="absolute inset-0 bg-[#0B1528]/80" />
+        <div className="absolute inset-0 bg-[#0B1528]/90 sm:bg-[#0B1528]/80" />
       </div>
 
       {/* Main Split Content */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-12 lg:pt-16 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-7 sm:pt-12 lg:pt-16 lg:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-stretch">
           {/* Left Narrative Column */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE_SMOOTH }}
-              className="text-xs sm:text-sm font-semibold text-amber-400 tracking-wide mb-3 sm:mb-4"
+              className="text-[10px] sm:text-sm font-semibold text-amber-400 tracking-[0.12em] uppercase mb-2 sm:mb-4"
             >
-              Greater Noida, India · CNC Machinery Manufacturer Since 2002
+              Greater Noida, India · CNC Machinery Manufacturer Since 2011
             </motion.p>
 
             <motion.h1
@@ -135,11 +135,13 @@ export default function Heroheader() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.06, ease: EASE_SMOOTH }}
               className="font-display font-bold tracking-tight text-white leading-[1.08]"
-              style={{ fontSize: "clamp(2rem, 4.3vw, 3.8rem)" }}
+              style={{ fontSize: "clamp(1.8rem, 7vw, 3.8rem)" }}
             >
-              Precision CNC Routers Built for{" "}
+              <span className="sm:hidden">Precision CNC Routers</span>
+              <span className="hidden sm:inline">Precision CNC Routers Built for </span>{" "}
               <span className="text-[#FBBF24]">
-                Stone, Wood &amp; Metal
+                <span className="sm:hidden">for Stone &amp; Wood</span>
+                <span className="hidden sm:inline">Stone, Wood &amp; Metal</span>
               </span>
             </motion.h1>
 
@@ -147,20 +149,21 @@ export default function Heroheader() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.12, ease: EASE_SMOOTH }}
-              className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-xl"
+              className="mt-2.5 sm:mt-5 text-[13px] sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-xl"
             >
-              RK Corporation engineers heavy-duty multi-spindle stone engraving machines, automatic tool-changing woodworking routers, and industrial metal CNC systems built for nonstop factory output.
+              <span className="sm:hidden">Heavy-duty CNC machines engineered for precise, reliable factory production.</span>
+              <span className="hidden sm:inline">RK Corporation engineers heavy-duty multi-spindle stone engraving machines, automatic tool-changing woodworking routers, and industrial metal CNC systems built for nonstop factory output.</span>
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.18, ease: EASE_SMOOTH }}
-              className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4"
+              className="mt-4 sm:mt-8 flex flex-col min-[390px]:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-4"
             >
               <Link
                 to="/productmain"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#1D4ED8] text-white text-sm font-semibold shadow-lg hover:bg-[#DC2626] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="inline-flex items-center justify-center gap-1.5 px-3 min-[390px]:px-2.5 sm:px-6 py-3 sm:py-3.5 rounded-lg bg-[#1D4ED8] text-white text-xs min-[390px]:text-[11px] sm:text-sm font-semibold shadow-lg hover:bg-[#DC2626] transition-colors duration-200 text-center leading-tight min-w-0 flex-1 sm:flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 <span>Explore 50+ CNC Machines</span>
                 <ArrowRight className="w-4 h-4" />
@@ -169,7 +172,7 @@ export default function Heroheader() {
               <button
                 type="button"
                 onClick={() => openQuote()}
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-amber-400 text-navy-950 text-sm font-bold hover:bg-amber-300 transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="inline-flex items-center justify-center px-3 min-[390px]:px-2.5 sm:px-6 py-3 sm:py-3.5 rounded-lg bg-amber-400 text-navy-950 text-xs min-[390px]:text-[11px] sm:text-sm font-bold hover:bg-amber-300 transition-colors duration-200 text-center leading-tight min-w-0 flex-1 sm:flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 Request Custom Quote
               </button>
@@ -180,7 +183,7 @@ export default function Heroheader() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24, ease: EASE_SMOOTH }}
-              className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-white/10 flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-slate-300"
+              className="hidden sm:flex mt-5 sm:mt-8 pt-4 sm:pt-6 border-t border-white/10 flex-wrap items-center gap-2.5 sm:gap-4 text-[11px] sm:text-xs text-slate-300"
             >
               <a
                 href="#factory-videos"
@@ -208,7 +211,7 @@ export default function Heroheader() {
           >
             <div className="relative rounded-2xl overflow-hidden border border-blue-400/25 bg-navy-900 shadow-2xl shadow-blue-950/60 flex-1 flex flex-col">
               {/* Media Viewport (Unobstructed across all screen sizes) */}
-              <div className="relative aspect-[16/11] sm:aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[300px] overflow-hidden bg-[#071020]">
+              <div className="relative aspect-[16/10] sm:aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[300px] overflow-hidden bg-[#071020]">
                 <AnimatePresence initial={false}>
                   <motion.div
                     key={current.id}
@@ -274,21 +277,21 @@ export default function Heroheader() {
               </div>
 
               {/* Clean Solid Caption Bar Below Media (Zero Photo Overlap) */}
-              <div className="p-4 sm:p-5 bg-[#0B1528] border-t border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
+              <div className="p-3 sm:p-5 bg-[#0B1528] border-t border-white/10 flex flex-row items-center sm:items-end justify-between gap-2 sm:gap-4">
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] sm:text-xs text-amber-300 tabular-nums mb-1 truncate">
+                  <p className="hidden sm:block font-mono text-[11px] sm:text-xs text-amber-300 tabular-nums mb-1 truncate">
                     {current.spec}
                   </p>
-                  <h2 className="font-display text-base sm:text-lg lg:text-xl font-bold text-white truncate">
+                  <h2 className="font-display text-sm sm:text-lg lg:text-xl font-bold text-white leading-tight line-clamp-2 sm:truncate">
                     {current.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-300 mt-0.5 line-clamp-1">
+                  <p className="hidden sm:block text-xs sm:text-sm text-slate-300 mt-0.5 line-clamp-1">
                     {current.subtitle}
                   </p>
                 </div>
                 <Link
                   to={current.link}
-                  className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-amber-400 text-navy-950 text-xs font-bold hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0 self-start sm:self-end"
+                  className="inline-flex items-center justify-center px-2.5 sm:px-4 py-2 rounded-lg bg-amber-400 text-navy-950 text-[10px] sm:text-xs font-bold hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0 self-center sm:self-end"
                 >
                   Inspect Specs
                 </Link>
